@@ -696,7 +696,7 @@ body:before{opacity:.42;background-image:radial-gradient(circle,#b89959 0.65px,t
 <div id="paper" class="paper"><div id="paperLayout" class="paper-in"><p class="paper-title">音みくじ</p><h2 id="fortune" class="fortune"></h2><p id="theme" class="theme"></p><p id="message" class="message"></p><div class="fine-rule"></div><div class="song-label">福を呼ぶ一曲</div><h3 id="song" class="song" tabindex="-1"></h3><p id="artist" class="artist"></p><p id="date" class="date"></p></div><canvas id="paperCanvas" class="paper-canvas" aria-hidden="true" hidden></canvas></div>
 <p class="note" style="margin:0 0 16px;line-height:1.6">※演出の種類や派手さは、おみくじの結果とは関係ありません。</p>
 <p class="listen-title">楽曲を聴く</p><div id="listen" class="listen"></div><div id="linkNote" class="note">LINE MUSICの楽曲リンクは準備中です。</div>
-<div class="actions"><button id="share" class="primary">𝕏 で結果をシェア</button><div class="row"><button id="copy" class="secondary">投稿文をコピー</button><button id="save" class="secondary">結果画像を保存</button></div></div>
+<div class="actions"><button id="share" class="primary">画像付きで結果をシェア</button><p id="shareHint" class="note" style="margin:0;line-height:1.6">共有メニューからXを選択できます。文章が引き継がれない場合は「投稿文をコピー」をお使いください。</p><div class="row"><button id="copy" class="secondary">投稿文をコピー</button><button id="save" class="secondary">結果画像を保存</button></div><button id="shareTextOnly" class="secondary">𝕏 で投稿（文章のみ）</button></div>
 <button id="back" class="secondary" style="margin-top:12px">新しいおみくじを引く</button>
 </div></section>
 <footer><span id="count"></span>曲のおみくじ候補から抽選<br>非公式ファン制作・試作版<div id="previewTools" class="preview-tools"><select id="rareVariant" aria-label="試す特別演出"><option value="random">ランダム（特別演出）</option><option value="normal">通常演出</option><option value="festival">黄金の開運（1000%）</option><optgroup label="お正月限定"><option value="mochi">鏡餅</option><option value="kadomatsu">門松</option><option value="sunrise">初日の出</option><option value="boat">宝船</option></optgroup></select><button id="rareTest" type="button">特別演出を試す（試作限定）</button><div class="preview-row"><select id="songTestSelect" aria-label="結果確認用の曲"></select><button id="songTest" type="button">結果を確認（試作限定）</button></div></div></footer></main><div id="normalFinale" aria-hidden="true" hidden></div><div id="toast" class="toast" role="status" hidden></div>
@@ -1008,7 +1008,50 @@ function draw(forceSpecial=false,requestedVariant="random"){
   if(!special){normalDraw(finish);return}
   setTimeout(()=>{if(special){$("modeHint").textContent="……？";(mode==="festival"?festivalDraw(song,finish):NEWYEAR_VARIANTS.includes(mode)?newyearDraw(mode,song,finish):variantDraw(mode,song,finish))}else finish()},760)
 }
-function shareText(){if(!current)return "";const direct=current.shareUrl||current.spotify||current.appleMusic||current.youtubeMusic||current.amazonMusic||"";const url=direct||searchLinks(current)[1].url;return [CONFIG.preview?"【音みくじ・試作】":"【音みくじ】",current.fortune||"運勢名は準備中","",(current.message||current.direction),"","福を呼ぶ一曲："+current.title+" / "+current.artist,(direct?"":"楽曲検索：")+url,CONFIG.siteUrl|| (location.protocol==="https:"?location.href.split(/[?#]/)[0]:""),CONFIG.tag].filter((s,i,a)=>s||a[i-1]).join("\n").trim()}
+function cleanShareUrl(value){
+  try{
+    const u=new URL(value);
+    if(u.hostname==="open.spotify.com"&&u.pathname.startsWith("/track/")){
+      u.search="";u.hash="";
+    }
+    return u.href;
+  }catch{return value}
+}
+function shareText(includeMessage=false){
+  if(!current)return "";
+  const direct=current.shareUrl||current.spotify||current.appleMusic||current.youtubeMusic||current.amazonMusic||"";
+  const url=cleanShareUrl(direct||searchLinks(current)[1].url);
+  const site=CONFIG.siteUrl||(location.protocol==="https:"?location.href.split(/[?#]/)[0]:"");
+  const heading=(CONFIG.preview?"【音みくじ・試作】":"【音みくじ】")+(current.fortune||"運勢名は準備中");
+  const listen=direct?(url.startsWith("https://open.spotify.com/")?"Spotifyで聴く":"楽曲を聴く"):"楽曲を検索";
+  const parts=[heading];
+  if(includeMessage)parts.push(current.message||current.direction);
+  parts.push("福を呼ぶ一曲：\n"+current.title+" / "+current.artist+"\n"+listen+"\n"+url);
+  if(site)parts.push("音みくじを引く\n"+site);
+  if(CONFIG.tag)parts.push(CONFIG.tag);
+  return parts.join("\n\n");
+}
+function shareOnX(){window.open("https://x.com/intent/tweet?text="+encodeURIComponent(shareText(true)),"_blank","noopener,noreferrer")}
+async function shareImage(){
+  if(!current)return;
+  if(!navigator.share||!navigator.canShare||!window.File){
+    toast("画像付き共有に非対応です。画像保存と投稿文コピーをご利用ください。");return;
+  }
+  try{
+    if(!renderPaper())throw new Error("image not ready");
+    // Synchronous encoding retains the user activation required by native sharing.
+    const png=$("paperCanvas").toDataURL("image/png");
+    const binary=atob(png.split(",")[1]), bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    const file=new File([bytes],"音みくじ-"+$("date").textContent.replaceAll(".","-")+".png",{type:"image/png"});
+    if(!navigator.canShare({files:[file]})){
+      toast("画像付き共有に非対応です。画像保存と投稿文コピーをご利用ください。");return;
+    }
+    await navigator.share({files:[file],text:shareText()});
+  }catch(error){
+    if(error.name!=="AbortError")toast("共有できませんでした。画像保存と投稿文コピーをご利用ください。");
+  }
+}
 function toast(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2400)}
 async function copy(){try{await navigator.clipboard.writeText(shareText());toast("投稿文をコピーしました")}catch{const el=document.createElement("textarea");el.value=shareText();el.style.position="fixed";el.style.opacity="0";document.body.append(el);el.select();const ok=document.execCommand("copy");el.remove();toast(ok?"投稿文をコピーしました":"コピーできませんでした")}}
 function fitSongTitle(){
@@ -1125,5 +1168,5 @@ function saveImage(){
     setTimeout(()=>URL.revokeObjectURL(url),60000);toast("結果画像を作成しました")
   },"image/png");
 }
-$("draw").onclick=()=>draw();$("previewTools").hidden=!CONFIG.preview;$("rareTest").onclick=()=>{if(busy)return;reset();$("draw").scrollIntoView({behavior:"smooth",block:"nearest"});draw(true,$("rareVariant").value)};$("back").onclick=()=>{if(busy)return;reset();$("draw").scrollIntoView({behavior:"smooth",block:"nearest"});draw()};$("copy").onclick=copy;$("save").onclick=saveImage;$("share").onclick=()=>window.open("https://x.com/intent/tweet?text="+encodeURIComponent(shareText()),"_blank","noopener,noreferrer");$("count").textContent=SONGS.length;$("songTestSelect").replaceChildren(...SONGS.map((song,index)=>{const opt=document.createElement("option");opt.value=String(index);opt.textContent=song.fortune+"｜"+song.title;return opt}));$("songTest").onclick=()=>{if(busy)return;$("result").classList.remove("rare-return","big-arrival","normal-arrival");show(SONGS[Number($("songTestSelect").value)]);$("result").scrollIntoView({behavior:"smooth",block:"start"})};
+$("draw").onclick=()=>draw();$("previewTools").hidden=!CONFIG.preview;$("rareTest").onclick=()=>{if(busy)return;reset();$("draw").scrollIntoView({behavior:"smooth",block:"nearest"});draw(true,$("rareVariant").value)};$("back").onclick=()=>{if(busy)return;reset();$("draw").scrollIntoView({behavior:"smooth",block:"nearest"});draw()};$("copy").onclick=copy;$("save").onclick=saveImage;$("share").onclick=shareImage;$("shareTextOnly").onclick=shareOnX;$("count").textContent=SONGS.length;$("songTestSelect").replaceChildren(...SONGS.map((song,index)=>{const opt=document.createElement("option");opt.value=String(index);opt.textContent=song.fortune+"｜"+song.title;return opt}));$("songTest").onclick=()=>{if(busy)return;$("result").classList.remove("rare-return","big-arrival","normal-arrival");show(SONGS[Number($("songTestSelect").value)]);$("result").scrollIntoView({behavior:"smooth",block:"start"})};
 </script></body></html>
