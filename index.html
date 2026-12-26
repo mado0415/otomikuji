@@ -1049,13 +1049,13 @@ function shareText(includeMessage=false){
   const direct=current.shareUrl||current.spotify||current.appleMusic||current.youtubeMusic||current.amazonMusic||"";
   const url=cleanShareUrl(direct||searchLinks(current)[1].url);
   const site=CONFIG.siteUrl||(location.protocol==="https:"?location.href.split(/[?#]/)[0]:"");
-  const heading=(CONFIG.preview?"音みくじ（試作）":"音みくじ")+"｜"+(current.fortune||"運勢名は準備中");
+  const heading="私は"+(current.fortune||"運勢名は準備中")+"でした！";
   const listen=direct?(url.startsWith("https://open.spotify.com/")?"Spotifyで聴く":"楽曲を聴く"):"楽曲を検索";
   const parts=["⛄️ Snow Manの曲で運試し！","❄️ "+heading];
   if(includeMessage)parts.push(current.message||current.direction);
   parts.push("🎵 福を呼ぶ一曲："+current.title+" / "+current.artist,"🎧 "+listen+" "+url);
-  if(site)parts.push("🔗 おみくじを引く "+site);
-  if(CONFIG.tag)parts.push(CONFIG.tag);
+  if(site)parts.push("⛩️ おみくじを引く "+site);
+  if(CONFIG.tag)parts.push(CONFIG.tag+(CONFIG.preview?"（試作版）":""));
   return parts.join("\n");
 }
 function shareOnX(){window.open("https://x.com/intent/tweet?text="+encodeURIComponent(shareText(true)),"_blank","noopener,noreferrer")}
