@@ -711,7 +711,7 @@ body:before{opacity:.42;background-image:radial-gradient(circle,#b89959 0.65px,t
 <div id="paper" class="paper"><div id="paperLayout" class="paper-in"><p class="paper-title">音みくじ</p><h2 id="fortune" class="fortune"></h2><p id="theme" class="theme"></p><p id="message" class="message"></p><div class="fine-rule"></div><div class="song-label">福を呼ぶ一曲</div><h3 id="song" class="song" tabindex="-1"></h3><p id="artist" class="artist"></p><p id="date" class="date"></p></div><canvas id="paperCanvas" class="paper-canvas" aria-hidden="true" hidden></canvas></div>
 <p class="note" style="margin:0 0 16px;line-height:1.6">※演出の種類や派手さは、おみくじの結果とは関係ありません。</p>
 <p class="listen-title">楽曲を聴く</p><div id="listen" class="listen"></div><div id="linkNote" class="note">LINE MUSICの楽曲リンクは準備中です。</div>
-<div class="actions"><button id="share" class="primary">画像にして共有</button></div>
+<div class="actions"><button id="share" class="primary">画像にして結果をシェア</button></div>
 <button id="back" class="secondary" style="margin-top:12px">新しいおみくじを引く</button>
 </div></section>
 <footer><span id="count"></span>曲のおみくじ候補から抽選<br>非公式ファン制作・試作版<div id="previewTools" class="preview-tools"><select id="rareVariant" aria-label="試す特別演出"><option value="random">ランダム（特別演出）</option><option value="normal">通常演出</option><option value="festival">黄金の開運（1000%）</option><optgroup label="お正月限定"><option value="mochi">鏡餅</option><option value="kadomatsu">門松</option><option value="sunrise">初日の出</option><option value="boat">宝船</option></optgroup></select><button id="rareTest" type="button">特別演出を試す（試作限定）</button><div class="preview-row"><select id="songTestSelect" aria-label="結果確認用の曲"></select><button id="songTest" type="button">結果を確認（試作限定）</button></div></div></footer></main><div id="normalFinale" aria-hidden="true" hidden></div><div id="toast" class="toast" role="status" hidden></div>
@@ -734,7 +734,7 @@ body:before{opacity:.42;background-image:radial-gradient(circle,#b89959 0.65px,t
 
 <div id="nyStage" class="ny-stage" hidden role="dialog" aria-modal="true" aria-label="お正月の特別演出"><div class="ny-frame"></div><div id="nyDecor" class="ny-decor" aria-hidden="true"></div><div class="ny-stage-head">音 み く じ ・ 新 春</div><h2 id="nyTitle" class="ny-title"></h2><div id="nyScene" class="ny-scene" aria-hidden="true"></div><div id="nyBurst" class="ny-burst" aria-hidden="true"></div><div class="ny-result"><div id="nySeal" class="ny-result-seal" aria-hidden="true">福</div><div id="nyResultLabel" class="ny-result-label"></div><div id="nySong" class="ny-song"></div><div id="nyArtist" class="ny-artist"></div></div><button id="nySkip" class="rare-skip" type="button">演出をスキップ</button></div>
 <dialog id="shareDialog" aria-labelledby="shareDialogTitle">
-  <div class="share-heading"><h2 id="shareDialogTitle">画像にして共有</h2><button id="closeShare" type="button" aria-label="閉じる">×</button></div>
+  <div class="share-heading"><h2 id="shareDialogTitle">画像にして結果をシェア</h2><button id="closeShare" type="button" aria-label="閉じる">×</button></div>
   <button id="nativeShare" class="primary" type="button">SNS・写真アプリへ共有</button>
   <button id="saveDirect" class="primary" type="button" hidden>画像ファイルを保存</button>
   <img id="sharePreview" alt="音みくじの結果画像">
@@ -1049,14 +1049,14 @@ function shareText(includeMessage=false){
   const direct=current.shareUrl||current.spotify||current.appleMusic||current.youtubeMusic||current.amazonMusic||"";
   const url=cleanShareUrl(direct||searchLinks(current)[1].url);
   const site=CONFIG.siteUrl||(location.protocol==="https:"?location.href.split(/[?#]/)[0]:"");
-  const heading=(CONFIG.preview?"【音みくじ・試作】":"【音みくじ】")+(current.fortune||"運勢名は準備中");
+  const heading=(CONFIG.preview?"音みくじ（試作）":"音みくじ")+"｜"+(current.fortune||"運勢名は準備中");
   const listen=direct?(url.startsWith("https://open.spotify.com/")?"Spotifyで聴く":"楽曲を聴く"):"楽曲を検索";
-  const parts=[heading];
+  const parts=["⛄️ Snow Manの曲で運試し！","❄️ "+heading];
   if(includeMessage)parts.push(current.message||current.direction);
-  parts.push("福を呼ぶ一曲：\n"+current.title+" / "+current.artist+"\n"+listen+"\n"+url);
-  if(site)parts.push("音みくじを引く\n"+site);
+  parts.push("🎵 福を呼ぶ一曲："+current.title+" / "+current.artist,"🎧 "+listen+" "+url);
+  if(site)parts.push("🔗 おみくじを引く "+site);
   if(CONFIG.tag)parts.push(CONFIG.tag);
-  return parts.join("\n\n");
+  return parts.join("\n");
 }
 function shareOnX(){window.open("https://x.com/intent/tweet?text="+encodeURIComponent(shareText(true)),"_blank","noopener,noreferrer")}
 let shareSnapshot=null;
