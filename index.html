@@ -1049,7 +1049,7 @@ function shareText(includeMessage=false){
   const direct=current.shareUrl||current.spotify||current.appleMusic||current.youtubeMusic||current.amazonMusic||"";
   const url=cleanShareUrl(direct||searchLinks(current)[1].url);
   const site=CONFIG.siteUrl||(location.protocol==="https:"?location.href.split(/[?#]/)[0]:"");
-  const heading="私は"+(current.fortune||"運勢名は準備中")+"でした！";
+  const heading="私は【"+(current.fortune||"運勢名は準備中")+"】でした！";
   const listen=direct?(url.startsWith("https://open.spotify.com/")?"Spotifyで聴く":"楽曲を聴く"):"楽曲を検索";
   const parts=["⛄️ Snow Manの曲で運試し！","❄️ "+heading];
   if(includeMessage)parts.push(current.message||current.direction);
