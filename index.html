@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2eee5">
+<title>音みくじ</title>
+<meta name="description" content="あなたに福を運ぶ、Snow Manの一曲。音楽と出会うおみくじ。">
+<style>
+:root{--ink:#223a4d;--muted:#637889;--paper:#fffcf4;--ice:#e8f1f7;--line:#d2dfeb;--red:#a1464c;--gold:#ad8852;--white:#fff;--shadow:0 20px 55px #27486512}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f4f7fa 40%,#e6eff6 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.7;letter-spacing:.035em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(circle,#bfd1e1 1.2px,transparent 1.6px),radial-gradient(circle,#fff 2px,transparent 2.8px);background-position:0 0,20px 30px;background-size:84px 84px,110px 110px;z-index:-1}
+main{width:min(100% - 32px,520px);margin:auto;padding:22px 0 35px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--ink);display:flex;align-items:center;gap:7px}.brand span{font-size:20px;line-height:1;color:var(--red)}.preview{font-size:10px;color:#6b7e8c;border:1px solid var(--line);padding:3px 9px;border-radius:99px}
+.hero{text-align:center}.eyebrow{font-size:10px;letter-spacing:.28em;font-weight:700;color:var(--gold);margin:0 0 4px}.hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-size:clamp(35px,9.5vw,53px);font-weight:700;letter-spacing:.11em;line-height:1.35;margin:0;color:#29475c}.hero p{font-size:13px;color:var(--muted);margin:11px 0 0}.rule{display:flex;align-items:center;gap:12px;width:110px;margin:19px auto 23px;color:var(--gold);font-size:12px}.rule:before,.rule:after{content:"";height:1px;background:#cdbb96;flex:1}
+.panel{border:1px solid #d9e4eb;background:#ffffffd9;border-radius:26px;padding:24px 18px 20px;box-shadow:var(--shadow)}
+button,a.action{font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #87a9c4;outline-offset:3px}button[disabled]{opacity:.55;cursor:wait}
+.draw-area{display:grid;place-items:center;min-height:276px;position:relative;overflow:hidden}.draw-area:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #e0e8ee;border-radius:50%}.draw-area:after{content:"";position:absolute;width:183px;height:183px;border:1px solid #edf2f6;border-radius:50%}.orbit{position:absolute;width:220px;height:230px;color:#aec4d7;font-size:18px;z-index:1;pointer-events:none}.orbit span{position:absolute}.orbit span:nth-child(1){top:28px;left:18px;font-size:17px}.orbit span:nth-child(2){bottom:34px;right:4px;font-size:27px}.orbit span:nth-child(3){top:12px;right:27px;font-size:12px}.orbit span:nth-child(4){bottom:22px;left:25px;font-size:10px}
+.boxwrap{position:relative;z-index:2;width:160px;height:240px;display:block;flex:none;transform-origin:50% 55%;margin:0}.boxwrap.shaking{animation:shake .75s ease-in-out both}.box-image{position:absolute;inset:0;width:160px;height:240px;max-width:none;max-height:none;object-fit:contain;display:block;filter:drop-shadow(0 6px 9px #4d59651a)}.box-caption{position:absolute;left:47.2%;top:53.3%;width:28px;height:81px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:translate(-50%,-50%) rotate(5deg);color:#874145;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:21px;font-weight:bold;line-height:1;pointer-events:none}.box-caption span{display:block;height:21px;line-height:21px;text-align:center}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(13deg) translateY(-11px)}30%{transform:rotate(-15deg) translateY(3px)}45%{transform:rotate(12deg) translateY(-12px)}65%{transform:rotate(-11deg)}85%{transform:rotate(7deg) translateY(-5px)}}
+.primary,.secondary{width:100%;border-radius:13px;padding:13px 12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;min-height:50px;text-decoration:none}.primary{background:#29485f;color:#fff;border:1px solid #29485f;box-shadow:0 5px 15px #29485f26}.secondary{background:#fff;color:#29485f;border:1px solid #d3dfe8}.hint{text-align:center;font-size:11px;color:var(--muted);margin:12px 0 0}.result{scroll-margin-top:16px;animation:arrive .35s ease both}@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.paper{background:var(--paper);border:1px solid #e8ddc5;margin:18px 0 16px;padding:9px;box-shadow:0 6px 14px #92784712;position:relative;border-radius:4px}.paper-in{border:1px solid #c5aa79;padding:19px 15px 20px;text-align:center;position:relative}.paper-in:before,.paper-in:after{content:"❄︎";position:absolute;font-size:14px;color:#ba9e6e;top:9px}.paper-in:before{left:11px}.paper-in:after{right:11px}.paper-title{font:700 13px/1.6 "Yu Mincho",serif;color:#9b4b4d;letter-spacing:.2em;margin:0 0 15px}.fortune{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(29px,8vw,42px);font-weight:700;color:var(--red);margin:0;line-height:1.3;overflow-wrap:anywhere}.theme{font-size:17px;color:#856635;font-weight:700;letter-spacing:.12em;margin:13px 0 0}.message{font-size:15px;margin:14px 0 17px;color:#394653;line-height:1.85;overflow-wrap:anywhere}.fine-rule{height:1px;background:#dac7a0;margin:0 0 14px}.song-label{font-size:10px;font-weight:700;color:#9c794a;letter-spacing:.17em}.song{font-size:24px;font-weight:800;line-height:1.4;margin:5px 0 5px;overflow-wrap:anywhere}.artist{font-size:12px;color:#637280;margin:0;overflow-wrap:anywhere}.date{font:11px/1.5 -apple-system,sans-serif;letter-spacing:.12em;color:#9e8661;margin:14px 0 0}
+.listen-title{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 8px}.listen{display:grid;grid-template-columns:1fr 1fr;gap:8px}.listen a{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;color:var(--ink);font:600 12px/1.3 -apple-system,sans-serif;text-decoration:none;gap:6px}.listen a span{color:#9aabb9;font-size:11px}.actions{display:grid;gap:8px;margin-top:16px}.actions .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.back{background:none;border:0;color:var(--muted);font-size:12px;display:block;padding:12px 8px 0;margin:auto}.note{font-size:11px;color:var(--muted);margin:10px 0 0;text-align:center}footer{text-align:center;font-size:10px;color:#718798;line-height:1.75;margin-top:22px}.toast{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#223a4d;color:#fff;padding:10px 18px;border-radius:12px;box-shadow:0 6px 20px #0003;max-width:90%;width:max-content;font-size:13px;z-index:10;pointer-events:none}.hidden,[hidden]{display:none!important}
+@media(max-width:380px){main{width:calc(100% - 22px)}.panel{padding:18px 13px 16px}.draw-area{min-height:276px}.listen a{font-size:11px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition:none!important}}
+/* Winter shrine visual theme */
+:root{--ink:#393b32;--muted:#766e60;--paper:#fffbef;--ice:#f1e9dc;--line:#d8c9b0;--red:#9d392e;--gold:#a18653;--white:#fffdf6;--shadow:0 12px 34px #5a392819}
+html{background:#f2eee5}
+body{background:radial-gradient(ellipse at 50% 0,#fffcf6 0%,#f7f2e7 43%,#e8e2d5 100%);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);letter-spacing:.045em}
+body:before{opacity:.34;background-image:radial-gradient(circle,#b6a484 0.65px,transparent 1.05px),radial-gradient(circle,#fff 1.2px,transparent 1.6px);background-position:0 0,13px 7px;background-size:31px 31px,54px 54px}
+main{width:min(100% - 30px,520px);padding:17px 0 30px}
+header{margin-bottom:13px;padding:0 3px}
+.brand{font-size:11px;color:#72513f;letter-spacing:.14em}
+.brand span{color:#94392e;font-size:17px}
+.preview{font-size:10px;border:1px solid #c6b59b;color:#796850;background:#fffaf0;border-radius:3px}
+.hero{border:1px solid #cbb99b;background:#fffbf1;box-shadow:0 8px 24px #66513b0e;position:relative;margin:0 0 16px;padding:20px 12px 15px;border-top:4px solid #9f3c2f}
+
+
+
+.hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;color:#8a332c;font-size:clamp(33px,9.1vw,45px);letter-spacing:.11em;margin:0;text-shadow:0 1px 0 #fff}
+.hero p{font-size:12px;color:#73634e;letter-spacing:.04em;margin:6px 8px 0}.hero:before{content:"";position:absolute;inset:5px;border:1px solid #e5d8bc;pointer-events:none}.hero h1,.hero p,.hero .rule{position:relative}
+.eyebrow{display:none}
+.rule{width:108px;margin:10px auto 0;color:#a18653;font-size:11px}
+.rule:before,.rule:after{background:#c8b17e}
+.panel{background:#fffbf1;position:relative;border:1px solid #bfae91;border-top:5px solid #a94636;box-shadow:var(--shadow);border-radius:3px;padding:17px 17px 19px}
+.panel:before{content:"";position:absolute;inset:6px;border:1px solid #ded0b8;pointer-events:none;z-index:0}
+.panel>*{position:relative;z-index:1}
+.draw-area{min-height:276px;background:radial-gradient(ellipse at 50% 49%,#f9f0df 0%,#fffbf1 65%);margin-bottom:4px}
+.draw-area:before{border:1px solid #ddd0b8;width:224px;height:224px}
+.draw-area:after{width:210px;height:210px;border:1px dashed #d2bc94}
+.orbit{color:#a79169;width:240px;height:246px}.orbit span:nth-child(1){top:28px;left:10px}.orbit span:nth-child(2){right:3px;bottom:28px}
+.primary,.secondary{font-size:14px;min-height:50px;border-radius:5px;letter-spacing:.05em}
+.primary{background:linear-gradient(180deg,#a64737,#8d352b);border:1px solid #8d352b;color:#fff9e8;box-shadow:0 3px 0 #6a2b23,0 6px 13px #6d342b22}
+.secondary{background:#fffaf0;color:#8a3b31;border:1px solid #b9a585;box-shadow:0 2px 0 #ded0b8}
+.hint,.note{color:#827361}
+.paper{background:#fffcf3;border:1px solid #c4a477;margin:0 0 17px;padding:8px;box-shadow:0 4px 10px #76533014;border-radius:0}
+.paper-in{border:1.5px solid #a84737;padding:20px 15px 22px;background:repeating-linear-gradient(0deg,#e7d6b40e 0px,#e7d6b40e 1px,transparent 1px,transparent 5px)}
+.paper-in:before,.paper-in:after{color:#a84737}
+.paper-title{font-size:14px;letter-spacing:.23em;color:#973d32}
+.fortune{color:#9c392f;font-size:clamp(27px,7.6vw,40px)}
+.theme{color:#876a42;font-size:17px;margin:12px 0 0}
+.message{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-size:16px;line-height:1.9;color:#463d31}
+.fine-rule{background:#bc9570}
+.song-label{color:#8e6e47}
+.song{color:#4a4437}
+.artist{color:#776a57}
+.date{color:#937e5d}
+.listen-title{color:#786651}
+.listen a{border:1px solid #cdbb9d;background:#fffdf7;color:#66533c;border-radius:4px}
+.listen a span{color:#9a8565}
+footer{color:#827361;margin-top:18px}
+.toast{background:#63463a}
+button:focus-visible,a:focus-visible{outline:3px solid #b6945b}
+@media(max-width:380px){main{width:calc(100% - 20px)}.panel{padding:14px 13px 17px}}
+
+
+/* The visible result and its download are the same high-resolution canvas.
+   The original text remains in the document for responsive measurement and
+   assistive technologies. */
+.brand{font-size:clamp(8px,2.45vw,11px);letter-spacing:.075em;white-space:nowrap}
+.brand span{flex:none}
+.paper{isolation:isolate}
+.paper-canvas{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);display:block;pointer-events:none;z-index:1}
+.paper.canvas-ready .paper-in{opacity:0}
+
+/* Celebratory shrine palette: lacquer red, ivory paper and restrained gold. */
+:root{--red:#a32920;--gold:#bc9550;--paper:#fffcf0;--ink:#40392e}
+html{background:#f6eee0}
+body{background:radial-gradient(ellipse at 50% 10%,#fffdf4 0%,#fbf2db 49%,#f0e1cb 100%)}
+body:before{opacity:.42;background-image:radial-gradient(circle,#b89959 0.65px,transparent 1.15px),radial-gradient(circle,#fffdf6 1.2px,transparent 1.7px);background-size:33px 33px,53px 53px}
+.brand{color:#8b552f}.brand span{color:#a32920}
+.hero{padding:25px 12px 20px;border:1px solid #853227;border-top:3px solid #d8b66d;background:linear-gradient(145deg,#b13b2c 0%,#a12a21 58%,#8d251e 100%);box-shadow:0 6px 0 #d9be8b,0 12px 24px #75442125;margin-bottom:21px}
+.hero:before{inset:6px;border:1px solid #ebcf92;box-shadow:inset 0 0 0 2px #9c2a21,inset 0 0 0 3px #c99b57}
+.hero h1{color:#fff8df;text-shadow:0 2px 0 #78251c;letter-spacing:.1em}
+.hero p{color:#fff0c9}
+.hero .rule{color:#efcd88;width:130px;margin-top:13px}
+.hero .rule:before,.hero .rule:after{background:#e8c785}
+.panel{border-color:#c6a365;border-top:4px solid #a93628;background:#fffcf0;box-shadow:0 6px 0 #e0c99d,0 13px 30px #9c70331c}
+.panel:before{border-color:#e1c893}
+.draw-area{background:radial-gradient(ellipse at 50% 50%,#f7e1ac 0%,#fff8df 40%,#fffcf0 73%)}
+.draw-area:before{border:1px solid #d6b77a;box-shadow:0 0 0 5px #eedcb560,0 0 24px #e4bf6e25}
+.draw-area:after{border:1px dashed #d7b16b}
+.orbit{color:#bd9250;text-shadow:0 1px 0 #fffdf5}
+.orbit span:nth-child(1){font-size:20px}
+.orbit span:nth-child(2){font-size:29px}
+.orbit span:nth-child(3){font-size:15px}
+.orbit span:nth-child(4){font-size:12px}
+.primary{background:linear-gradient(180deg,#c64b34,#a62920);border:1px solid #853028;box-shadow:inset 0 0 0 1px #f1c77c,0 4px 0 #762820,0 7px 15px #a44c3425;color:#fff9e6;font-size:15px;letter-spacing:.085em}
+#draw{min-height:58px;font-size:17px;letter-spacing:.12em}
+#draw:before,#draw:after{content:"❄︎";font-size:15px;font-weight:400;color:#f4d587}
+.secondary{border-color:#c3a36b;color:#a03225}
+.paper{background:#fffdf1;border-color:#c6a05c;padding:9px}
+.paper-in{border-color:#ac3528;padding-top:24px;padding-bottom:24px;--corner-gold:#c9a461}
+.paper-in:before,.paper-in:after{color:#bf9956}
+.paper-title{color:#a22c22}
+.fortune{color:#a32920}
+.theme{color:#98723c}
+.message{color:#45382c}
+.fine-rule{background:#c8a35f}
+.song-label{color:#92703a}
+.date{color:#a18a60}
+/* A short, spacious title without literal spaces in the name. */
+.hero h1{letter-spacing:.20em;padding-left:.20em}
+
+/* The rare event is deliberately independent of the fortune result. */
+.preview-tools{display:flex;justify-content:center;margin-top:16px}
+.preview-tools button{border:1px solid #cbb894;border-radius:4px;background:#fff9e9;color:#827052;font-size:11px;padding:7px 12px}
+.rare-stage{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:#080b21;color:white;font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;animation:rare-in .45s ease-out both}
+.rare-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.rare-stage:before{content:"";position:absolute;inset:10px;border:1px solid #d7bd813f;z-index:1;pointer-events:none}
+.rare-stage-head{position:absolute;top:max(28px,calc(env(safe-area-inset-top) + 15px));left:16px;right:16px;text-align:center;z-index:3}
+.rare-stage-head .rare-word{margin:8px 0 0;color:#ffecc5;font-size:clamp(19px,6vw,33px);font-weight:700;letter-spacing:.10em;text-shadow:0 0 15px #acbffbaa;transition:opacity .35s}
+.rare-stage-head small{color:#dbd6ee;letter-spacing:.32em;font-size:11px}
+.rare-box{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);z-index:2;animation:rare-box-rise 3.7s cubic-bezier(.2,.8,.3,1) both;filter:drop-shadow(0 0 11px #f9dca466)}
+.rare-box .boxwrap,.rare-box .box-image{width:160px;height:240px}
+.rare-box .boxwrap{animation:rare-box-wobble 1.4s ease-in-out infinite}
+.rare-stage.fusion .rare-box{animation:rare-box-hide .65s ease-in both}
+.rare-stage.fusion .rare-stage-head .rare-word{color:#fff4d3;text-shadow:0 0 17px #fbce73}
+.rare-final{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:60px 25px 95px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s}
+.rare-stage.final .rare-final{visibility:visible;opacity:1}
+.rare-stage.final .rare-stage-head{opacity:0}
+.rare-seal{width:clamp(120px,46vw,190px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2px solid #ffdf91;outline:1px solid #fff4c5;outline-offset:5px;box-shadow:0 0 0 10px #f2d68a33,0 0 36px #e7bd5a99,inset 0 0 30px #ae6c23;background:radial-gradient(circle,#fff0b8,#d79b42 68%,#a35a22);color:#fff9d7;font-size:clamp(80px,34vw,138px);font-weight:800;line-height:1;text-shadow:0 3px 0 #ac6c2a,0 0 15px #fff3a9;transform:scale(.08) rotate(-22deg);opacity:0}
+.rare-stage.final .rare-seal{animation:rare-seal-in .8s cubic-bezier(.15,.88,.2,1.2) both}
+.rare-final-caption{font-size:clamp(13px,4vw,20px);letter-spacing:.16em;color:#ffedc1;margin:9px 0 0;text-shadow:0 1px 4px #692f17;opacity:0}
+.rare-final-song{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:clamp(22px,8.3vw,42px);font-weight:800;line-height:1.24;overflow-wrap:anywhere;max-width:100%;color:#fffef5;text-shadow:0 3px 12px #652f11;opacity:0}
+.rare-final-artist{font-family:-apple-system,sans-serif;color:#fff0c7;font-size:15px;letter-spacing:.09em;opacity:0}
+.rare-stage.final .rare-final-caption{animation:rare-text .65s .45s ease-out both}
+.rare-stage.final .rare-final-song{animation:rare-text .75s .75s cubic-bezier(.2,.8,.3,1) both}
+.rare-stage.final .rare-final-artist{animation:rare-text .55s 1.05s ease-out both}
+.rare-skip{position:absolute;z-index:6;bottom:max(16px,calc(env(safe-area-inset-bottom) + 7px));left:50%;transform:translateX(-50%);border:1px solid #f6d99980;border-radius:40px;background:#121326a6;color:#ffedc8;font:12px -apple-system,sans-serif;padding:11px 20px;white-space:nowrap}
+.rare-stage.out{animation:rare-out .45s ease-in both}
+.rare-confetti{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.rare-confetti i{position:absolute;left:var(--x);top:var(--y);font-style:normal;line-height:1;color:var(--c);font-size:var(--size);width:var(--size);height:var(--size);animation:rare-paper var(--dur) var(--delay) ease-out both}
+.rare-confetti i.foil{height:calc(var(--size)*.42);background:var(--c);box-shadow:0 1px 0 #fffb}
+.result.rare-return{animation:rare-result .75s cubic-bezier(.15,.8,.25,1) both}
+@keyframes rare-in{from{opacity:0}to{opacity:1}}
+@keyframes rare-out{from{opacity:1}to{opacity:0}}
+@keyframes rare-box-rise{0%{opacity:0;transform:translate(-50%,-25%) scale(.66)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1;transform:translate(-50%,-64%) scale(.95)}100%{opacity:1;transform:translate(-50%,-75%) scale(.93)}}
+@keyframes rare-box-wobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-8px)}}
+@keyframes rare-box-hide{from{opacity:1;transform:translate(-50%,-70%) scale(.94)}to{opacity:0;transform:translate(-50%,-50%) scale(.13)}}
+@keyframes rare-seal-in{0%{opacity:0;transform:scale(.08) rotate(-22deg)}70%{opacity:1;transform:scale(1.07) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes rare-text{from{opacity:0;transform:translateY(25px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rare-paper{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}12%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+@keyframes rare-result{0%{opacity:0;transform:translateY(40px)}60%{opacity:1;transform:translateY(-4px)}100%{opacity:1;transform:translateY(0)}}
+@media(max-height:590px){.rare-seal{width:112px;font-size:76px}.rare-final{gap:5px;padding:42px 18px 58px}.rare-final-song{font-size:26px}.rare-box .boxwrap{scale:.8}}
+@media(prefers-reduced-motion:reduce){.rare-stage,.rare-confetti{display:none!important}.result.rare-return{animation:none!important}}
+
+/* Three further special productions. Same odds, very different visual worlds. */
+.preview-tools{gap:6px;flex-wrap:wrap;align-items:center}
+.preview-tools select{border:1px solid #cbb894;border-radius:4px;background:#fff9e9;color:#786651;font-size:12px;padding:7px 9px;max-width:100%}
+.variant-stage{position:fixed;inset:0;z-index:100;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:24px 16px 65px;text-align:center;animation:rare-in .3s ease-out both}
+.variant-stage.out{animation:rare-out .35s ease-in both}
+.variant-head{position:absolute;z-index:5;top:max(21px,calc(env(safe-area-inset-top) + 10px));left:12px;right:12px;font-weight:800;font-size:12px;letter-spacing:.16em}
+.variant-title{position:relative;z-index:3;font-weight:900;font-size:clamp(22px,7vw,35px);line-height:1.3;letter-spacing:.06em;margin:0 0 5px;min-height:1.3em;transition:color .3s}
+.variant-scene{position:relative;z-index:2;width:min(100%,355px);height:clamp(210px,41vh,325px);isolation:isolate;display:grid;place-items:center;transition:opacity .35s,transform .5s}
+.variant-status{position:relative;z-index:3;font-size:12px;letter-spacing:.06em;min-height:1.5em;margin:0}
+.variant-stage.reveal .variant-scene{opacity:0;transform:scale(1.16) translateY(-18px);pointer-events:none}
+.variant-stage.reveal .variant-title,.variant-stage.reveal .variant-status{opacity:0}
+.variant-result{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:60px 22px 84px;opacity:0;visibility:hidden;transition:opacity .4s;pointer-events:none}
+.variant-stage.reveal .variant-result{visibility:visible;opacity:1}
+.variant-result-label{font-weight:900;font-size:clamp(20px,7vw,33px);line-height:1.25;letter-spacing:.08em}
+.variant-result-name{font-weight:900;font-size:clamp(25px,9vw,43px);line-height:1.24;max-width:100%;overflow-wrap:anywhere;padding:10px 0}
+.variant-result-artist{font-size:15px;letter-spacing:.12em}
+.variant-stage.reveal .variant-result-label{animation:rare-text .55s ease-out both}
+.variant-stage.reveal .variant-result-name{animation:rare-text .6s .13s cubic-bezier(.2,.8,.3,1) both}
+.variant-stage.reveal .variant-result-artist{animation:rare-text .5s .33s ease-out both}
+.variant-stage .rare-skip{z-index:8}
+.variant-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* 01: an original concert stage: moving lights, an illuminated runway and a big LED announcement. */
+.variant-stage.live{color:#f7f8ff;background:linear-gradient(160deg,#111124,#050611 48%,#171a39);font-family:-apple-system,"Hiragino Sans",sans-serif}
+.live .variant-title{text-shadow:0 0 20px #96b0ff;color:#fff}
+.live .variant-status,.live .variant-head{color:#b7c7ef}
+.live-stage-floor{position:absolute;left:-22%;right:-22%;height:35%;bottom:0;background:linear-gradient(0deg,#343865,#15182a 60%);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);border-top:2px solid #c5d5ff;box-shadow:inset 0 -6px 0 #9ed1ff66}
+.live-stage-floor:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 15%,#a3b9ff4d 15.5% 16%,transparent 16.5% 20%)}
+.live-truss{position:absolute;top:5%;left:0;right:0;display:flex;justify-content:space-around;z-index:3}
+.live-light{width:clamp(15px,6.5vw,27px);aspect-ratio:1;border:2px solid #bdc3d6;border-radius:4px;background:#25283a;box-shadow:0 2px 0 #555d77;position:relative;transition:background .2s,box-shadow .3s}
+.live-light.lit{background:var(--c);box-shadow:0 0 14px 5px var(--c)}
+.live-light:after{content:"";position:absolute;left:50%;top:100%;height:clamp(180px,37vh,290px);width:65px;transform:translateX(-50%) rotate(var(--angle));transform-origin:top center;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);background:linear-gradient(to bottom,var(--c),transparent);opacity:0;transition:opacity .25s;mix-blend-mode:screen}
+.live-light.lit:after{opacity:.46;animation:live-sweep 1.1s ease-in-out infinite alternate}
+.live-box{position:relative;z-index:2;margin-top:28px;opacity:.30;transform:scale(.79);filter:drop-shadow(0 10px 25px #98a0ed55);transition:opacity .45s,transform .5s}
+.live.charged .live-box{opacity:1;transform:scale(.94) translateY(-8px)}
+.live.charged .live-box .boxwrap{animation:live-riser .65s ease-out both}
+.live .variant-result:before{content:"";position:absolute;inset:16% 5% 19%;border:2px solid #9ab3ff;box-shadow:0 0 26px #789bff99,inset 0 0 20px #7597ff77;background:repeating-linear-gradient(0deg,#101a37 0px,#101a37 3px,#172447 4px,#101a37 5px);z-index:-1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.live .variant-result-label{color:#c2d7ff;text-shadow:0 0 15px #a5b8ff}
+.live .variant-result-name{text-shadow:0 0 24px #6ad7ff,0 2px 0 #15335f}
+.live .variant-result-artist{color:#b4c5e8}
+.live-bgline{position:absolute;width:150%;height:1px;left:-25%;top:var(--t);background:linear-gradient(90deg,transparent,#94a6ff80,transparent);transform:rotate(var(--rot));opacity:.55;transition:opacity .4s}
+.live.charged .live-bgline{opacity:1}
+@keyframes live-sweep{from{transform:translateX(-50%) rotate(calc(var(--angle) - 10deg))}to{transform:translateX(-50%) rotate(calc(var(--angle) + 10deg))}}
+@keyframes live-riser{0%{transform:translateY(20px)}100%{transform:translateY(-9px)}}
+/* 02: handcrafted pixel-art, deliberately blocky and playful. */
+.variant-stage.arcade{color:#d1ffdb;background:#0b211f;font-family:ui-monospace,"Menlo","Hiragino Kaku Gothic ProN",monospace;box-shadow:inset 0 0 0 7px #173c34,inset 0 0 0 9px #63d3a7}
+.arcade .variant-decor{background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#0e18183d 4px,#0e18183d 5px),radial-gradient(ellipse at center,#1c4838,#0b2121 70%);z-index:-1}
+.arcade .variant-title{color:#ffec8e;text-shadow:3px 3px 0 #326e59;font-weight:900;font-size:clamp(20px,6.5vw,32px)}
+.arcade .variant-head,.arcade .variant-status{color:#b3edcb;font-family:ui-monospace,monospace}
+.arcade .variant-scene{display:flex;flex-direction:column;justify-content:center;gap:16px;border:3px solid #6cd5a1;background:#143329;box-shadow:inset 0 0 0 4px #214f3d,0 7px 0 #071e16;padding:14px}
+.pixel-snow{display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(13,1fr);width:min(43vw,150px);aspect-ratio:1;gap:1px;transform:scale(.68);transition:transform .5s}
+.pixel-snow span{background:transparent}
+.pixel-snow span.on{background:#9cf0dc;box-shadow:inset 0 0 0 1px #ecffe44f;opacity:.08;transition:opacity .25s,background .25s}
+.pixel-snow span.on.lit{opacity:1}
+.arcade.charged .pixel-snow{transform:scale(1)}
+.arcade.charged .pixel-snow span.on{background:#ffed8c;box-shadow:0 0 7px #ffe17b}
+.pixel-progress{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;width:90%;height:24px;padding:3px;border:2px solid #91d6b2}
+.pixel-progress span{background:#275e46;transition:background .15s}
+.pixel-progress span.lit{background:#ffdf73;box-shadow:inset 0 -4px 0 #dca75a}
+.pixel-label{font-size:11px;letter-spacing:.1em;color:#d7ffde}
+.arcade .variant-result:before{content:"";position:absolute;z-index:-1;inset:17% 5% 18%;background:#102b24;border:4px solid #a1e4b0;box-shadow:inset 0 0 0 5px #2c684b,0 8px 0 #061a11}
+.arcade .variant-result-label{color:#ffe384;text-shadow:3px 3px 0 #48744d}
+.arcade .variant-result-name{color:#f0ffe7;text-shadow:3px 3px 0 #335d4b}
+.arcade .rare-skip{border-color:#6cd5a1;color:#d1ffdb;background:#102b24}
+/* 03: nine little snowmen storm a bright winter festival. */
+.variant-stage.parade{background:radial-gradient(ellipse at 50% 32%,#fff9e3 0%,#e6f1fb 47%,#aacae9 100%);color:#294b70;font-family:-apple-system,"Hiragino Sans",sans-serif}
+.parade .variant-title{color:#294b70;text-shadow:0 2px 0 #fff}
+.parade .variant-head{color:#476e98}
+.parade .variant-status{color:#476e98;font-weight:700}
+.parade .variant-decor:before,.parade .variant-decor:after{content:"";position:absolute;bottom:-15%;left:-18%;width:145%;height:45%;border-radius:50%;background:#fffdf3;box-shadow:0 -9px 0 #f0f8ff90;transform:rotate(-8deg)}
+.parade .variant-decor:after{left:25%;bottom:-23%;background:#ddecf9;transform:rotate(8deg)}
+.parade-cloud{position:absolute;top:var(--y);left:var(--x);font-size:var(--sz);color:#fff;opacity:.75;text-shadow:0 0 9px #fff;animation:parade-drift 3s ease-in-out infinite alternate}
+.parade .variant-scene{height:clamp(240px,45vh,340px);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px 8px;padding:1px 8px}
+.snow-pal{position:relative;width:80px;height:100px;justify-self:center;transform:translateX(var(--entry)) rotate(var(--tilt));opacity:0}
+.parade .snow-pal{animation:pal-enter .7s var(--delay) cubic-bezier(.15,.8,.3,1.2) both}
+.snow-pal figure{position:absolute;inset:0;margin:0;animation:pal-hop .8s var(--delay) ease-in-out infinite alternate}
+.pal-head{position:absolute;left:22px;top:12px;width:39px;height:39px;border-radius:48%;background:#fff;box-shadow:inset -4px -4px 0 #d2e5f1,0 2px 2px #7d9fbc55;z-index:2}
+.pal-head:before,.pal-head:after{content:"";position:absolute;width:4px;height:4px;background:#344a64;border-radius:50%;top:14px;left:11px}
+.pal-head:after{left:24px}
+.pal-nose{position:absolute;left:18px;top:20px;width:11px;height:5px;background:#ee9450;clip-path:polygon(0 0,100% 50%,0 100%)}
+.pal-body{position:absolute;left:14px;top:43px;width:55px;height:51px;border-radius:48%;background:#fff;box-shadow:inset -6px -5px 0 #d2e5f1,0 3px 3px #7d9fbc55}
+.pal-body:before,.pal-body:after{content:"";position:absolute;left:26px;top:19px;width:5px;height:5px;background:#5a6987;border-radius:50%}
+.pal-body:after{top:31px}
+.pal-hat{position:absolute;left:27px;top:3px;width:30px;height:13px;border-radius:5px 5px 1px 1px;background:var(--c);z-index:3;box-shadow:inset 0 -4px 0 #0002}
+.pal-hat:after{content:"";position:absolute;left:-5px;right:-5px;bottom:-2px;height:4px;border-radius:2px;background:var(--c)}
+.pal-scarf{position:absolute;z-index:3;left:19px;top:46px;width:45px;height:9px;border-radius:4px;background:var(--c)}
+.pal-scarf:after{content:"";position:absolute;right:5px;top:6px;width:9px;height:18px;border-radius:0 0 3px 3px;background:var(--c);transform:rotate(-9deg)}
+.parade.charged .snow-pal figure{animation-duration:.38s}
+.parade .variant-result:before{content:"";position:absolute;inset:15% 4% 18%;z-index:-1;background:#fffdf5;border:4px double #769eca;box-shadow:0 8px 0 #97b7d877,0 0 30px #fff9;border-radius:20px}
+.parade .variant-result-label{color:#4578ac}
+.parade .variant-result-name{color:#21496e;text-shadow:0 2px 0 #fff}
+.parade .variant-result-artist{color:#557995}
+.parade .rare-skip{border-color:#7ba2c6;color:#385f83;background:#ffffffa8}
+@keyframes pal-enter{0%{opacity:0;transform:translateX(var(--entry)) rotate(var(--tilt)) scale(.5)}60%{opacity:1}100%{opacity:1;transform:translateX(0) rotate(var(--tilt)) scale(1)}}
+@keyframes pal-hop{from{transform:translateY(0)}to{transform:translateY(-12px) rotate(4deg)}}
+@keyframes parade-drift{from{transform:translateY(-8px) rotate(-8deg)}to{transform:translateY(10px) rotate(10deg)}}
+@media(max-height:590px){.variant-stage{gap:5px;padding-bottom:56px}.variant-scene{height:190px}.live-box{scale:.74}.parade .variant-scene{height:200px}.snow-pal{scale:.7}.variant-result-name{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.variant-stage{display:none!important}}
+/* Festival mode: the draw is a theatrical, temporary overlay. */
+.spectacle{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 46%,#b35a2b 0%,#8f3021 38%,#421619 76%,#281016 100%);color:#fff8e2;padding:15px 12px;animation:stage-enter .25s ease-out both}
+.spectacle:before{content:"";position:absolute;inset:10px;border:1px solid #dfba71;box-shadow:inset 0 0 0 4px #8e3328,inset 0 0 0 5px #d0a35e;pointer-events:none;z-index:3}
+.spectacle-inner{position:relative;z-index:2;width:min(100%,420px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.spectacle-kicker{color:#eed096;letter-spacing:.25em;font-size:11px;font-weight:700}
+.spectacle-title{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;color:#fff9d5;font-weight:700;font-size:clamp(24px,7vw,38px);line-height:1.35;margin:0;text-shadow:0 2px 0 #6d241b,0 0 19px #ffcf6c;min-height:1.35em}
+.spectacle-visual{height:clamp(200px,43vh,310px);width:min(78vw,315px);display:grid;place-items:center;position:relative}
+.spectacle-halo{position:absolute;width:min(72vw,270px);aspect-ratio:1;border-radius:50%;border:1px solid #e8c27a;box-shadow:0 0 0 5px #e5bf6b40,0 0 30px #efc46770,inset 0 0 30px #efc46745;animation:halo-breathe 1s ease-in-out infinite alternate}
+.spectacle-rays{position:absolute;inset:-70%;background:repeating-conic-gradient(from 0deg,#ffe9a427 0deg 7deg,transparent 7deg 30deg);mask-image:radial-gradient(circle,transparent 8%,#000 20%,#000a 48%,transparent 70%);animation:ray-spin 12s linear infinite}
+.spectacle .boxwrap{z-index:2;animation:power-box 2.55s cubic-bezier(.35,.04,.25,1) both;filter:drop-shadow(0 9px 13px #2e070b70)}
+.spectacle .box-image{filter:none}
+.spectacle .box-caption{color:#874145}
+.spectacle-slip{position:absolute;left:50%;top:36%;z-index:3;opacity:0;transform:translate(-50%,25px) rotate(-8deg) scale(.75);width:45px;height:72px;background:#fff4cf;border:2px solid #d1aa5f;box-shadow:0 0 20px #f7d174;text-align:center;display:grid;place-items:center;color:#a43123;font:700 28px "Yu Mincho",serif;transition:transform .55s cubic-bezier(.18,.85,.3,1.3),opacity .25s}
+.spectacle.arrival .spectacle-slip{opacity:1;transform:translate(-50%,-88px) rotate(9deg) scale(1.06)}
+.spectacle-lights{display:flex;justify-content:center;gap:clamp(3px,1.5vw,9px);min-height:32px;align-items:center;margin-top:3px}
+.spectacle-lights span{display:grid;place-items:center;width:clamp(22px,6vw,32px);height:clamp(22px,6vw,32px);border:1px solid #d5a96180;border-radius:50%;font-size:15px;color:#e2b66c;opacity:.38;background:#762e24;transition:opacity .2s,background .2s,transform .3s,color .2s,box-shadow .3s}
+.spectacle-lights span.lit{opacity:1;color:#923424;background:#ffedb6;box-shadow:0 0 9px #ffdb88;transform:translateY(-2px)}
+.spectacle-status{font-size:12px;color:#f2dba9;letter-spacing:.08em;margin:5px 0 0;min-height:20px}
+.spectacle.arrival .spectacle-title{animation:arrival-title .55s cubic-bezier(.2,.8,.2,1) both}
+.spectacle.arrival .spectacle-halo{animation:halo-arrival .7s ease-out both}
+.spectacle.exiting{animation:stage-exit .32s ease-in both}
+.celebration{position:fixed;z-index:120;inset:0;overflow:hidden;pointer-events:none}
+.celebration i{position:absolute;left:50%;top:32%;font-style:normal;line-height:1;font-weight:700;color:var(--c);font-size:var(--sz);opacity:0;animation:gold-burst var(--dur) cubic-bezier(.13,.68,.28,1) var(--delay) forwards}
+.celebration i.foil{width:var(--sz);height:calc(var(--sz)*.44);background:var(--c);border-radius:1px}
+.result.big-arrival{animation:result-arrival .6s cubic-bezier(.2,.7,.25,1) both}
+@keyframes stage-enter{from{opacity:0}to{opacity:1}}
+@keyframes stage-exit{from{opacity:1}to{opacity:0}}
+@keyframes ray-spin{to{transform:rotate(360deg)}}
+@keyframes halo-breathe{from{transform:scale(.94);opacity:.72}to{transform:scale(1.08);opacity:1}}
+@keyframes halo-arrival{from{transform:scale(1);opacity:1}to{transform:scale(1.55);opacity:0.15}}
+@keyframes power-box{0%{transform:translateY(18px) rotate(0) scale(.8)}12%{transform:translateY(-8px) rotate(-10deg) scale(1)}23%{transform:translateY(1px) rotate(12deg)}34%{transform:translateY(-12px) rotate(-16deg)}45%{transform:translateY(2px) rotate(17deg)}56%{transform:translateY(-16px) rotate(-20deg)}65%{transform:translateY(2px) rotate(20deg)}72%{transform:translateY(-20px) rotate(-23deg)}79%{transform:translateY(2px) rotate(23deg)}86%{transform:translateY(-16px) rotate(-10deg) scale(1.02)}93%{transform:translateY(0) rotate(5deg) scale(1.04)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes arrival-title{from{transform:scale(.75);opacity:.45}to{transform:scale(1);opacity:1}}
+@keyframes gold-burst{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}12%{opacity:1}75%{opacity:.9}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@keyframes result-arrival{0%{opacity:0;transform:translateY(35px)}65%{opacity:1;transform:translateY(-5px)}100%{opacity:1;transform:translateY(0)}}
+@media(max-height:570px){.spectacle .boxwrap{scale:.78}.spectacle-inner{gap:4px}.spectacle-visual{height:210px}.spectacle-halo{width:200px}}
+@media(prefers-reduced-motion:reduce){.spectacle,.celebration{display:none!important}.result.big-arrival{animation:none!important}}
+
+/* Festival 1000%: a three-act gold-and-vermilion spectacle. */
+.spectacle{background:radial-gradient(ellipse at 50% 42%,#722820 0%,#4b1620 42%,#200e19 77%,#100b14 100%);transition:background .7s ease}
+.spectacle:before{inset:8px;border:2px solid #f0cd85;box-shadow:inset 0 0 0 3px #5f261d,inset 0 0 0 4px #bd8e48,0 0 20px #d8a95060;z-index:8}
+.spectacle-inner{gap:10px;max-width:450px;transition:opacity .35s,transform .4s}
+.spectacle-kicker{font-size:12px;letter-spacing:.32em;color:#ffe3a2}
+.spectacle-title{font-size:clamp(23px,7.5vw,40px);text-shadow:0 2px 0 #4e1d1c,0 0 24px #ffbf4b}
+.spectacle-visual{height:clamp(230px,45vh,340px);width:min(91vw,345px)}
+.spectacle-rays{inset:-95%;background:repeating-conic-gradient(from 0deg,#ffdd8b38 0deg 2deg,#ffce6e08 2deg 8deg,transparent 8deg 18deg);animation:ray-spin 9s linear infinite}
+.spectacle-halo{width:min(77vw,295px);border:2px solid #e8c27a;box-shadow:0 0 0 7px #dcaf5c28,0 0 0 8px #e4c174,0 0 32px #eac46f86,inset 0 0 35px #eac46f46;animation:halo-breathe 1s ease-in-out infinite alternate}
+.festival-ring{position:absolute;left:50%;top:50%;width:min(83vw,322px);aspect-ratio:1;border:1px dashed #f5d899a8;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #f0ca5c19}
+.festival-ring:before,.festival-ring:after{content:"";position:absolute;inset:17px;border:1px solid #e5b15977;border-radius:50%}
+.festival-ring:after{inset:29px;border-style:dashed;opacity:.7}
+.festival-orbit{position:absolute;left:50%;top:50%;width:min(77vw,290px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+.festival-orbit span{position:absolute;left:var(--x);top:var(--y);width:35px;height:35px;display:grid;place-items:center;border:1px solid #f4ca75;border-radius:50%;font-size:21px;color:#ffefc0;background:#663126;opacity:.18;transform:translate(-50%,-50%) scale(.58);transition:opacity .25s,transform .35s,box-shadow .3s,background .25s}
+.festival-orbit span.lit{opacity:1;transform:translate(-50%,-50%) scale(1);box-shadow:0 0 12px 3px #f9d786;animation:orb-hover 1.7s ease-in-out infinite alternate}
+.spectacle .boxwrap{animation:mega-box 3s cubic-bezier(.36,.12,.27,1) both;filter:drop-shadow(0 0 17px #e6ad597a) drop-shadow(0 15px 15px #2e070b80)}
+.spectacle-slip{width:55px;height:84px;font-size:36px;z-index:5}
+.spectacle.charged .spectacle-rays{animation-duration:3.6s}
+.spectacle.charged .festival-ring{animation:ring-charge .9s ease-out both}
+.spectacle.charged .festival-orbit span.lit{background:#f8d98e;color:#9b3822;box-shadow:0 0 14px 4px #f9d786}
+.spectacle.charged .spectacle-title{animation:title-charge .55s ease-out both}
+.spectacle.arrival .spectacle-inner{opacity:0;transform:scale(.9);pointer-events:none}
+.spectacle.arrival .spectacle-rays{animation-duration:5s}
+.spectacle-sun{position:absolute;left:50%;top:47%;width:95vmin;aspect-ratio:1;transform:translate(-50%,-50%) scale(.15);opacity:0;border-radius:50%;background:radial-gradient(circle,#ffe9b6aa 0%,#f9c05f46 36%,transparent 69%);pointer-events:none;transition:opacity .6s,transform .7s ease-out;z-index:1}
+.spectacle.arrival .spectacle-sun{opacity:1;transform:translate(-50%,-50%) scale(1.22)}
+.festival-climax{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:36px 24px 78px;opacity:0;visibility:hidden;pointer-events:none;gap:8px;transition:opacity .25s}
+.spectacle.arrival .festival-climax{visibility:visible;opacity:1}
+.festival-medal{width:clamp(130px,50vw,208px);aspect-ratio:1;border:3px solid #ffe4a3;outline:1px solid #d9a74f;outline-offset:5px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 11px #e3b36133,0 0 60px #f0bc6499,inset 0 0 24px #f4d08485;background:radial-gradient(circle,#f7c971 0%,#b96c2e 60%,#783321 100%);color:#fff6c6;font:700 clamp(92px,34vw,150px)/1 "Hiragino Mincho ProN","Yu Mincho",serif;text-shadow:0 4px 0 #ad6429,0 0 18px #ffe6a2;opacity:0;transform:scale(.22) rotate(-18deg)}
+.spectacle.arrival .festival-medal{animation:medal-arrival .75s cubic-bezier(.15,.85,.2,1.25) both}
+.festival-cry{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#fff4c7;font-size:clamp(34px,13vw,66px);font-weight:800;line-height:1.2;letter-spacing:.04em;text-shadow:0 3px 0 #8a2c16,0 0 23px #ffd781;margin:12px 0 0;opacity:0}
+.spectacle.arrival .festival-cry{animation:climax-text .55s .18s ease-out both}
+.festival-song-label{font-size:11px;letter-spacing:.25em;color:#eacb8a;padding-top:8px;opacity:0}
+.festival-song{font-size:clamp(22px,8vw,36px);font-weight:800;line-height:1.25;color:#fff8e2;max-width:100%;overflow-wrap:anywhere;opacity:0;text-shadow:0 2px 8px #5d1f17}
+.spectacle.song-reveal .festival-song-label,.spectacle.song-reveal .festival-song{animation:climax-text .6s ease-out both}
+.festival-curtain{position:absolute;z-index:5;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#841f21 0,#9f3326 18%,#b6482c 29%,#822420 45%);box-shadow:inset 0 0 24px #310b16;opacity:0;pointer-events:none;transition:transform .72s cubic-bezier(.25,.65,.3,1),opacity .12s}
+.festival-curtain.left{left:0;border-right:3px solid #d9b46b;transform:translateX(-102%)}
+.festival-curtain.right{right:0;border-left:3px solid #d9b46b;transform:translateX(102%)}
+.spectacle.charged:not(.arrival) .festival-curtain{opacity:1;transform:translateX(0);transition:transform .4s ease-in,opacity .2s}
+.spectacle.arrival .festival-curtain{opacity:1}
+.festival-sparks{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.festival-sparks span{position:absolute;left:var(--l);top:var(--t);font-size:var(--size);color:#f9dfa3;opacity:0;animation:stage-snow var(--time) var(--delay) ease-in-out infinite}
+.spectacle-skip{position:absolute;bottom:max(17px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9;border:1px solid #e8c47d80;background:#3b182199;color:#f9e1a6;border-radius:30px;padding:9px 18px;font-size:12px;white-space:nowrap}
+.celebration i{left:var(--left);top:var(--top)}
+.celebration i.foil{border-radius:0;box-shadow:0 1px 0 #fff3}
+.result.big-arrival{animation:result-arrival .8s cubic-bezier(.2,.7,.25,1) both}
+@keyframes orb-hover{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+@keyframes ring-charge{0%{transform:translate(-50%,-50%) scale(.86) rotate(0);opacity:.6}100%{transform:translate(-50%,-50%) scale(1.2) rotate(100deg);opacity:1}}
+@keyframes title-charge{from{transform:translateY(12px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@keyframes mega-box{0%{transform:translateY(28px) rotate(0) scale(.6)}12%{transform:translateY(-14px) rotate(-12deg) scale(1)}24%{transform:translateY(6px) rotate(16deg)}34%{transform:translateY(-14px) rotate(-20deg)}45%{transform:translateY(4px) rotate(24deg)}55%{transform:translateY(-22px) rotate(-26deg)}64%{transform:translateY(4px) rotate(26deg)}73%{transform:translateY(-21px) rotate(-22deg)}82%{transform:translateY(-40px) rotate(18deg) scale(1.12)}91%{transform:translateY(3px) rotate(-6deg) scale(.97)}100%{transform:translateY(-22px) rotate(0) scale(1.08)}}
+@keyframes medal-arrival{0%{opacity:0;transform:scale(.22) rotate(-18deg)}65%{opacity:1;transform:scale(1.08) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes climax-text{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes stage-snow{0%{opacity:0;transform:translateY(-30px) rotate(0)}35%{opacity:.7}75%{opacity:.7}100%{opacity:0;transform:translateY(40px) rotate(50deg)}}
+@media(max-height:570px){.spectacle-visual{height:200px}.festival-ring{width:205px}.festival-orbit{width:188px}.festival-orbit span{width:27px;height:27px;font-size:16px}.festival-medal{width:120px;font-size:84px}.festival-cry{font-size:32px;margin-top:6px}.festival-climax{gap:4px;padding-bottom:55px}.festival-song{font-size:22px}.spectacle-inner{gap:4px}}
+
+
+/* The other three shows get their own celebratory finale, rather than
+   borrowing the golden shrine sequence wholesale. */
+.variant-finale{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s}
+.variant-stage.reveal .variant-finale{opacity:1}
+.variant-burst-particle{position:absolute;left:var(--x);top:var(--y);width:var(--sz);height:var(--sz);display:grid;place-items:center;background:var(--c);color:var(--c);opacity:0;transform:scale(.1);font-style:normal}
+.variant-stage.reveal .variant-burst-particle{animation:variant-burst var(--dur) var(--delay) cubic-bezier(.11,.65,.25,1) both}
+.variant-burst-particle.foil{height:calc(var(--sz)*.40);box-shadow:0 1px 0 #fffb}
+.variant-burst-particle.snow{background:transparent;font-size:var(--sz);width:auto;height:auto;line-height:1}
+.variant-burst-particle.spark{background:transparent;font-size:var(--sz);line-height:1;text-shadow:0 0 6px var(--c)}
+.variant-burst-particle.pixel{border:1px solid #fff7;box-shadow:inset -3px -3px 0 #9b812440}
+.variant-medal{position:relative;display:grid;place-items:center;width:clamp(70px,23vw,105px);aspect-ratio:1;font-weight:1000;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(45px,15vw,72px);line-height:1;flex:none;opacity:0}
+.variant-stage.reveal .variant-medal{animation:variant-medal-pop .65s cubic-bezier(.16,.77,.25,1.18) both}
+.variant-result-label{font-size:clamp(20px,6.8vw,32px)}
+/* Live: full-on concert finale, gold spotlights and glitter cannons. */
+.live .variant-medal{border-radius:50%;color:#fff5c2;background:radial-gradient(circle,#f4d166,#b67b2d 75%);border:3px double #ffe9a6;box-shadow:0 0 0 5px #d7a75266,0 0 45px #f5d27c88;text-shadow:0 3px 0 #a36a26}
+.live .variant-result:before{inset:11% 4% 14%;border:3px double #ffdda0;box-shadow:0 0 35px #f5d17b88,inset 0 0 30px #c2a36a55;background:repeating-linear-gradient(0deg,#151b38 0px,#151b38 3px,#23345e 4px,#151b38 5px)}
+.live .variant-result-label{color:#ffdd88;text-shadow:0 2px 0 #594126,0 0 12px #f9cd7099}
+.live .variant-result-name{text-shadow:0 0 24px #ffcf6f,0 2px 0 #472918}
+.live .variant-finale:before,.live .variant-finale:after{content:"";position:absolute;bottom:-15%;width:50%;height:95%;background:linear-gradient(0deg,#ffda8355,#ffefa62d 45%,transparent);clip-path:polygon(0 100%,10% 100%,100% 0,0 0);transform-origin:bottom center;animation:gold-beam-sweep 1.4s ease-in-out infinite alternate}
+.live .variant-finale:before{left:-3%;transform:rotate(20deg)}
+.live .variant-finale:after{right:-3%;transform:scaleX(-1) rotate(20deg)}
+.live.charged .live-truss{filter:drop-shadow(0 0 12px #ffe5ab)}
+/* Arcade: a theatrical golden 'clear' screen with pixel fireworks. */
+.arcade .variant-medal{font-family:ui-monospace,"Menlo","Hiragino Kaku Gothic ProN",monospace;color:#614b1e;border:4px solid #fff0a0;background:#ffdc69;box-shadow:inset -7px -7px 0 #d1a13b,0 0 0 4px #967938,0 0 0 8px #ffe39d55;text-shadow:2px 2px 0 #fff3b2;border-radius:3px}
+.arcade.reveal{background:#433014;box-shadow:inset 0 0 0 7px #6b4c23,inset 0 0 0 9px #e5c56a}
+.arcade.reveal .variant-decor{background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#211b123d 4px,#211b123d 5px),radial-gradient(ellipse at center,#9a7434,#342a18 72%)}
+.arcade .variant-result:before{inset:12% 5% 15%;background:#3c321d;border:4px solid #ffdf79;box-shadow:inset 0 0 0 5px #805d28,0 7px 0 #231907,0 0 25px #ffe5a14d}
+.arcade .variant-result-label{color:#ffea85;text-shadow:3px 3px 0 #8d6c28}
+.arcade .variant-result-name{color:#fff7d8;text-shadow:3px 3px 0 #84612a}
+.arcade .variant-result-artist{color:#ecd192}
+.arcade .variant-finale:before{content:"";position:absolute;inset:5%;border:7px dashed #edc76c77;box-shadow:0 0 15px #ffe38c77;animation:retro-frame .85s ease-out both}
+.arcade.reveal .variant-head{color:#ffecae}
+.arcade .variant-burst-particle.pixel{animation-timing-function:steps(15,end)}
+/* Parade: red and gold festival pennants, golden snowfall and nine cheering snowmen. */
+.parade .variant-medal{background:#a93329;color:#fff3cb;border:3px double #efcf8b;border-radius:50%;box-shadow:0 3px 0 #88251d,0 0 0 5px #d6ad5b66;text-shadow:0 2px 0 #75291f}
+.parade .variant-result:before{inset:11% 4% 24%;border:4px double #d2a654;background:#fffaf0;box-shadow:0 7px 0 #a83a2d66,0 0 20px #fff9;border-radius:12px}
+.parade .variant-result{padding-bottom:125px}
+.parade .variant-result-label{color:#a83a2d;text-shadow:0 1px 0 #fff}
+.parade .variant-result-name{color:#30496b}
+.parade .variant-result-artist{color:#957445}
+.parade .variant-head{color:#a13a2d}
+.parade .variant-finale:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fff1ab77,transparent 70%);animation:rare-in .6s ease-out both}
+.parade-bunting{position:absolute;top:13%;left:4%;right:4%;height:31px;display:flex;justify-content:space-around;transform:rotate(-5deg);border-top:2px solid #bda869}
+.parade-bunting span{width:clamp(14px,5vw,24px);height:24px;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--c);filter:drop-shadow(0 2px 0 #b58943)}
+.parade-bunting.second{top:20%;transform:rotate(5deg)}
+.pal-flag{position:absolute;z-index:4;left:64px;top:20px;width:2px;height:41px;background:#95733b;opacity:0;transform:rotate(-14deg) translateY(10px);transform-origin:bottom;transition:transform .35s,opacity .3s}
+.pal-flag:after{content:"福";position:absolute;left:0;top:0;display:grid;place-items:center;color:#ffe8ba;background:#ab3429;width:24px;height:19px;border:1px solid #dab465;font:700 12px "Yu Mincho",serif}
+.parade.charged .snow-pal:nth-child(3n+1) .pal-flag{opacity:1;transform:rotate(12deg) translateY(0)}
+.parade.reveal .variant-scene{position:absolute;bottom:59px;left:0;right:0;width:100%;height:95px;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:1fr;gap:0;padding:0;opacity:1;transform:none;z-index:5}
+.parade.reveal .snow-pal{animation:none;opacity:1;transform:scale(.47);transform-origin:center center}
+.parade.reveal .snow-pal figure{animation:pal-hop .5s var(--delay) ease-in-out infinite alternate}
+@keyframes variant-medal-pop{0%{opacity:0;transform:scale(.13) rotate(-19deg)}70%{opacity:1;transform:scale(1.13) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes variant-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}13%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.75)}}
+@keyframes gold-beam-sweep{from{opacity:.44}to{opacity:.94}}
+@keyframes retro-frame{from{transform:scale(.85);opacity:.35}to{transform:scale(1);opacity:1}}
+@media(max-height:590px){.variant-medal{width:68px;font-size:45px}.variant-result{gap:6px}.parade .variant-result{padding-bottom:105px}.parade.reveal .variant-scene{bottom:42px;height:70px}.parade.reveal .snow-pal{transform:scale(.38)}.parade .variant-result:before{inset:10% 4% 28%}}
+
+
+/* New-year limited productions — stylized ornamental stagecraft, not AI illustrations. */
+.ny-stage{position:fixed;inset:0;z-index:100;isolation:isolate;overflow:hidden;display:grid;place-items:center;text-align:center;padding:35px 16px 70px;color:#fff7d5;background:radial-gradient(ellipse at 50% 42%,#bc4931 0%,#852522 51%,#3e141d 100%);font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;animation:rare-in .35s ease-out both}
+.ny-stage.out{animation:rare-out .38s ease-in both}
+.ny-frame{position:absolute;inset:10px;border:2px solid #ead095;box-shadow:inset 0 0 0 4px #8a3428,inset 0 0 0 5px #be9558;z-index:5;pointer-events:none}
+.ny-stage-head{position:absolute;top:max(24px,calc(env(safe-area-inset-top) + 12px));left:16px;right:16px;z-index:6;color:#ffeac0;font-size:12px;letter-spacing:.28em;font-weight:700;text-shadow:0 1px 5px #64261e}
+.ny-title{position:absolute;top:max(62px,calc(env(safe-area-inset-top) + 48px));left:16px;right:16px;z-index:6;color:#fff7dc;font-size:clamp(22px,7vw,38px);font-weight:700;letter-spacing:.05em;line-height:1.25;margin:0;text-shadow:0 2px 0 #67251f,0 0 13px #e0bd6b}
+.ny-scene{position:relative;z-index:2;width:min(90vw,370px);height:clamp(235px,47vh,345px);display:grid;place-items:center;transition:opacity .4s,transform .55s;isolation:isolate;margin-top:15px}
+.ny-decor{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.ny-rays{position:absolute;inset:-95%;background:repeating-conic-gradient(from 0deg,#ffe4a330 0deg 4deg,transparent 4deg 18deg);mask-image:radial-gradient(circle,transparent 7%,#000 21%,#000a 50%,transparent 70%);animation:ny-rays-turn 13s linear infinite}
+.ny-pattern{position:absolute;inset:0;background:radial-gradient(circle,#ffe9acb0 1px,transparent 1.6px);background-size:29px 29px;opacity:.22}
+.ny-lantern{position:absolute;top:0;left:var(--x);transform:translateX(-50%);width:30px;height:65px;display:grid;place-items:center;opacity:.9}
+.ny-lantern:before{content:"";height:40px;width:1px;background:#e3c079;position:absolute;top:-6px}
+.ny-lantern:after{content:"";position:absolute;top:25px;width:25px;height:30px;border:2px solid #efc977;border-radius:50%;background:repeating-linear-gradient(0deg,#c94c34 0 3px,#db6d40 4px 6px);box-shadow:0 0 22px #f4ba59}
+.ny-burst{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .35s}
+.ny-stage.reveal .ny-burst{opacity:1}
+.ny-burst i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:calc(var(--size)*.46);background:var(--c);box-shadow:0 1px 0 #fff9;opacity:0;transform:scale(.2);line-height:1;font-style:normal}
+.ny-burst i.star{background:transparent;color:var(--c);height:auto;width:auto;font-size:var(--size);box-shadow:none;text-shadow:0 0 6px #eabd69}
+.ny-stage.reveal .ny-burst i{animation:ny-confetti var(--duration) var(--delay) cubic-bezier(.13,.73,.25,1) both}
+.ny-result{position:absolute;z-index:4;inset:0;padding:66px 20px 80px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .35s}
+.ny-stage.reveal .ny-result{visibility:visible;opacity:1}
+.ny-stage.reveal .ny-scene{opacity:0;transform:scale(1.1) translateY(10px)}
+.ny-stage.reveal .ny-title{opacity:0;transition:opacity .3s}
+.ny-result:before{content:"";position:absolute;z-index:-1;inset:14% 5% 17%;border:3px double #f3d49a;box-shadow:0 0 38px #f8cd7290,inset 0 0 22px #a87a4766;background:linear-gradient(145deg,#a33027ee,#791e21ed)}
+.ny-result-seal{display:grid;place-items:center;aspect-ratio:1;width:clamp(84px,27vw,120px);border:3px double #fff1ad;outline:1px solid #f6c56b;outline-offset:4px;border-radius:50%;color:#fff8d2;background:radial-gradient(circle,#f1c45d,#bb722c);text-shadow:0 3px 0 #a36227;box-shadow:0 0 30px #ffe1a1a0;font-size:clamp(51px,17vw,82px);font-weight:900;line-height:1;opacity:0}
+.ny-stage.reveal .ny-result-seal{animation:variant-medal-pop .72s cubic-bezier(.16,.77,.25,1.18) both}
+.ny-result-label{font-size:clamp(17px,5.5vw,27px);font-weight:800;color:#ffe9b0;letter-spacing:.1em;opacity:0}
+.ny-song{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;font-weight:900;font-size:clamp(25px,9vw,44px);line-height:1.22;max-width:100%;overflow-wrap:anywhere;color:#fffbee;text-shadow:0 2px 8px #642519;opacity:0}
+.ny-artist{font-family:-apple-system,sans-serif;font-size:15px;letter-spacing:.12em;color:#ffe6b5;opacity:0}
+.ny-stage.reveal .ny-result-label{animation:rare-text .6s .30s both}
+.ny-stage.reveal .ny-song{animation:rare-text .7s .45s cubic-bezier(.2,.8,.2,1) both}
+.ny-stage.reveal .ny-artist{animation:rare-text .6s .7s both}
+.ny-stage .rare-skip{border-color:#efcd8c;color:#ffe5b5;background:#521e22cc}
+/* 鏡餅: a little theatrical stacking act. */
+.ny-stage.mochi{background:radial-gradient(ellipse at 50% 44%,#b9342b 0%,#8d272b 45%,#461923 100%)}
+.mochi-pedestal{position:relative;width:255px;height:245px;margin-top:25px}
+.mochi-tray{position:absolute;bottom:33px;left:16px;width:223px;height:22px;border-radius:5px 5px 8px 8px;background:linear-gradient(0deg,#79281e,#be4730 58%,#e6ac60 60%,#f0cf85 80%,#9c3b29 81%);box-shadow:0 6px 0 #45191b}
+.mochi-tray:after{content:"";position:absolute;top:22px;left:40px;right:40px;height:33px;border:2px solid #ca9452;border-top:none;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7b291e,#b43b28 50%,#7a271f);box-shadow:0 4px 0 #341316}
+.mochi-paper{position:absolute;bottom:55px;left:27px;width:201px;height:13px;background:#fff3d4;box-shadow:0 3px 0 #b83d35;z-index:2}
+.mochi-piece{position:absolute;left:50%;border:1px solid #deccb0;background:radial-gradient(ellipse at 38% 28%,#fffef5 0%,#fff7e2 49%,#e6d3b2 100%);box-shadow:inset 0 -8px 12px #b79d7340,0 7px 17px #471b1855;transform:translate(-50%,-130px) scale(.8);opacity:0}
+.mochi-bottom{width:190px;height:78px;bottom:64px;border-radius:48% 48% 38% 38%}
+.mochi-top{width:145px;height:67px;bottom:128px;border-radius:48% 48% 40% 40%}
+.mochi-orange{position:absolute;left:50%;bottom:190px;width:51px;height:43px;transform:translate(-50%,-125px) scale(.8);opacity:0;background:radial-gradient(circle at 33% 25%,#ffcb73,#e7882a 69%,#b5581d);border:1px solid #e5ae4d;border-radius:47%;box-shadow:inset -5px -4px 0 #aa4e1c33,0 4px 9px #57302177}
+.mochi-orange:before{content:"";position:absolute;width:27px;height:12px;left:24px;top:-6px;background:linear-gradient(135deg,#6d9e58,#295b39);border-radius:75% 0 75% 0;transform:rotate(-18deg)}
+.mochi-piece.placed,.mochi-orange.placed{animation:mochi-drop .67s cubic-bezier(.15,.76,.27,1.2) both}
+.mochi-ribbon{position:absolute;left:0;right:0;bottom:24px;height:35px;z-index:3;opacity:0;transition:opacity .4s}
+.mochi-ribbon:before,.mochi-ribbon:after{content:"";position:absolute;left:calc(50% - 70px);width:70px;top:5px;height:32px;border:3px solid #f3d99e;border-radius:65% 15% 65% 15%;transform:rotate(-30deg)}
+.mochi-ribbon:after{left:50%;transform:rotate(30deg) scaleX(-1)}
+.mochi.charged .mochi-ribbon{opacity:1}
+@keyframes mochi-drop{0%{opacity:0;transform:translate(-50%,-145px) scale(.7)}62%{opacity:1;transform:translate(-50%,6px) scale(1.04,.94)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+/* 門松: two symmetrical pine and bamboo ornaments open a New Year gate. */
+.ny-stage.kadomatsu{background:radial-gradient(ellipse at 50% 50%,#a63328,#76241f 50%,#3a141b)}
+.kado-pair{position:relative;width:min(94vw,360px);height:255px;display:flex;align-items:flex-end;justify-content:space-between;gap:3px}
+.kado-plant{position:relative;width:142px;height:225px;opacity:0;filter:drop-shadow(0 7px 7px #471c1a88)}
+.kado-plant.left{transform:translateX(-70vw)}
+.kado-plant.right{transform:translateX(70vw)}
+.kado-plant.placed{animation:kado-slide .85s cubic-bezier(.16,.8,.27,1.08) both}
+.kado-pot{position:absolute;bottom:0;left:23px;width:96px;height:66px;background:repeating-linear-gradient(90deg,#ab783f 0 5px,#d7a866 5px 10px,#b98443 10px 13px);border-radius:8px 8px 19px 19px;border:2px solid #d1ae6c;box-shadow:inset 0 -5px 0 #7a502c;z-index:2}
+.kado-pot:after{content:"";position:absolute;top:25px;left:0;right:0;height:12px;border-block:2px solid #e4c487;background:#a83a29}
+.kado-bamboo{position:absolute;bottom:52px;width:26px;border-radius:10px 10px 4px 4px;background:linear-gradient(90deg,#376b43,#96c478 42%,#4d874d 71%,#285c3e);border:1px solid #376b43;box-shadow:inset -3px 0 0 #285b3c50}
+.kado-bamboo:before{content:"";position:absolute;left:0;right:0;top:-3px;height:14px;transform:skewY(-17deg);background:#e6d5a1;border:2px solid #81a261;border-radius:50%}
+.kado-bamboo:after{content:"";position:absolute;left:0;right:0;top:49%;height:5px;border-block:1px solid #386b42;background:#8ebc71}
+.kado-bamboo.b1{height:118px;left:32px}.kado-bamboo.b2{height:169px;left:59px}.kado-bamboo.b3{height:135px;left:86px}
+.kado-pine{position:absolute;left:9px;right:9px;bottom:44px;height:84px;z-index:1}
+.kado-pine span{position:absolute;left:50%;bottom:0;width:3px;height:85px;transform-origin:bottom;transform:rotate(var(--rot));background:#335e3a}
+.kado-pine span:before{content:"";position:absolute;left:-18px;top:0;width:39px;height:75px;background:repeating-linear-gradient(145deg,#346c43 0 2px,#5c934d 2px 4px,transparent 4px 7px);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.kado-ribbon{position:absolute;z-index:3;left:47px;bottom:26px;width:52px;height:30px;color:#fff5d3;background:#b5322a;border:2px double #f3d795;font:700 21px "Yu Mincho",serif;display:grid;place-items:center;box-shadow:0 2px 0 #7d2c22}
+.kado-gate{position:absolute;inset:3% 8% 1%;border:2px solid #e6bb70;border-bottom:0;box-shadow:inset 0 0 22px #e8b35c33;opacity:.4;z-index:-1;transition:opacity .5s}
+.kado-gate:before{content:"";position:absolute;top:-10px;left:-12px;right:-12px;height:14px;background:linear-gradient(0deg,#cda75c,#f5d58e);border:1px solid #9e642e}
+.kadomatsu.charged .kado-gate{opacity:1}
+.kado-curtain{position:absolute;inset:0;z-index:3;pointer-events:none;display:flex;overflow:hidden}
+.kado-curtain span{width:50%;height:100%;background:repeating-linear-gradient(90deg,#a43127 0 12%,#fff5d4 12% 24%);border-inline:2px solid #dcae68;box-shadow:inset 0 0 20px #60212288;transform:translateX(-101%);transition:transform .6s cubic-bezier(.2,.7,.25,1);opacity:.8}
+.kado-curtain span+span{transform:translateX(101%)}
+.kadomatsu.charged .kado-curtain span{transform:translateX(-72%)}
+.kadomatsu.charged .kado-curtain span+span{transform:translateX(72%)}
+@keyframes kado-slide{to{transform:translateX(0);opacity:1}}
+/* 初日の出: stylized horizon, mountain silhouette and a rising golden sun. */
+.ny-stage.sunrise{background:linear-gradient(180deg,#23345b 0%,#5b567e 37%,#c6735d 76%,#f6b872 100%);transition:background .65s}
+.sunrise .ny-frame{border-color:#e1c898;box-shadow:inset 0 0 0 4px #d4b57a2d}
+.sunrise .ny-decor:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fbca8c 0%,#ffdd9c 38%,#eea16c 66%,#8e6685 100%);opacity:0;transition:opacity .85s}
+.sunrise.charged .ny-decor:before{opacity:1}
+.sunrise .ny-title,.sunrise .ny-stage-head{text-shadow:0 2px 6px #483d5c}
+.sun-landscape{position:absolute;inset:-25% -15% -18%;overflow:hidden}
+.sun-disc{position:absolute;left:50%;top:62%;width:min(43vw,175px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 45% 30%,#fffad0,#ffe08a 65%,#efac55);box-shadow:0 0 50px #ffce6dbb,0 0 0 8px #ffda9f33;transform:translate(-50%,30%);transition:transform 1.6s cubic-bezier(.16,.7,.2,1),box-shadow 1s}
+.sunrise.charged .sun-disc{transform:translate(-50%,-111%);box-shadow:0 0 80px #ffe8a9d6,0 0 0 14px #ffda9f44}
+.sun-mountain{position:absolute;bottom:15%;left:-5%;right:-5%;height:47%;background:linear-gradient(150deg,#6f789e,#354e78);clip-path:polygon(0 100%,22% 67%,36% 40%,44% 13%,56% 13%,64% 40%,78% 67%,100% 100%);z-index:2}
+.sun-mountain:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff7ec,#e5e9f6);clip-path:polygon(36% 40%,44% 13%,56% 13%,64% 40%,57% 34%,52% 45%,47% 33%,42% 44%)}
+.sun-hill{position:absolute;bottom:12%;width:110%;height:25%;left:-5%;background:#455c77;clip-path:polygon(0 25%,17% 10%,31% 30%,51% 0,76% 28%,100% 4%,100% 100%,0 100%);z-index:3}
+.sun-water{position:absolute;bottom:0;left:0;right:0;height:19%;z-index:4;background:repeating-linear-gradient(0deg,#d9d1c8 0px,#e5d8cb 2px,#8c9cb0 3px,#8c9cb0 9px);box-shadow:inset 0 11px 18px #e6ba8f90}
+.sun-water:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 25%,#ffca7977 49%,transparent 75%);opacity:0;transition:opacity .7s}
+.sunrise.charged .sun-water:before{opacity:1}
+.sunrise .ny-result:before{background:linear-gradient(145deg,#b06f47ed,#76506be8);border-color:#ffe4b1}
+.sunrise .ny-result-seal{background:radial-gradient(circle,#fff1b2,#d99843);color:#fffbea}
+/* 宝船: a lacquered ship carries a crew of nine tiny snowmen. */
+.ny-stage.boat{background:linear-gradient(180deg,#a62b2c 0%,#d5673b 55%,#f4ca85 70%,#537f9e 70%,#274e7d 100%)}
+.boat-waves{position:absolute;left:-10%;right:-10%;bottom:0;height:28%;background:repeating-linear-gradient(0deg,#416d91 0 10px,#5c89a4 12px 15px,#3b6488 18px 26px);transform:rotate(-2deg);opacity:.76}
+.boat-waves:after{content:"";position:absolute;inset:5px;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 13px,#f4e7c75e 14px 16px,transparent 17px 26px);background-size:65px 35px;animation:boat-wave 2.2s linear infinite}
+.treasure-ship{position:relative;width:310px;height:260px;opacity:0;transform:translateX(-100vw) rotate(-7deg);filter:drop-shadow(0 10px 9px #2b365255)}
+.treasure-ship.placed{animation:ship-enter 1.25s cubic-bezier(.16,.75,.24,1) both}
+.ship-mast{position:absolute;width:6px;height:200px;left:151px;top:6px;background:linear-gradient(90deg,#8f5d2f,#d2a261,#754721);border-radius:3px;z-index:1}
+.ship-sail{position:absolute;left:69px;top:8px;width:171px;height:132px;background:linear-gradient(130deg,#fff8df,#f3dca1);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);border:2px solid #d2ad62;box-shadow:inset -8px -8px 0 #c49b4c33;z-index:2;display:grid;place-items:center;transform-origin:top;transform:scaleY(.04);transition:transform .55s cubic-bezier(.25,.8,.3,1.10)}
+.boat.charged .ship-sail{transform:scaleY(1)}
+.ship-sail strong{font:900 69px "Hiragino Mincho ProN","Yu Mincho",serif;color:#ab392b;line-height:1}
+.ship-hull{position:absolute;bottom:9px;left:4px;width:302px;height:78px;background:linear-gradient(0deg,#7a2b23 0%,#bd512e 25%,#ad3829 75%,#f4cc83 77%,#d1a15c 84%,#7e2f24 86%);clip-path:polygon(0 0,100% 0,85% 74%,73% 100%,25% 100%,13% 74%);z-index:5;box-shadow:inset 0 -6px 0 #5e271f}
+.ship-hull:after{content:"";position:absolute;inset:28px 30px 10px;background:repeating-linear-gradient(90deg,#d09f5b55 0 6px,transparent 7px 14px);border:1px solid #e4b96f66}
+.ship-crew{position:absolute;z-index:4;left:24px;right:24px;bottom:70px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0;height:89px}
+.ship-pal{width:46px;height:46px;position:relative;opacity:0;transform:translateY(35px)}
+.boat.charged .ship-pal{animation:ship-pal-in .55s var(--delay) cubic-bezier(.18,.8,.3,1.15) both}
+.ship-pal .snow-pal{position:absolute;left:-17px;top:-28px;width:80px;height:100px;opacity:1;transform:scale(.54);animation:none;transform-origin:center}
+.ship-pal .snow-pal figure{animation:pal-hop .7s var(--delay) ease-in-out infinite alternate}
+.ship-ornament{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:34px;height:34px;border:2px double #ffe1a2;border-radius:50%;background:#a53022;color:#ffe3a9;display:grid;place-items:center;z-index:6;font:700 23px "Yu Mincho",serif}
+.boat .ny-result:before{background:linear-gradient(145deg,#a63228ee,#7b2f2bec);border-color:#ffe4a0}
+@keyframes ship-enter{to{opacity:1;transform:translateX(0) rotate(0)}}
+@keyframes ship-pal-in{to{opacity:1;transform:translateY(0)}}
+@keyframes boat-wave{to{transform:translateX(65px)}}
+@keyframes ny-rays-turn{to{transform:rotate(360deg)}}
+@keyframes ny-confetti{0%{opacity:0;transform:scale(.15)}12%{opacity:1}76%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.7)}}
+@media(max-height:590px){.ny-scene{scale:.78;margin-top:18px}.ny-result{gap:5px;padding:50px 18px 64px}.ny-result-seal{width:74px;font-size:49px}.ny-title{font-size:23px}.ny-result:before{inset:10% 4% 13%}.ny-song{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.ny-stage{display:none!important}}
+
+
+/* Art direction: each seasonal piece is now a complete graphic composition.
+   The motifs stay in the scene during the result, not pasted over a common
+   red stage and removed before a generic card. */
+.ny-stage .ny-rays,.ny-stage .ny-pattern,.ny-stage .ny-lantern{display:none}
+.ny-stage .ny-scene{position:absolute;top:50%;left:50%;margin:0;transform:translate(-50%,-43%);transition:transform .7s cubic-bezier(.2,.75,.25,1),opacity .4s;opacity:1}
+.ny-stage.reveal .ny-scene{transform:translate(-50%,calc(-50% + 24vh)) scale(.65);opacity:1}
+.ny-stage .ny-result{padding:clamp(61px,12vh,103px) 22px 24px;justify-content:flex-start;gap:7px;text-align:center;transition:opacity .45s}
+.ny-stage .ny-result:before{display:none}
+.ny-stage .ny-result-seal{width:clamp(49px,16vw,68px);font-size:clamp(31px,11vw,46px);border-radius:7px;box-shadow:none;outline:none;line-height:1}
+.ny-stage .ny-result-label{font-size:clamp(13px,4.4vw,19px);letter-spacing:.1em}
+.ny-stage .ny-song{font-size:clamp(23px,8vw,38px);line-height:1.27;max-width:min(100%,430px);text-shadow:none}
+.ny-stage .ny-artist{font-size:13px}
+.ny-stage.reveal .ny-result-seal{animation:variant-medal-pop .55s cubic-bezier(.16,.77,.25,1.18) both}
+.ny-stage.reveal .ny-result-label{animation:rare-text .55s .22s both}
+.ny-stage.reveal .ny-song{animation:rare-text .7s .36s both}
+.ny-stage.reveal .ny-artist{animation:rare-text .5s .54s both}
+/* 1. Kagami mochi as a two-color New Year print: ivory, cinnabar, brass. */
+.ny-stage.mochi{background:#f6edda;color:#97382b}
+.mochi .ny-frame{border:1px solid #b99a64;box-shadow:inset 0 0 0 4px #f5ebd4,inset 0 0 0 5px #bfaa7e}
+.mochi .ny-stage-head,.mochi .ny-title{color:#a33a2c;text-shadow:none}
+.mochi .ny-decor:before{content:"";position:absolute;left:50%;top:46%;width:min(82vw,330px);aspect-ratio:1;border-radius:50%;background:#b94030;transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.22,.75,.25,1);box-shadow:none}
+.mochi.reveal .ny-decor:before{transform:translate(-50%,calc(-50% + 25vh)) scale(.68)}
+.mochi .ny-decor:after{content:"";position:absolute;left:13%;right:13%;bottom:7%;height:17%;border-block:1px solid #bf9d61;background:repeating-linear-gradient(0deg,transparent 0 13px,#bfa77426 13px 14px,transparent 14px 22px);opacity:.65}
+.mochi .mochi-pedestal{margin-top:0;filter:none}
+.mochi .mochi-tray{background:#9c392d;border-bottom:3px solid #d8b474;box-shadow:none}
+.mochi .mochi-tray:after{background:#a1392a;border:1px solid #d8b474;border-top:0;box-shadow:none}
+.mochi .mochi-paper{background:#fff9e8;box-shadow:0 3px 0 #d8b474}
+.mochi .mochi-piece{background:#fffaf0;border:1.2px solid #d6c6a3;box-shadow:inset 0 -8px 0 #e9dfc7}
+.mochi .mochi-orange{background:#ed9739;border:1px solid #d47a2d;box-shadow:inset -5px -4px 0 #d47a2d33}
+.mochi .mochi-orange:before{background:#4c714b}
+.mochi .mochi-ribbon:before,.mochi .mochi-ribbon:after{border-color:#fff1ca}
+.mochi .ny-result-seal{background:#a6382c;color:#fff3d4;border:2px solid #a6382c;text-shadow:none;box-shadow:inset 0 0 0 2px #f7ebd8}
+.mochi .ny-song{color:#733b30}.mochi .ny-result-label,.mochi .ny-artist{color:#a33a2c}
+.mochi .rare-skip{background:#f4ead4;color:#933b2e;border-color:#c4a879}
+/* 2. Kadomatsu as a symmetrical pine-green gate: straight bamboo rhythm, no shared rays. */
+.ny-stage.kadomatsu{background:#244f42;color:#ffefd0}
+.kadomatsu .ny-decor:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12%,#d6c08123 12% 12.3%,transparent 12.3% 21%);mask-image:linear-gradient(90deg,#000,transparent 44%,transparent 56%,#000)}
+.kadomatsu .ny-decor:after{content:"";position:absolute;inset:10% 13% 10%;border:1px solid #c9ad69;outline:1px solid #c9ad6950;outline-offset:6px}
+.kadomatsu .ny-frame{border-color:#bda368;box-shadow:inset 0 0 0 4px #244f42,inset 0 0 0 5px #d5b471}
+.kadomatsu .ny-title,.kadomatsu .ny-stage-head{color:#f5e5b6;text-shadow:none}
+.kadomatsu .kado-gate{border:1px solid #d2b376;box-shadow:none;opacity:.9}
+.kadomatsu .kado-gate:before{background:#d2b376;border:none}
+.kadomatsu .kado-plant{filter:none}
+.kadomatsu .kado-pot{background:repeating-linear-gradient(90deg,#b38b4c 0 3px,#d9b97a 3px 8px);border:1px solid #d3ad68;box-shadow:inset 0 -5px 0 #a98444}
+.kadomatsu .kado-pot:after{background:#a63d2b;border-color:#edd19a}
+.kadomatsu .kado-bamboo{background:#79a56d;border:1px solid #345c42;box-shadow:inset -5px 0 0 #547d51}
+.kadomatsu .kado-bamboo:before{background:#ead7a4;border:1px solid #5a8c51}
+.kadomatsu .kado-bamboo:after{background:#b0be87;border-color:#527b4e}
+.kadomatsu .kado-pine span:before{background:repeating-linear-gradient(150deg,#36694a 0 2px,#6b9563 2px 4px,transparent 4px 7px)}
+.kadomatsu .kado-ribbon{background:#a73a30;border-color:#d6b978;box-shadow:none}
+.kadomatsu .kado-curtain span{background:repeating-linear-gradient(90deg,#254c40 0 12%,#335c47 12% 21%,#b99c61 21% 22%);border-inline:1px solid #cbaa66;box-shadow:none;opacity:1}
+.kadomatsu .ny-result-seal{background:#d9ba77;color:#244f42;border:2px solid #ead7a5;text-shadow:none;box-shadow:0 0 0 3px #c9ae6940}
+.kadomatsu .ny-result-label,.kadomatsu .ny-song,.kadomatsu .ny-artist{color:#fff2cf}
+.kadomatsu .rare-skip{background:#244f42;color:#e9cf9a;border-color:#c0a166}
+/* 3. Dawn is an entire landscape: the horizon remains visible as the name appears. */
+.ny-stage.sunrise{background:linear-gradient(180deg,#394e75 0%,#9c8da0 54%,#e9b27b 100%)}
+.sunrise .ny-frame{border-color:#e8d1a36b;box-shadow:none}
+.sunrise .ny-decor:before{background:linear-gradient(180deg,#fae4b9 0%,#f5cda1 52%,#e6ab7b 100%)}
+.sunrise .ny-title,.sunrise .ny-stage-head{color:#fff5e1;text-shadow:0 2px 5px #4b4c69}
+.sunrise.charged .ny-stage-head,.sunrise.charged .ny-title{color:#774738;text-shadow:none}
+.ny-stage.sunrise .ny-scene,.ny-stage.sunrise.reveal .ny-scene{left:0;top:auto;bottom:0;width:100%;height:68%;margin:0;transform:none;opacity:1;scale:1}
+.sunrise .sun-landscape{inset:0}
+.sunrise .sun-disc{left:50%;top:60%;width:min(47vw,192px);background:#f7d482;border:1px solid #f4d098;box-shadow:0 0 32px #f8ce9377;transform:translate(-50%,32%)}
+.sunrise.charged .sun-disc{transform:translate(-50%,-97%);box-shadow:0 0 40px #ffdf9d88,0 0 0 8px #ffdb9c44}
+.sunrise .sun-mountain{background:#66728a}
+.sunrise .sun-mountain:before{background:#fff6e7}
+.sunrise .sun-hill{background:#56677c}
+.sunrise .sun-water{background:repeating-linear-gradient(0deg,#c5bdba 0 2px,#e3ceba 3px 4px,#8f9daf 5px 11px);box-shadow:none}
+.sunrise .ny-result-seal{display:none}
+.sunrise .ny-result-label{margin-top:8px;color:#9c5940}
+.sunrise .ny-song{color:#6d4840}
+.sunrise .ny-artist{color:#92644f}
+.sunrise .rare-skip{color:#fff2db;background:#40536bbb;border-color:#d2d2d0}
+/* 4. A little sea voyage: the entire screen is a cheerful nautical New Year print. */
+.ny-stage.boat{background:linear-gradient(180deg,#24496a 0%,#3e6a8c 51%,#8eb1bf 72%,#477b93 72%,#325e80 100%)}
+.boat .ny-frame{border:1px solid #d9c58a;box-shadow:inset 0 0 0 4px #2f567856,inset 0 0 0 5px #e2cc8444}
+.boat .ny-stage-head,.boat .ny-title{color:#fff0c8;text-shadow:none}
+.boat .ny-decor:before{content:"";position:absolute;right:10%;top:22%;width:min(24vw,100px);aspect-ratio:1;border-radius:50%;background:#f4d48b;box-shadow:0 0 0 6px #f6ddaa44}
+.boat .ny-decor:after{content:"";position:absolute;inset:8% 0 9%;background:radial-gradient(circle,#fff4d2 1px,transparent 1.4px);background-size:31px 31px;opacity:.3}
+.boat .boat-waves{height:27%;background:repeating-linear-gradient(0deg,#3c6d91 0 11px,#6d9bb1 12px 14px,#3d7094 15px 27px);transform:none;opacity:1}
+.boat .boat-waves:after{background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 13px,#e8e6d16b 14px 15px,transparent 16px 26px);background-size:65px 35px}
+.boat .treasure-ship{filter:none}
+.boat .ship-mast{background:#c49b5e}
+.boat .ship-sail{background:#fff0c6;border:1px solid #c5a369;box-shadow:inset -5px -5px 0 #e1ca9866}
+.boat .ship-sail strong{color:#a6372c}
+.boat .ship-hull{background:linear-gradient(0deg,#833629 0 10%,#af4432 10% 72%,#d5b16c 72% 77%,#ad4935 77% 100%);box-shadow:none}
+.boat .ship-hull:after{background:none;border-color:#e2be7f}
+.boat .ship-ornament{color:#fff2ce;background:#aa392b;border-color:#dbbb76}
+.boat .ship-pal .pal-body,.boat .ship-pal .pal-head{box-shadow:inset -3px -3px 0 #d9e6e9}
+.boat .ny-result-seal{display:none}
+.boat .ny-song{color:#fffbec}.boat .ny-result-label,.boat .ny-artist{color:#ffe6ac}
+.boat .rare-skip{background:#30577b;color:#fff0c8;border-color:#cbbd8c}
+@media(max-height:590px){
+ .ny-stage .ny-scene{scale:1;transform:translate(-50%,-40%) scale(.82)}
+ .ny-stage.reveal .ny-scene{scale:1;transform:translate(-50%,calc(-50% + 23vh)) scale(.53)}
+ .ny-stage .ny-result{padding:55px 18px 0;gap:4px}
+ .ny-stage .ny-result-seal{width:43px;font-size:29px}
+ .ny-stage .ny-song{font-size:23px}
+ .ny-stage.sunrise .ny-scene,.ny-stage.sunrise.reveal .ny-scene{transform:none}
+ .sunrise .ny-result-label{margin-top:13px}
+}
+
+
+/* Dyed omikuji paper. The canvas uses these exact computed colors, so the saved card matches the screen. */
+.paper[data-member]{background:var(--member-paper);border-color:var(--member-border);box-shadow:0 4px 12px #4a3d3520}
+.paper[data-member] .paper-in{border-color:var(--member-border);--corner-gold:var(--member-gold)}
+.paper[data-member] .paper-title,.paper[data-member] .fortune{color:var(--member-heading)}
+.paper[data-member] .theme,.paper[data-member] .song-label,.paper[data-member] .date,.paper[data-member] .artist{color:var(--member-sub)}
+.paper[data-member] .message,.paper[data-member] .song{color:var(--member-ink)}
+.paper[data-member] .fine-rule{background:var(--member-border)}
+.paper[data-member] .paper-in::before,.paper[data-member] .paper-in::after{color:var(--member-gold)}
+.paper[data-member="yellow"]{--member-paper:#f9df80;--member-heading:#65420a;--member-ink:#493609;--member-sub:#684814;--member-border:#a47525;--member-gold:#96671b}
+.paper[data-member="purple"]{--member-paper:#c8afe7;--member-heading:#4a246e;--member-ink:#372043;--member-sub:#512d67;--member-border:#79549b;--member-gold:#69448a}
+.paper[data-member="white"]{--member-paper:#ffffff;--member-heading:#4c5361;--member-ink:#363b44;--member-sub:#505965;--member-border:#a2aab7;--member-gold:#8c96a4}
+.paper[data-member="blue"]{--member-paper:#a6cdeb;--member-heading:#123e76;--member-ink:#153650;--member-sub:#23537a;--member-border:#3e78b0;--member-gold:#3975a7}
+.paper[data-member="orange"]{--member-paper:#ffd2a0;--member-heading:#8b350c;--member-ink:#512d17;--member-sub:#763b19;--member-border:#b76126;--member-gold:#a05220}
+.paper[data-member="green"]{--member-paper:#b6dca1;--member-heading:#285c30;--member-ink:#243e24;--member-sub:#305c2e;--member-border:#5a9554;--member-gold:#4e7e43}
+.paper[data-member="black"]{--member-paper:#292932;--member-heading:#fff3d0;--member-ink:#fffdf1;--member-sub:#e6d5b4;--member-border:#a99b7e;--member-gold:#d1b67e}
+.paper[data-member="red"]{--member-paper:#f4b0ac;--member-heading:#821c23;--member-ink:#5b2226;--member-sub:#792b32;--member-border:#b6494d;--member-gold:#a13a3e}
+.paper[data-member="pink"]{--member-paper:#f6c5dc;--member-heading:#862958;--member-ink:#5a2a43;--member-sub:#843c61;--member-border:#c36596;--member-gold:#aa4b7b}
+.preview-tools .preview-row{display:flex;justify-content:center;gap:6px;align-items:center;flex-wrap:wrap;width:100%}
+.preview-tools .preview-row select{max-width:min(100%,235px)}
+
+
+/* Everyday draw: nine small lights, a rising slip, and a restrained golden welcome. */
+#normalRitual{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;isolation:isolate}
+#normalRitual[hidden],#normalFinale[hidden]{display:none!important}
+.draw-area.normal-active #normalRitual{opacity:1}
+.draw-area.normal-active .orbit{opacity:0;transition:opacity .2s}
+.normal-halo{position:absolute;left:50%;top:50%;width:238px;height:238px;max-width:88%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.85);border:1px solid #c1984e;box-shadow:0 0 0 6px #f0d99a30,0 0 32px #e6c47170,inset 0 0 40px #ffedba60;opacity:0;animation:normal-halo 1.25s ease-out both}
+.normal-snowlight{position:absolute;left:50%;top:50%;width:25px;height:25px;display:grid;place-items:center;margin:-12.5px 0 0 -12.5px;color:var(--light);font-family:serif;font-size:23px;line-height:1;text-shadow:0 0 2px #fff9e4,0 0 12px #e4c477;transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0;animation:normal-light 1.32s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--wait)}
+.normal-snowlight::after{content:"";position:absolute;width:5px;height:5px;background:#ffe6a8;border-radius:50%;box-shadow:0 0 12px 5px #ffd98760;opacity:.5;z-index:-1}
+.normal-rays{position:absolute;left:50%;top:50%;width:238px;height:238px;border-radius:50%;transform:translate(-50%,-50%) scale(.5);background:repeating-conic-gradient(from 10deg,transparent 0deg 24deg,#f3d18292 24deg 28deg,transparent 28deg 40deg);mask-image:radial-gradient(circle,transparent 0 30%,#000 45%,transparent 72%);opacity:0;animation:normal-rays .84s .72s ease-out both}
+.normal-slip{position:absolute;left:50%;top:54%;width:65px;height:116px;transform:translate(-50%,0) scale(.7);opacity:0;border:1px solid #b79359;box-shadow:0 8px 18px #6e402d3b,inset 0 0 0 3px #fff4d4;background:linear-gradient(115deg,#fff5d7,#fffdf1 52%,#f7e7bb);color:#a32920;display:grid;place-items:center;animation:normal-slip .85s .69s cubic-bezier(.15,.78,.25,1) both}
+.normal-slip::before{content:"";position:absolute;inset:7px;border:1px solid #c99353}
+.normal-slip span{font:700 29px/1.1 "Yu Mincho","Hiragino Mincho ProN",serif;display:grid;place-items:center;width:41px;height:41px;border:1.5px solid #af3d2c;border-radius:50%;position:relative;text-shadow:0 1px 0 #fff7df}
+.normal-slip::after{content:"❄︎";position:absolute;top:12px;color:#b58b40;font-size:11px}
+@keyframes normal-halo{0%{opacity:0;transform:translate(-50%,-50%) scale(.84)}30%{opacity:.9;transform:translate(-50%,-50%) scale(1)}68%{opacity:1}100%{opacity:.12;transform:translate(-50%,-50%) scale(1.13)}}
+@keyframes normal-light{0%{opacity:0;transform:translate(0,0) scale(.12) rotate(-45deg)}20%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.12) rotate(0)}45%{opacity:.92;transform:translate(var(--dx),var(--dy)) scale(.87) rotate(12deg)}75%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(20deg)}100%{opacity:0;transform:translate(calc(var(--dx)*1.32),calc(var(--dy)*1.32)) scale(.45) rotate(55deg)}}
+@keyframes normal-rays{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6) rotate(30deg)}}
+@keyframes normal-slip{0%{opacity:0;transform:translate(-50%,4px) scale(.65) rotate(-5deg)}15%{opacity:1}62%{opacity:1;transform:translate(-50%,-117px) scale(1.08) rotate(2deg)}82%,100%{opacity:1;transform:translate(-50%,-107px) scale(1) rotate(0)}}
+.result.normal-arrival #paper{animation:normal-paper-arrive .72s cubic-bezier(.18,.72,.22,1) both}
+.result.normal-arrival .listen-title,.result.normal-arrival .listen,.result.normal-arrival .actions,.result.normal-arrival #back{animation:normal-actions .45s .19s ease-out both}
+@keyframes normal-paper-arrive{0%{opacity:0;transform:translateY(22px) scale(.95);filter:brightness(1.16)}45%{opacity:1;transform:translateY(-3px) scale(1.012);filter:brightness(1.04)}100%{opacity:1;transform:translateY(0) scale(1);filter:none}}
+@keyframes normal-actions{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+#normalFinale{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:25}
+.normal-fleck{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);color:var(--c);background:var(--c);opacity:0;border-radius:1px;animation:normal-fleck 1.02s ease-out both;animation-delay:var(--delay);transform:translate(-50%,-50%)}
+.normal-fleck.snow{background:none;font-size:var(--size);line-height:1;text-shadow:0 1px #fff8da}
+@keyframes normal-fleck{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}15%{opacity:1}76%{opacity:.7}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) rotate(var(--rot)) scale(.65)}}
+@media(prefers-reduced-motion:reduce){#normalRitual,#normalFinale{display:none!important}.result.normal-arrival #paper,.result.normal-arrival .listen-title,.result.normal-arrival .listen,.result.normal-arrival .actions,.result.normal-arrival #back{animation:none!important}}
+
+</style>
+</head>
+<body><main><header><div class="brand"><span>❄︎</span> SNOW MAN FANS SUPPORT TOOL</div><span class="preview">制作中</span></header>
+<section class="hero"><h1>音みくじ</h1><p>あなたに福を運ぶ、Snow Manの一曲。</p><div class="rule" aria-hidden="true">❄︎</div></section>
+<section class="panel" aria-label="おみくじ">
+<div id="start">
+<div class="draw-area" id="drawArea" aria-hidden="true"><div class="orbit"><span>❄︎</span><span>❄︎</span><span>❄︎</span><span>❄︎</span></div><div id="boxwrap" class="boxwrap"><img class="box-image" src="data:image/webp;base64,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" alt=""><div class="box-caption"><span>御</span><span>神</span><span>籤</span></div></div><div id="normalRitual" aria-hidden="true" hidden></div></div>
+<button id="draw" class="primary">おみくじを引く</button><p id="modeHint" class="hint">どんな一曲に出会えるかな。</p></div>
+<div id="result" class="result" hidden aria-live="polite">
+<div id="paper" class="paper"><div id="paperLayout" class="paper-in"><p class="paper-title">音みくじ</p><h2 id="fortune" class="fortune"></h2><p id="theme" class="theme"></p><p id="message" class="message"></p><div class="fine-rule"></div><div class="song-label">福を呼ぶ一曲</div><h3 id="song" class="song" tabindex="-1"></h3><p id="artist" class="artist"></p><p id="date" class="date"></p></div><canvas id="paperCanvas" class="paper-canvas" aria-hidden="true" hidden></canvas></div>
+<p class="listen-title">楽曲を聴く</p><div id="listen" class="listen"></div><div id="linkNote" class="note">試作版では各サービスの楽曲検索を開きます。</div>
+<div class="actions"><button id="share" class="primary">𝕏 で結果をシェア</button><div class="row"><button id="copy" class="secondary">投稿文をコピー</button><button id="save" class="secondary">結果画像を保存</button></div></div>
+<button id="back" class="secondary" style="margin-top:12px">新しいおみくじを引く</button>
+</div></section>
+<footer><span id="count"></span>曲のおみくじ候補から抽選<br>非公式ファン制作・試作版<div id="previewTools" class="preview-tools"><select id="rareVariant" aria-label="試す特別演出"><option value="random">ランダム（特別演出）</option><option value="normal">通常演出</option><option value="festival">黄金の開運（1000%）</option><optgroup label="お正月限定"><option value="mochi">鏡餅</option><option value="kadomatsu">門松</option><option value="sunrise">初日の出</option><option value="boat">宝船</option></optgroup></select><button id="rareTest" type="button">特別演出を試す（試作限定）</button><div class="preview-row"><select id="songTestSelect" aria-label="結果確認用の曲"></select><button id="songTest" type="button">結果を確認（試作限定）</button></div></div></footer></main><div id="normalFinale" aria-hidden="true" hidden></div><div id="toast" class="toast" role="status" hidden></div>
+<div id="rareConfetti" class="rare-confetti" aria-hidden="true" hidden></div>
+<div id="variantStage" class="variant-stage" hidden role="dialog" aria-modal="true" aria-label="特別なおみくじ演出"><div id="variantDecor" class="variant-decor" aria-hidden="true"></div><div id="variantHead" class="variant-head"></div><h2 id="variantTitle" class="variant-title"></h2><div id="variantScene" class="variant-scene" aria-hidden="true"></div><p id="variantStatus" class="variant-status"></p><div id="variantFinale" class="variant-finale" aria-hidden="true"></div><div class="variant-result"><div class="variant-medal" aria-hidden="true">祝</div><div id="variantResultLabel" class="variant-result-label"></div><div id="variantSong" class="variant-result-name"></div><div id="variantArtist" class="variant-result-artist"></div></div><button id="variantSkip" class="rare-skip">演出をスキップ</button></div>
+<div id="spectacle" class="spectacle" hidden role="dialog" aria-label="おみくじの演出" aria-modal="true">
+<div class="spectacle-rays"></div><div class="spectacle-sun"></div><div id="festivalSparks" class="festival-sparks" aria-hidden="true"></div>
+<div class="spectacle-inner">
+<div class="spectacle-kicker">音 み く じ</div>
+<h2 id="spectacleTitle" class="spectacle-title">福を呼ぶ一曲を・・・</h2>
+<div class="spectacle-visual"><div class="spectacle-halo"></div><div class="festival-ring"></div><div id="festivalOrbit" class="festival-orbit" aria-hidden="true"></div><div id="spectacleBox"></div><div class="spectacle-slip">福</div></div>
+<div id="spectacleLights" class="spectacle-lights"></div>
+<p id="spectacleStatus" class="spectacle-status">9つの雪に願いを込めて</p>
+</div>
+<div class="festival-curtain left"></div><div class="festival-curtain right"></div>
+<div class="festival-climax"><div class="festival-medal">福</div><div class="festival-cry">福、降臨‼</div><div class="festival-song-label">福を呼ぶ一曲</div><div id="festivalSong" class="festival-song"></div></div>
+<button id="spectacleSkip" class="spectacle-skip" type="button">演出をスキップ</button>
+</div>
+<div id="celebration" class="celebration" aria-hidden="true" hidden></div>
+
+<div id="nyStage" class="ny-stage" hidden role="dialog" aria-modal="true" aria-label="お正月の特別演出"><div class="ny-frame"></div><div id="nyDecor" class="ny-decor" aria-hidden="true"></div><div class="ny-stage-head">音 み く じ ・ 新 春</div><h2 id="nyTitle" class="ny-title"></h2><div id="nyScene" class="ny-scene" aria-hidden="true"></div><div id="nyBurst" class="ny-burst" aria-hidden="true"></div><div class="ny-result"><div id="nySeal" class="ny-result-seal" aria-hidden="true">福</div><div id="nyResultLabel" class="ny-result-label"></div><div id="nySong" class="ny-song"></div><div id="nyArtist" class="ny-artist"></div></div><button id="nySkip" class="rare-skip" type="button">演出をスキップ</button></div>
+<script id="song-data" type="application/json">[{"title":"D.D.","theme":"挑戦","direction":"怖さを感じても一歩踏み出すことで、新しい自分に出会う","fortune":"初雪吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"恐れることなかれ。勇気を出して踏み出す一歩が、まだ知らぬ己との出会いを招くでしょう。"},{"title":"KISSIN’ MY LIPS","theme":"魅力","direction":"言葉よりも仕草や身だしなみに自分らしさが表れる","fortune":"雪舞い吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"魅力はふとした仕草に宿るもの。飾らぬ振る舞いに、あなたらしい品が表れるでしょう。"},{"title":"Stories","theme":"成長","direction":"仲間と力を合わせて困難を乗り越え、自分たちの夢と物語を紡いでいく","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"仲間と力を合わせれば、困難も夢へ向かう一歩となるもの。ともに歩む日々が、あなたの物語を彩るでしょう。"},{"title":"Grandeur","theme":"目標","direction":"少し高い目標を掲げることで本来の力が引き出される","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"志を少し高く持つべし。思いがけぬ己の力に気づき、次なる道が開けるでしょう。"},{"title":"HELLO HELLO","theme":"出会い","direction":"自分から声をかけることで明るい関係が始まる","fortune":"ハロ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"出会いの運あり。あなたからの明るい挨拶が、新しいご縁の始まりとなるでしょう。"},{"title":"Secret Touch","theme":"恋愛","direction":"急がず相手との距離を縮めることで気持ちが伝わる","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心を通わせるには時を待つことも大切。焦らず寄り添えば、想いは少しずつ届くでしょう。"},{"title":"ブラザービート","theme":"仲間","direction":"気を遣わず笑い合える仲間との時間が幸運を呼ぶ","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"気心の知れた仲間との時に福あり。遠慮なく笑い合うひとときが、明日の力となるでしょう。"},{"title":"オレンジkiss","theme":"思いやり","direction":"夕暮れのような穏やかな気持ちで大切な人に寄り添う","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"夕暮れのように穏やかな心で過ごすと吉。大切な人への優しさが、あなたの心も温めるでしょう。"},{"title":"タペストリー","theme":"ご縁","direction":"別々の経験がつながり、かけがえのない関係になる","fortune":"綴り吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"一つひとつのご縁は見えぬ糸で結ばれているもの。大切に紡いでゆけば、かけがえのない絆となるでしょう。"},{"title":"W","theme":"葛藤","direction":"自分の中にある相反する思いを認め、迷いの中でも信じる道を進む","fortune":"ダブル吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心に浮かぶさまざまな思いを受け止めるが吉。己の信じる道に、進むべき答えが見えてくるでしょう。"},{"title":"Dangerholic","theme":"挑戦","direction":"予想外の展開さえ人生のゲームとして楽しみ、難しい局面にも大胆に挑む","fortune":"スリル吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"予想外の展開も楽しむ心に福あり。難しい局面ほど、大胆な一手が新たな好機を招くでしょう。"},{"title":"LOVE TRIGGER","theme":"恋愛","direction":"心が動いた瞬間を大切にして、好意を素直に示す","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心が動いたその時を大切に。素直な好意が、思いがけぬときめきを呼ぶでしょう。"},{"title":"We'll go together","theme":"協力","direction":"一人で抱えず誰かと歩調を合わせると道が開ける","fortune":"未来吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"一人で背負わなくてもよいのです。誰かと歩みをそろえれば、遠い道も軽やかに進めるでしょう。"},{"title":"BREAKOUT","theme":"変化","direction":"窮屈な思い込みを手放し、新しい選択肢に挑む","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"これまでの思い込みを手放す時。新たな道を選ぶ勇気に福が宿るでしょう。"},{"title":"君は僕のもの","theme":"恋愛","direction":"特別な相手に、気持ちを言葉で伝える勇気を持つ","fortune":"いじわる吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"特別な想いは言葉にしてみると吉。小さな勇気が、二人の距離を近づけるでしょう。"},{"title":"EVOLUTION","theme":"成長","direction":"昨日のやり方を少し更新することが進化につながる","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"昨日よりほんの少し工夫を加えるべし。その積み重ねが、いつしか大きな変化となるでしょう。"},{"title":"終わらない Memories","theme":"思い出","direction":"これまでの苦労も、今のあなたを支える大切な財産。積み重ねてきた日々を力に、明るい未来へ歩み出しましょう。","fortune":"雪あかり吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"これまでの苦労も、今のあなたを支える大切な財産。積み重ねてきた日々を力に、明るい未来へ歩み出しましょう。"},{"title":"Snow Man's Life","theme":"日常","direction":"身近な人の個性やいつものやり取りに笑顔を見つける","fortune":"雪男吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"身近な人の愛すべき個性に目を向けると吉。何気ない会話の中にも、笑顔の種はあるものです。"},{"title":"JUICY","theme":"楽しみ","direction":"遊び心を取り入れて、単調な一日をみずみずしく変える","fortune":"JUICY吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"遊び心を忘れずに。いつもの日々に少しの彩りを添えれば、心弾む出来事に恵まれるでしょう。"},{"title":"ボクとキミと","theme":"絆","direction":"言葉にならない気持ちも丁寧に伝え合う時間を持つ","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"うまく言えぬ想いも粗末にせず。ゆっくり語り合う時間に、互いの心が近づくでしょう。"},{"title":"Happy Birthday","theme":"祝福","direction":"自分や身近な人の節目を祝うことで喜びが広がる","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"めでたき日を共に祝うと吉。小さな節目にも喜びを分かち合えば、幸せは広がるものです。"},{"title":"あいことば","theme":"交流","direction":"何気ない一言が心をつなぎ、安心できる居場所を作る","fortune":"合言葉吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"何気ない一言に福が宿るでしょう。あたたかな言葉を交わし、心安らぐ居場所を育ててゆきましょう。"},{"title":"slow...","theme":"自己理解","direction":"これまでの歩みを振り返り、理想の自分と今の自分に向き合うことで、本当に進みたい道が見えてくる","fortune":"雪あかり吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"これまでの歩みを振り返り、今の自分と理想の自分に向き合うべし。本当に進みたい道が見えてくるでしょう。"},{"title":"Nine Snow Flash","theme":"個性","direction":"それぞれの得意分野を認め合うとチームの力が高まる","fortune":"九色閃光吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"一人ひとりの長所を認め合うことが吉。異なる輝きが集まれば、大きな力となるでしょう。"},{"title":"EMPIRE","theme":"自信","direction":"自分の得意な場所で堂々と力を発揮する","fortune":"雪舞い吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"得意とすることに自信を持つべし。堂々と振る舞えば、あなたの持ち味がひときわ輝くでしょう。"},{"title":"One","theme":"目標","direction":"迷いや困難があっても、心に決めた一つの夢を信じて歩みを止めない","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心に決めた一つの夢を信じるが吉。歩みを重ねるほど、その願いは力となるでしょう。"},{"title":"KANPAI Year!!","theme":"祝福","direction":"小さな達成にも乾杯し、仲間と喜びを分かち合う","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"ささやかな成果にも乾杯を。喜びを分かち合う仲間との時が、福をいっそう大きくするでしょう。"},{"title":"SBY","theme":"支え","direction":"誰かのそばにいること、誰かを頼ることを大切にする","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"支え合うことに福あり。誰かのそばにいる優しさと、頼る勇気を忘れずに。"},{"title":"Dear,","theme":"感謝","direction":"普段言えない感謝を短い手紙やメッセージで届ける","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"感謝の気持ちは形にするが吉。短い便りにも、受け取る人を温める力があるでしょう。"},{"title":"A PIECE OF CAKE","theme":"ご褒美","direction":"甘いお菓子を味わうように、小さな楽しみやご褒美を大切にすると心にゆとりが生まれる","fortune":"別腹吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"甘いお菓子を味わうように、小さな楽しみを大切に。自分へのご褒美が、心にゆとりを運ぶでしょう。"},{"title":"ミッドナイト・トレンディ","theme":"心の整理","direction":"すれ違いや別れの切なさを受け止め、伝えきれなかった思いも大切な記憶として抱きしめる","fortune":"雪あかり吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心に残る思い出を大切にするが吉。伝えきれなかった思いも、時を重ねれば心を彩る宝物となるでしょう。"},{"title":"Sugar","theme":"恋愛","direction":"大人の恋の甘く切ないときめきを楽しみ、心惹かれる思いに素直になる","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"甘く切ないときめきに心を寄せるもよし。心惹かれる思いに素直なほど、恋の時間は豊かになるでしょう。"},{"title":"君の彼氏になりたい。","theme":"恋愛","direction":"好意を隠すだけでなく、相手を尊重しながら一歩進む","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"想いを秘めるばかりでなく、相手の心を尊んで一歩進むと吉。誠実さが道を開くでしょう。"},{"title":"僕の彼女になってよ。","theme":"恋愛","direction":"思いを伝えるなら相手の気持ちを聞く余裕も大切にする","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"伝えたい想いがあるなら、相手の声にも耳を傾けるべし。互いを思いやる心に福が宿ります。"},{"title":"僕に大切にされてね。","theme":"自己肯定","direction":"大切にされることを遠慮せず受け取る","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"受け取ることもまた愛の形。差し伸べられた優しさを、遠慮せずに受け入れると吉。"},{"title":"スタートライン","theme":"絆","direction":"大切な人とともに歩き出し、これから重ねていく日々を慈しむ","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"大切な人と歩みを重ねる時。これからの日々を慈しむ心に、温かな福が宿るでしょう。"},{"title":"Julietta","theme":"恋愛","direction":"思い通りにならない恋に心が揺れても、自分の気持ちを素直に認める","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"恋に心が揺れるときも、己の気持ちに素直であれ。その真心が、次のときめきを呼ぶでしょう。"},{"title":"クラクラ","theme":"ときめき","direction":"心を奪われるほど好きなものに時間を使う","fortune":"雪舞い吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心奪われるほど好きなものに、時を費やしてみましょう。夢中になるひとときに福あり。"},{"title":"Hip bounce!!","theme":"楽しみ","direction":"音楽に合わせて気分を切り替え、軽やかに行動する","fortune":"雪舞い吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心が弾む音に身をまかせると吉。気持ちを軽やかに切り替えれば、足取りも軽くなるでしょう。"},{"title":"Super Sexy","theme":"魅力","direction":"心を奪われるほど惹かれる相手とのときめきを味わい、自分の恋心を大切にする","fortune":"艶吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心奪われるほどのときめきを大切に。あなたの恋心が、日々を華やかに彩るでしょう。"},{"title":"縁-YUÁN-","theme":"ご縁","direction":"時を経ても残るつながりや再会を大切にする","fortune":"赤い糸吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"時が流れても消えぬご縁あり。久しぶりの連絡や再会を大切にすると、心温まることでしょう。"},{"title":"Crazy F-R-E-S-H Beat","theme":"魅力","direction":"大胆さや自分ならではの色気を解放し、心惹かれる瞬間を楽しむ","fortune":"雪舞い吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"己ならではの魅力を大胆に解き放つが吉。いつもとは異なる表情が、心惹かれる瞬間を招くでしょう。"},{"title":"ファンターナモーレ","theme":"楽しみ","direction":"ちょっとした冒険や華やかな装いで日常を彩る","fortune":"きらめく吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"少し華やかに、少し冒険を。いつもとは異なる装いが、日々に楽しみを運ぶでしょう。"},{"title":"ナミダの海を越えて行け","theme":"再出発","direction":"つらかった経験を否定せず、次の希望へつなげる","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"流した涙も無駄ではありません。過ぎた日をいたわり、顔を上げれば希望の岸が見えてくるでしょう。"},{"title":"EVERYTHING IS EVERYTHING","theme":"恋愛","direction":"大切なものの存在を改めて確かめ、思いやりを示す","fortune":"雪結び吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"大切なものは近くにあり。かけがえのない存在を改めて慈しむことで、心は満たされるでしょう。"},{"title":"Party! Party! Party!","theme":"交流","direction":"集まりに参加して楽しい空気を分かち合う","fortune":"パリピ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"人が集う場所に福あり。ともに楽しむ心が、明るいご縁を連れてくるでしょう。"},{"title":"イチバンボシ","theme":"自己肯定","direction":"他人と比べず、自分なりの輝きを認める","fortune":"雪あかり吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"人と比べず、己の光を信じるべし。あなただけの輝きが、誰かの目にも留まるでしょう。"},{"title":"Tic Tac Toe","theme":"恋の駆け引き","direction":"相手との距離が縮まる過程を楽しみ、恋の高揚感に素直になる","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"恋の歩みは一手ずつ。心が近づくひとときを楽しめば、ときめきは一層深まるでしょう。"},{"title":"POWEEEEER","theme":"活力","direction":"元気が出る習慣を取り入れ、やりたいことに力を注ぐ","fortune":"雪晴れ吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"心に活力を満たすものを選ぶと吉。湧いた力を、本当に望むことへ注ぎましょう。"},{"title":"僕という名のドラマ","theme":"人生","direction":"自分の人生の主役として自分で選んだ道を進む","fortune":"雪舞い吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"己の物語の主役は己自身。自ら選んだ道を歩む心に、次なる展開が訪れるでしょう。"},{"title":"Cry out","theme":"解放","direction":"内に秘めた熱い思いを解き放ち、自分で決めていた限界を思い切り超えていく","fortune":"限界突破吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"内に秘めた熱い思いを解き放つべし。己の限界を越える一歩に、大きな福が待つでしょう。"},{"title":"DA BOMB","theme":"信念","direction":"困難や孤独に揺らいでも、自分の力を信じて進むべき道を力強く切り開く","fortune":"雪舞い吉","artist":"Snow Man","release":"THE BEST 2020 - 2025","message":"己の力を信じて進むが吉。困難を乗り越えるたび、進むべき道は力強く開かれるでしょう。"},{"title":"7%","theme":"大人の恋","direction":"恋の答えを急がず、肩の力を抜いて、二人だけの気だるく甘い時間と余韻を楽しむ","fortune":"黄吉","artist":"岩本照","release":"THE BEST 2020 - 2025","message":"答えを急がず、肩の力を抜くが吉。気だるく甘いひとときの余韻が、心にゆとりを運ぶでしょう。","paperColor":"yellow"},{"title":"iro iro","theme":"感謝","direction":"仲間や自分を支えてくれる人たちが人生を彩ってくれたことに気づき、感謝を伝える","fortune":"紫吉","artist":"深澤辰哉","release":"THE BEST 2020 - 2025","message":"あなたの日々を彩ってくれた人々に感謝を。ともに重ねた色が、これからの世界も鮮やかにするでしょう。","paperColor":"purple"},{"title":"Induction","theme":"想像力","direction":"芸術や表現に触れ、自分なりに想像して味わうことで新しい世界が広がる","fortune":"白吉","artist":"ラウール","release":"THE BEST 2020 - 2025","message":"芸術や表現に触れるに良き時。己の想像力を自由に広げれば、まだ知らぬ世界が開くでしょう。","paperColor":"white"},{"title":"オトノナルホウヘ","theme":"感性","direction":"心が弾む音や好きなもののほうへ素直に向かう","fortune":"青吉","artist":"渡辺翔太","release":"THE BEST 2020 - 2025","message":"心が弾む方角に福あり。好きな音、好きなものに導かれてみるとよいでしょう。","paperColor":"blue"},{"title":"ファインダー","theme":"絆","direction":"離れていても大切な人を思い、同じ空の下でつながっていることを信じる","fortune":"橙吉","artist":"向井康二","release":"THE BEST 2020 - 2025","message":"大切な人を思う心に福あり。離れていても同じ空の下、心のつながりを感じられるでしょう。","paperColor":"orange"},{"title":"いっそ、嫌いになれたら。","theme":"心の整理","direction":"割り切れない気持ちも否定せず、時間をかけて整理する","fortune":"緑吉","artist":"阿部亮平","release":"THE BEST 2020 - 2025","message":"割り切れぬ想いを急いで手放す必要はありません。月日とともに、心はゆるやかに整うでしょう。","paperColor":"green"},{"title":"朝の時間","theme":"応援","direction":"慌ただしい朝や頑張り続ける日々の中でも、自分をいたわり、優しい励ましを受け取る","fortune":"黒吉","artist":"目黒蓮","release":"THE BEST 2020 - 2025","message":"日々を頑張る己の心をいたわるべし。朝のひとときに受け取る温かな励ましが、一日の力となるでしょう。","paperColor":"black"},{"title":"I・だって止まらない","theme":"情熱","direction":"好きな気持ちを抑え込まず、自分の楽しみを大切にする","fortune":"赤吉","artist":"宮舘涼太","release":"THE BEST 2020 - 2025","message":"好きという気持ちに蓋をせず。心から楽しむ時間が、あなたの毎日を豊かにするでしょう。","paperColor":"red"},{"title":"守りたい、その笑顔","theme":"思いやり","direction":"好きなものに夢中になる喜びを大切にし、互いに笑顔や元気を贈り合う","fortune":"桃吉","artist":"佐久間大介","release":"THE BEST 2020 - 2025","message":"好きなものに夢中になる心に福あり。あなたの笑顔が誰かの元気となり、喜びは巡ってくるでしょう。","paperColor":"pink"},{"title":"Snow World","theme":"仲間","direction":"好きなものを共有できる居場所で新しいつながりが生まれる","fortune":"銀世界吉","artist":"Snow Man","release":"2026年6月追加配信","message":"同じ喜びを知る人とのご縁あり。好きなものを分かち合う場所へ足を運んでみると吉。"},{"title":"Big Bang Sweet","theme":"ときめき","direction":"甘く弾けるような恋のときめきを楽しみ、大切な人への思いを素直に伝える","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"甘く弾けるときめきを楽しむが吉。大切な人への素直な思いが、笑顔を呼ぶでしょう。"},{"title":"YumYumYum ～SpicyGirl～","theme":"魅力","direction":"無難な選択に少し刺激を加え、自分の個性を楽しむ","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"いつもの選択にひと味加えると吉。少しの刺激が、あなたらしい個性を引き出すでしょう。"},{"title":"Christmas wishes","theme":"願い","direction":"大切な人の幸せを願い、温かい時間を過ごす","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"大切な人の幸せを願う心に福あり。あたたかなひとときを分かち合うとよいでしょう。"},{"title":"My Sweet Girl","theme":"思いやり","direction":"好きな人の小さな変化に気づき、優しく声をかける","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"相手の小さな変化に気づける時。そっとかけた優しい言葉が、心に響くでしょう。"},{"title":"REFRESH","theme":"気分転換","direction":"停滞した気分を吹き飛ばし、新たな勢いを取り戻して軽やかに進む","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"気持ちを一新して、軽やかに進むべし。新たな勢いが、心に晴れやかな風を運ぶでしょう。"},{"title":"From Today","theme":"再出発","direction":"これまでのことに区切りをつけ、今日から始める","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"過ぎし日に区切りをつける時。今日を新たな始まりと考え、できることから進むと吉。"},{"title":"Wonderful! × Surprise!","theme":"幸運","direction":"思いがけない出会いに心を開き、突然訪れる恋やときめきを楽しむ","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"思いがけぬ出会いに福あり。心を開いて過ごせば、突然のときめきも楽しめるでしょう。"},{"title":"Feel the light, Lovely","theme":"恋愛","direction":"心惹かれる相手への思いを隠さず、二人で過ごす時間に心を委ねる","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心惹かれる思いに素直であれ。ともに過ごす時間に、心地よい喜びが満ちるでしょう。"},{"title":"Luv Classic","theme":"恋愛","direction":"新しい恋の予感を大切にし、心惹かれる相手を少しずつ知っていく","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"新たな恋の予感を大切に。相手を少しずつ知る喜びが、心を温かく満たすでしょう。"},{"title":"NO SURRENDER !","theme":"粘り強さ","direction":"思うようにいかなくても工夫を重ねて諦めずに進む","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"思うように運ばぬ時にも、道は一つではありません。工夫を重ねる心が、先へ進む力となるでしょう。"},{"title":"ANY & EVERY","theme":"愛情","direction":"大切な人と過ごす何気ない日々の中に、かけがえのない幸せを見つける","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"大切な人と過ごす何気ない日々に福あり。いつものひとときに、かけがえのない幸せが宿るでしょう。"},{"title":"ベストフレンド","theme":"友情","direction":"長く付き合っている友人に感謝を伝える","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"長く続く友情は宝なり。懐かしい友へ便りを届ければ、あたたかなご縁がよみがえるでしょう。"},{"title":"NEXT","theme":"変化","direction":"一区切りついたら次の目標を決めてみる","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"ひと区切りの先に福あり。次の目標を思い描けば、心に新たな活力が湧くでしょう。"},{"title":"ココロヒトツ","theme":"自己信頼","direction":"迷いがあっても自分の心を信じ、自分らしい一歩を踏み出す","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"己の心を信じるが吉。心の望む方へ踏み出す一歩が、未来を照らすでしょう。"},{"title":"ドレス&タキシード","theme":"愛される喜び","direction":"特別な存在として大切にされる喜びを、遠慮せずに受け取る","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"大切にされる喜びを、遠慮なく受け取るべし。あなた自身もまた、かけがえのない存在なのです。"},{"title":"What's your color?","theme":"感謝","direction":"大切な人が自分の世界を彩ってくれたことに気づき、その支えに感謝する","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"あなたの世界を彩ってくれた人々に感謝を。支え合う心が、日々を一層鮮やかにするでしょう。"},{"title":"ばきゅん","theme":"ときめき","direction":"遊び心のある言葉や行動で相手の心を和ませる","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"茶目っ気ある一言に福あり。遊び心が相手の心を和ませ、笑顔のきっかけとなるでしょう。"},{"title":"Infighter","theme":"挑戦","direction":"得意なことを磨き、内側にある闘志を力に変える","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"内に秘めた力を信じるべし。得意なことを磨く時間が、いざという時の支えとなるでしょう。"},{"title":"TIKI TIKI","theme":"楽しみ","direction":"リズムに乗るように気分よく予定をこなす","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心地よいリズムに乗れば事も軽やかに運ぶもの。気分よく一つずつ用事を進めると吉。"},{"title":"Delicious!!!","theme":"楽しみ","direction":"楽しいことや心躍る瞬間を欲張りに味わい、人生の喜びを存分に楽しむ","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心躍る楽しみを、欲張りに味わうが吉。小さな喜びも大きな幸せとなって日々を満たすでしょう。"},{"title":"HELLO HELLO -Movie Ver.-","theme":"出会い","direction":"自分から声をかけることで明るい関係が始まる","fortune":"ハロ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"出会いの運あり。あなたからの明るい挨拶が、新しいご縁の始まりとなるでしょう。"},{"title":"Be Proud!","theme":"自己肯定","direction":"これまで頑張ってきたことを振り返り胸を張る","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"歩んできた道を振り返ると吉。積み重ねてきた努力に誇りを持ち、胸を張って過ごしましょう。"},{"title":"GRATITUDE","theme":"感謝","direction":"支えてくれた人を思い浮かべ、感謝を行動で示す","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"支えられてきたことを思い出す日。感謝を小さな行いに移せば、優しさが巡るでしょう。"},{"title":"Acrobatic","theme":"恋の勇気","direction":"恋のためらいを乗り越え、思い切って一歩踏み出すことで新しい景色が見える","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"恋心に勇気を添えて一歩踏み出すべし。新しい景色が、あなたの心を晴れやかにするでしょう。"},{"title":"Boogie Woogie Baby","theme":"夢","direction":"同じ夢を追う仲間と力を合わせ、まだ見ぬ未来へ向かって進む","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"同じ夢を追う仲間に福あり。ともに歩む力が、まだ見ぬ未来を開くでしょう。"},{"title":"Vanishing Over","theme":"変化","direction":"目の前を覆う偽りや迷いを振り払い、自分の手で新しい未来を切り開く","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"迷いや曇りを払い、己の可能性を信じるべし。新しい未来は、自らの手で切り開けるでしょう。"},{"title":"IX Guys Snow Man","theme":"仲間","direction":"違う個性が集まることで一人ではできないことを実現する","fortune":"九人吉","artist":"Snow Man","release":"2026年6月追加配信","message":"異なる個性が集うところに福あり。一人では届かぬ場所も、仲間となら目指せるでしょう。"},{"title":"Don't Hold Back","theme":"自己表現","direction":"遠慮しすぎず、持っている力や考えを出し切る","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"遠慮はほどほどに。持てる知恵と力を惜しまず示せば、新しい可能性が開けるでしょう。"},{"title":"Make It Hot","theme":"情熱","direction":"気持ちが盛り上がることに集中して勢いをつける","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心に火の灯ることに力を注ぐと吉。その熱意が、次の行動への勢いとなるでしょう。"},{"title":"Lock on!","theme":"恋愛","direction":"思いがけず心を奪われる出会いを大切にし、恋の高揚感を素直に楽しむ","fortune":"氷吉","artist":"Snow Man","release":"2026年6月追加配信","message":"思いがけぬ出会いに心が弾む時。恋の高揚感を素直に楽しめば、日々はきらめくでしょう。"},{"title":"P.M.G.","theme":"遊び心","direction":"いつもの会話にユーモアを添え、周囲を楽しませる","fortune":"雪舞い吉","artist":"深澤辰哉／向井康二／宮舘涼太","release":"2026年6月追加配信","message":"笑いの種はいつもの会話の中にあり。気の利いた冗談が、場を明るくするでしょう。"},{"title":"ADDICTED TO LOVE","theme":"恋愛","direction":"抑えきれないほど人を好きになる気持ちを認め、相手を大切にしながら素直に向き合う","fortune":"雪舞い吉","artist":"岩本照／ラウール／佐久間大介","release":"2026年6月追加配信","message":"人を好きになる心を大切に。素直な思いと相手への優しさが、恋を豊かにするでしょう。"},{"title":"360m","theme":"絆","direction":"近くにいる大切な人との距離を改めて意識する","fortune":"帰り道吉","artist":"渡辺翔太／阿部亮平／目黒蓮","release":"2026年6月追加配信","message":"身近なご縁を改めて慈しむ時。近くにいることを当たり前と思わず、言葉を交わすと吉。"},{"title":"Toxic Girl","theme":"判断","direction":"強い魅力を感じるものほど自分の心地よさを基準に選ぶ","fortune":"魔性吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心惹かれるものほど己の心地よさを大切に。落ち着いて選べば、よいご縁を見分けられるでしょう。"},{"title":"Brand New Smile","theme":"気分転換","direction":"新しい笑顔になれる小さな体験を探す","fortune":"笑顔吉","artist":"Snow Man","release":"2026年6月追加配信","message":"新たな笑顔の種を探すと吉。ほんの少しの初めてが、気持ちを晴れやかにするでしょう。"},{"title":"BOOM BOOM LIGHT","theme":"活力","direction":"明るい場所やにぎやかな音で心にスイッチを入れる","fortune":"ペンラ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"明るき場所や賑やかな音に福あり。心が目覚めるものに触れ、気分を切り替えましょう。"},{"title":"キッタキッテナイ","theme":"観察","direction":"思い込みで判断せず、小さな違いに気づく余裕を持つ","fortune":"前髪吉","artist":"Snow Man","release":"2026年6月追加配信","message":"決めつけず、よく見ることが吉。小さな違いに気づけば、思いもよらぬ発見があるでしょう。"},{"title":"Movin' up","theme":"成長","direction":"今いる場所から一段上の目標に向けて力を蓄える","fortune":"己に勝つ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"一段上を目指すに良き時。今いる場所で力を蓄え、次なる一歩に備えましょう。"},{"title":"This is LOVE","theme":"愛情","direction":"自分にとっての愛や優しさを具体的な行動にする","fortune":"愛満ち吉","artist":"Snow Man","release":"2026年6月追加配信","message":"愛情は小さな行いにも宿るもの。あなたなりの優しさを形にすると、心が通うでしょう。"},{"title":"HYPNOSIS","theme":"魅惑","direction":"抗いがたいほど心惹かれる出会いに、胸のときめきを大切にする","fortune":"雪舞い吉","artist":"岩本照／向井康二／目黒蓮","release":"2026年6月追加配信","message":"心惹かれる出会いに福あり。胸に生まれるときめきを、自分らしく大切にしましょう。"},{"title":"ガラライキュ！","theme":"恋愛","direction":"好きな人の笑顔や小さな変化を愛おしみ、好意を素直に伝える","fortune":"ガラライ吉","artist":"深澤辰哉／ラウール／渡辺翔太","release":"2026年6月追加配信","message":"好きな人の笑顔や小さな変化を慈しむが吉。素直な好意が、温かな笑顔を招くでしょう。"},{"title":"Color me live...","theme":"自己表現","direction":"自分の感性で好きな色や表現を選び取る","fortune":"彩吉","artist":"阿部亮平／宮舘涼太／佐久間大介","release":"2026年6月追加配信","message":"好きな色を、好きなように選ぶが吉。あなたの感性を信じることが、表現の喜びにつながるでしょう。"},{"title":"Super Deeper","theme":"解放","direction":"周囲の雑音や心配事から少し離れ、好きな音楽や心が躍ることに身を委ねて気持ちを解き放つ","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心躍る音楽に身を委ねるもよし。心配事をひとまず脇に置き、伸びやかなひとときを楽しみましょう。"},{"title":"8月の青","theme":"恋の勇気","direction":"夏のようにきらめく恋心を大切にし、伝えたい思いを胸に一歩踏み出す","fortune":"青春吉","artist":"Snow Man","release":"2026年6月追加配信","message":"夏のようにきらめく恋心を大切に。伝えたい思いを胸に踏み出す一歩に、福があるでしょう。"},{"title":"Two","theme":"思いやり","direction":"自分の思いだけでなく大切な人の幸せを願い、相手の気持ちを尊重することで心に穏やかさが生まれる","fortune":"三角吉","artist":"渡辺翔太／目黒蓮","release":"2026年6月追加配信","message":"大切な人の幸せを願う心に福あり。互いの思いを慈しめば、己の心にも穏やかな光が宿るでしょう。"},{"title":"Bass Bon","theme":"発想","direction":"既存の枠を外れた表現や意外な組み合わせに挑む","fortune":"異次元吉","artist":"ラウール／佐久間大介","release":"2026年6月追加配信","message":"常識の外に面白きものあり。意外な表現を試す心が、新しい可能性を連れてくるでしょう。"},{"title":"Vroom Vroom Vroom","theme":"行動","direction":"迷い続けるより、小さなエンジンをかけて動き出す","fortune":"発明吉","artist":"岩本照／深澤辰哉／宮舘涼太","release":"2026年6月追加配信","message":"迷うよりも小さく動き出すと吉。ひとたび動けば、先へ進む勢いもついてくるでしょう。"},{"title":"Gotcha!","theme":"遊び心","direction":"身近なやり取りにゲーム感覚を加えて楽しむ","fortune":"雪舞い吉","artist":"向井康二／阿部亮平","release":"2026年6月追加配信","message":"遊び心ある工夫に福あり。いつものやり取りも、ゲームのように楽しんでみましょう。"},{"title":"リンディーララ","theme":"支え","direction":"大切な人の悩みに耳を傾け、答えを急がずそっと寄り添うことで相手の心を支える","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"大切な人の心にそっと耳を傾けるべし。優しく寄り添う心が、温かな支えとなるでしょう。"},{"title":"endless night","theme":"恋愛","direction":"大切な人と過ごす時間を惜しみながら、二人の間に深まる思いを味わう","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"大切な人と過ごす時を心ゆくまで味わうが吉。ともに重ねるひとときが、思いを深めるでしょう。"},{"title":"君へ贈る応援歌","theme":"応援","direction":"頑張っている人に励ましを届け、自分も元気をもらう","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"励ましの言葉は巡るもの。頑張る誰かに届けた想いが、あなたの心にも力を与えるでしょう。"},{"title":"これが愛じゃないのなら","theme":"愛情","direction":"言葉にしきれない思いを無理に定義せず大切にする","fortune":"弱さも吉","artist":"Snow Man","release":"2026年6月追加配信","message":"名づけられぬ想いも大切なもの。無理に答えを求めず、今ある気持ちを慈しむと吉。"},{"title":"ROCK 'N' ROLL","theme":"遊び心","direction":"恋の空回りや思わぬ失敗も笑いに変え、気負わずもう一度挑んでみる","fortune":"ドンマイ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"思わぬ展開も笑いに変えるが吉。気負わず楽しむ心が、新たな恋のきっかけを招くでしょう。"},{"title":"Wha cha cha","theme":"解放","direction":"心を縛っていた思い込みや我慢を手放し、内に秘めた力を思い切り発揮する","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心を縛っていた思いを手放すべし。内に秘めた力を思い切り発揮すれば、晴れやかな気持ちになるでしょう。"},{"title":"KATANA","theme":"決断","direction":"ぶれない軸を持ち、必要なことと不要なことを見極める","fortune":"雪晴れ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心の軸を見失わぬこと。必要なものを見極め、迷いを整理すれば先が見えてくるでしょう。"},{"title":"GLITCH","theme":"信念","direction":"周囲の声に惑わされず、自分の才能とスタイルを信じて貫く","fortune":"バグ吉","artist":"岩本照／ラウール","release":"2026年6月追加配信","message":"周囲の声に惑わされず、己の才能とスタイルを信じるべし。あなたらしさにこそ、福が宿るでしょう。"},{"title":"Hot Flow","theme":"リラックス","direction":"温かい飲み物やお風呂など心地よい時間で力を抜く","fortune":"追い焚き吉","artist":"目黒蓮／佐久間大介","release":"2026年6月追加配信","message":"温かきものに福あり。好きな飲み物や湯けむりに包まれるひとときが、心をほぐすでしょう。"},{"title":"ナイトスケープ","theme":"感性","direction":"夜景や静かな風景に触れて心を整える","fortune":"雪あかり吉","artist":"深澤辰哉／阿部亮平／宮舘涼太","release":"2026年6月追加配信","message":"静かな景色に心を預けると吉。夜の街の灯りを眺めれば、穏やかな気持ちが戻るでしょう。"},{"title":"星のうた","theme":"希望","direction":"遠くにある目標や大切な人を思い、穏やかな希望を持つ","fortune":"星吉","artist":"渡辺翔太／向井康二","release":"2026年6月追加配信","message":"遠くの星を仰ぐように、願いを心に留めましょう。静かな希望が、明日への道を照らすでしょう。"},{"title":"Spark!!","theme":"自己肯定","direction":"不完全なところも自分の一部として受け入れ、ありのままの自分で輝く","fortune":"雪舞い吉","artist":"Snow Man","release":"2026年6月追加配信","message":"不完全なところも己の大切な一部。ありのままの自分を慈しめば、あなたならではの光が輝くでしょう。"},{"title":"くちびる","theme":"恋心","direction":"忘れられない人への切実な思いを否定せず、自分の心にそっと向き合う","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"心に残る愛しい思いを大切に。人を深く思える己の心が、これからの優しさを育むでしょう。"},{"title":"嫉妬ガール","theme":"恋の葛藤","direction":"好きだからこそ生まれる嫉妬に気づき、強がらず自分の本音を見つめる","fortune":"やきもち吉","artist":"Snow Man","release":"2026年6月追加配信","message":"好きだからこそ生まれるさまざまな思いを受け止めるべし。己の本音に素直になることに福あり。"},{"title":"Miss Brand-New Friday Night","theme":"気分転換","direction":"仕事や用事を終えた後、自分の好きな時間を予定に入れる","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"用事を終えた後のひとときに福あり。好きなもののための時間を、先に約束しておきましょう。"},{"title":"約束は君と","theme":"信頼","direction":"小さな約束を守ることが長い信頼につながる","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"小さな約束を守ることに福あり。誠実な積み重ねが、長く続く信頼へとつながるでしょう。"},{"title":"Days","theme":"日常","direction":"変わらないように見える毎日にも小さな成長を見つける","fortune":"雪あかり吉","artist":"Snow Man","release":"2026年6月追加配信","message":"変わらぬ日々の中にも成長はあるもの。昨日との小さな違いを見つけると吉。"},{"title":"愛のせいで","theme":"愛情","direction":"大切な人の前では強がらず、弱さも分かち合うことで世界が鮮やかに見えてくる","fortune":"雪結び吉","artist":"Snow Man","release":"2026年6月追加配信","message":"大切な人の前では心をほどくが吉。弱さも喜びも分かち合えば、世界は鮮やかに見えてくるでしょう。"},{"title":"Symmetry","theme":"共鳴","direction":"互いの心が響き合う相手を大切にし、相手の存在を勇気と希望に変える","fortune":"シンメ吉","artist":"岩本照／深澤辰哉","release":"2026年6月追加配信","message":"互いの心が響き合うご縁に福あり。大切な人の存在が、あなたの勇気と希望になるでしょう。"},{"title":"ART","theme":"魅惑","direction":"互いに惹かれ合う心を大切にし、二人だからこそ生まれる特別な世界を楽しむ","fortune":"雪舞い吉","artist":"阿部亮平／目黒蓮","release":"2026年6月追加配信","message":"互いに心惹かれる思いを大切に。二人だからこそ生まれる特別な世界を楽しむと吉。"},{"title":"地球(あい)してるぜ","theme":"地球愛","direction":"身近な自然や地球の恵みに目を向け、かけがえのない世界を慈しむ","fortune":"雪結び吉","artist":"宮舘涼太／佐久間大介","release":"2026年6月追加配信","message":"身近な自然や地球の恵みに心を寄せるべし。かけがえのない世界を慈しむ心に、福が宿るでしょう。"},{"title":"サンシャインドリーマー","theme":"希望","direction":"明るい気持ちで夢を語り、できることを一つ始める","fortune":"雪晴れ吉","artist":"ラウール／渡辺翔太／向井康二","release":"2026年6月追加配信","message":"夢を明るく語るに良き時。今日できる一つのことから始めれば、希望は形を持ち始めるでしょう。"},{"title":"Nine Snow Charge!!","theme":"活力","direction":"好きな人たちから元気をもらい、気持ちを充電する","fortune":"すのチャージ吉","artist":"Snow Man","release":"2026年6月追加配信","message":"好きな人たちの笑顔に福あり。元気をもらえるものに触れ、心の力を蓄えましょう。"},{"title":"SERIOUS","theme":"好奇心","direction":"少しミステリアスなものや謎に触れて楽しむ","fortune":"ゾク吉","artist":"Snow Man","release":"SERIOUS","message":"不思議なものに心惹かれる時。謎を楽しむ好奇心が、新しい面白さを連れてくるでしょう。"},{"title":"Jack In The Box","theme":"発見","direction":"意外なところに隠れた面白さや驚きを見つける","fortune":"あいこ吉","artist":"Snow Man","release":"SERIOUS","message":"思いもよらぬところに福が隠れているもの。いつもと違う視点で、驚きの種を探すと吉。"},{"title":"夏色花火","theme":"思い出","direction":"心に残る一瞬を大切にして記憶に残る時間を作る","fortune":"雪あかり吉","artist":"Snow Man","release":"SERIOUS","message":"一瞬の輝きも、心に残れば宝となるもの。今しかないひとときを、大切に味わいましょう。"},{"title":"TRUE LOVE","theme":"愛情","direction":"当たり前のように続く日々の中に愛と感謝を見つける","fortune":"雪結び吉","artist":"Snow Man","release":"音故知新","message":"当たり前に思える日々に福あり。そばにある愛に気づき、感謝を伝えるとよいでしょう。"},{"title":"BOOST","theme":"挑戦","direction":"これまでの限界と決めつけていたところからもう一歩挑む","fortune":"雪晴れ吉","artist":"Snow Man","release":"音故知新","message":"限界と決めつけていた場所の、その先にも道あり。あと一歩を試す勇気に福が宿るでしょう。"},{"title":"悪戯な天使","theme":"恋愛","direction":"思い通りにならない恋に迷うときも、大切な人への思いを信じて誠実に向き合う","fortune":"雪舞い吉","artist":"Snow Man","release":"音故知新","message":"恋に心が揺れる時も、大切な人への思いを信じるが吉。誠実な心が、温かな時を育むでしょう。"},{"title":"カリスマックス","theme":"自信","direction":"周囲の目を気にせず自分の好きなスタイルを貫く","fortune":"カリスマ吉","artist":"Snow Man","release":"音故知新","message":"人目を気にせず己の好きな姿で過ごすが吉。あなたらしさこそが、人を惹きつける光となるでしょう。"},{"title":"STARS","theme":"努力","direction":"目標を見失わず積み重ねた努力を信じて進む","fortune":"雪晴れ吉","artist":"Snow Man","release":"STARS","message":"願いの星を見失わぬこと。積み重ねた努力を信じて、一歩ずつ進む道に福あり。"},{"title":"グッタイム","theme":"日常","direction":"大切な人と笑い合う何気ない時間を、かけがえのない喜びとして分かち合う","fortune":"プレ吉","artist":"Snow Man","release":"AMENITY","message":"大切な人と笑い合うひとときに福あり。何気ない時間を分かち合えば、喜びは一層深まるでしょう。"},{"title":"ALL SUITE","theme":"ご褒美","direction":"日常を離れて少し贅沢なときめきやおもてなしを楽しみ、心を満たす","fortune":"VIP吉","artist":"Snow Man","release":"AMENITY","message":"日常を離れ、少し贅沢なひとときを過ごすに良き時。ときめきと心地よいおもてなしが、心を満たすでしょう。"},{"title":"オドロウゼ！","theme":"解放","direction":"心配事から少し離れて、体を揺らすように気持ちをほぐす","fortune":"スペシャル吉","artist":"Snow Man","release":"AMENITY","message":"心配事はひとまず脇へ。体を軽やかに動かせば、心もほぐれ、笑顔が戻るでしょう。"},{"title":"奇跡","theme":"ご縁","direction":"出会えたことや今ここにある関係を改めて大切にする","fortune":"雪結び吉","artist":"Snow Man","release":"AMENITY","message":"出会えたことそのものが、かけがえのない福。今あるご縁を慈しむほど、心は豊かになるでしょう。"},{"title":"BANG!!","theme":"決断","direction":"迷いを断ち切り、大切なものを守るために行動する","fortune":"雪晴れ吉","artist":"Snow Man","release":"AMENITY","message":"守りたいものがあるなら心を定めるべし。迷いを払う一歩に、進むべき道が見えるでしょう。"},{"title":"SAVE YOUR HEART","theme":"思いやり","direction":"大切な人の心に寄り添い、自分の心もいたわる","fortune":"雪結び吉","artist":"Snow Man","release":"AMENITY","message":"大切な人の心に寄り添うと吉。己の心も同じようにいたわることで、優しさは長く続くでしょう。"},{"title":"GO HARD","theme":"熱狂","direction":"遠慮や理屈を手放し、心躍る音楽や踊りに思い切り身を委ねて楽しむ","fortune":"雪晴れ吉","artist":"Snow Man","release":"AMENITY","message":"心躍る音楽や踊りに身を委ねるべし。遠慮なく楽しむひとときが、明日への活力となるでしょう。"},{"title":"マドラー","theme":"本音","direction":"静かなひとときに心をほどき、胸に秘めていた本音を少しずつ伝えてみる","fortune":"雪舞い吉","artist":"Snow Man","release":"AMENITY","message":"静かなひとときに心をほどくが吉。胸に秘めた本音を少しずつ伝えれば、思いは温かく通じるでしょう。"},{"title":"show time...","theme":"楽しみ","direction":"今しかない華やかな時間を思い切り楽しみ、最後の余韻まで心に刻む","fortune":"show吉","artist":"Snow Man","release":"AMENITY","message":"今しかない華やかなひとときに福あり。心ゆくまで楽しみ、その余韻を胸に刻みましょう。"},{"title":"YUME","theme":"夢","direction":"自分だけの夢が誰かと共有する夢へ広がっていく","fortune":"夢吉","artist":"Alan Walker／Raul","release":"YUME","message":"胸に抱く夢を大切に。誰かと分かち合えば、一人の願いがより大きな希望へと育つでしょう。"},{"title":"CHARISMAX (English ver.)","theme":"自己表現","direction":"慣れない場でも自分らしさを表現し、新しい世界へ踏み出す","fortune":"GLOBAL CHARISMA吉","artist":"Snow Man","release":"デジタルシングル（英語版）","message":"新たな場所でも己らしさを大切に。ありのままの魅力を表せば、世界は広がるでしょう。"},{"title":"Ready Go Round","theme":"前進","direction":"迷いがあっても小さな一歩を踏み出し、流れに乗る","fortune":"旅する吉","artist":"Snow Man","release":"2025年8月追加配信","message":"心の向かう方へ、小さな一歩を踏み出すべし。その一歩が、新たな流れを呼び込むでしょう。"}]</script>
+<script>
+"use strict";
+const CONFIG={preview:true,siteUrl:"",tag:"#音みくじ",specialChance:1/30};
+const SONGS=JSON.parse(document.getElementById("song-data").textContent).filter(s=>s.title&&s.direction);
+const $=id=>document.getElementById(id);
+let current=null,busy=false,toastTimer;
+const jstDate=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+function randomIndex(excluding=-1){if(SONGS.length<=1)return 0;const n=Math.floor(Math.random()*(SONGS.length-(excluding>=0?1:0)));return excluding>=0&&n>=excluding?n+1:n}
+function reset(){if(busy)return;$("result").hidden=true;$("start").hidden=false}
+function searchLinks(s){const q=encodeURIComponent(s.title+" "+s.artist.replaceAll("／"," "));return [{name:"Apple Music",url:s.appleMusic||"https://music.apple.com/jp/search?term="+q,direct:!!s.appleMusic},{name:"Spotify",url:s.spotify||"https://open.spotify.com/search/"+q,direct:!!s.spotify},{name:"YouTube Music",url:s.youtubeMusic||"https://music.youtube.com/search?q="+q,direct:!!s.youtubeMusic},{name:"Amazon Music",url:s.amazonMusic||"https://music.amazon.co.jp/search/"+q,direct:!!s.amazonMusic}]}
+function show(song){current=song;const paper=$("paper");if(song.paperColor)paper.dataset.member=song.paperColor;else delete paper.dataset.member;paper.classList.remove("canvas-ready");$("paperCanvas").hidden=true;$("fortune").textContent=song.fortune||"運勢名 準備中";$("theme").textContent=song.theme;$("message").textContent=song.message||song.direction;$("song").textContent=song.title;$("artist").textContent=song.artist;$("date").textContent=jstDate().replaceAll("-",".");const links=searchLinks(song);$("listen").replaceChildren(...links.map(l=>{const a=document.createElement("a");a.href=l.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=l.name;const sp=document.createElement("span");sp.textContent=l.direct?" ↗":" 検索 ↗";a.append(sp);return a}));$("linkNote").hidden=links.every(l=>l.direct);$("start").hidden=true;$("result").hidden=false;renderPaper();if(document.fonts)document.fonts.ready.then(()=>renderPaper());}
+// Nine lights, a star tunnel, a snow crystal forged from light, and a golden dawn.
+const SNOW_COLORS=["#f7d754","#b276f9","#ffffff","#42a5ff","#ff9b42","#67df82","#afbbc8","#ff5464","#ff9bd5"];
+function rareConfetti(){
+  const layer=$("rareConfetti");clearTimeout(layer.cleanupTimer);layer.replaceChildren();layer.hidden=false;
+  const colors=["#e8c56d","#ffebaa","#a83527","#fff8dc","#b98741",...SNOW_COLORS];
+  for(let i=0;i<135;i++){
+    const part=document.createElement("i"),theta=i*2.3999632297,r=150+Math.random()*Math.min(window.innerWidth,410);
+    part.className=i%4?"foil":"";if(!part.className)part.textContent="❄︎";
+    const props={"--x":(i%2?30:70)+"%","--y":(25+Math.random()*20)+"%","--c":colors[i%colors.length],"--size":(7+Math.random()*12)+"px","--dx":(Math.cos(theta)*r).toFixed(0)+"px","--dy":(Math.sin(theta)*r+160).toFixed(0)+"px","--rot":(Math.random()*800-400)+"deg","--dur":(1.4+Math.random()*.7)+"s","--delay":(Math.random()*.5)+"s"};
+    for(const [k,v] of Object.entries(props))part.style.setProperty(k,v);layer.append(part)
+  }
+  layer.cleanupTimer=setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},2900)
+}
+function burst(layer,count,delayOffset=0){
+  const colors=["#d6a64f","#f5d889","#fff6dc","#a93729","#c64b34","#f8eac6","#e5b257"];
+  for(let i=0;i<count;i++){
+    const p=document.createElement("i"),theta=i*2.3999632297;
+    const radius=110+Math.random()*Math.min(window.innerWidth*.94,450);
+    const origin=i%3, dx=Math.cos(theta)*radius,dy=Math.sin(theta)*radius*.82+100;
+    p.className=i%4?"foil":"";
+    if(!p.className)p.textContent="❄︎";
+    const props={"--c":colors[i%colors.length],"--sz":(8+Math.random()*15)+"px","--left":[18,50,82][origin]+"%","--top":[44,28,44][origin]+"%","--dx":dx.toFixed(0)+"px","--dy":dy.toFixed(0)+"px","--rot":(Math.random()*1000-500).toFixed(0)+"deg","--dur":(1.25+Math.random()*.75).toFixed(2)+"s","--delay":(delayOffset+Math.random()*.38).toFixed(2)+"s"};
+    for(const [k,v] of Object.entries(props))p.style.setProperty(k,v);
+    layer.append(p);
+  }
+}
+function celebration(){
+  const layer=$("celebration");clearTimeout(layer.cleanupTimer);
+  layer.replaceChildren();layer.hidden=false;burst(layer,120);burst(layer,84,.55);
+  layer.cleanupTimer=setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},3100);
+}
+function festivalDraw(song,finish){
+  const stage=$("spectacle"), lights=$("spectacleLights"),orbit=$("festivalOrbit"),sparks=$("festivalSparks");
+  const timers=[];let done=false;
+  const later=(fn,ms)=>timers.push(setTimeout(()=>{if(!done)fn()},ms));
+  const previousOverflow=document.body.style.overflow;
+  function end(skip=false){
+    if(done)return;done=true;
+    for(const t of timers)clearTimeout(t);
+    stage.hidden=true;document.body.style.overflow=previousOverflow;document.querySelector("main").inert=false;
+    if(skip){const layer=$("celebration");clearTimeout(layer.cleanupTimer);layer.hidden=true;layer.replaceChildren()}
+    finish(false);
+    if(!skip){$("result").classList.add("big-arrival");celebration()}
+    else $("song").focus({preventScroll:true});
+  }
+  stage.classList.remove("charged","arrival","song-reveal","exiting");
+  $("spectacleTitle").textContent="運命の一曲を、呼び覚ます。";
+  $("spectacleStatus").textContent="九つの雪に願いを込めて";
+  $("festivalSong").textContent=song.title;
+  const box=$("boxwrap").cloneNode(true);box.removeAttribute("id");box.classList.remove("shaking");
+  $("spectacleBox").replaceChildren(box);lights.replaceChildren();orbit.replaceChildren();sparks.replaceChildren();
+  for(let i=0;i<9;i++){
+    const snow=document.createElement("span");snow.textContent="❄︎";lights.append(snow);
+    const orb=document.createElement("span");orb.textContent="❄︎";
+    const angle=Math.PI*2*i/9-Math.PI/2;
+    orb.style.setProperty("--x",(50+43*Math.cos(angle))+"%");
+    orb.style.setProperty("--y",(50+43*Math.sin(angle))+"%");orbit.append(orb);
+  }
+  for(let i=0;i<36;i++){
+    const spark=document.createElement("span");spark.textContent=i%4===0?"❄︎":"✦";
+    for(const [k,v] of Object.entries({"--l":Math.random()*94+"%","--t":Math.random()*89+"%","--size":(8+Math.random()*16)+"px","--time":(2.1+Math.random()*1.8)+"s","--delay":(Math.random()*1.6)+"s"}))spark.style.setProperty(k,v);
+    sparks.append(spark);
+  }
+  stage.hidden=false;document.body.style.overflow="hidden";document.querySelector("main").inert=true;$("spectacleSkip").onclick=()=>end(true);
+  $("spectacleSkip").focus({preventScroll:true});
+  $("modeHint").textContent="おみくじを引いています…";
+  for(let i=0;i<9;i++)later(()=>{lights.children[i].classList.add("lit");orbit.children[i].classList.add("lit")},250+185*i);
+  later(()=>{$("spectacleTitle").textContent="九つの雪、集結！";$("spectacleStatus").textContent="福の力が満ちていく・・・"},1250);
+  later(()=>{stage.classList.add("charged");$("spectacleTitle").textContent="いざ、開運！";$("spectacleStatus").textContent="あなたの一曲は・・・"},2120);
+  later(()=>{stage.classList.add("arrival");const layer=$("celebration");clearTimeout(layer.cleanupTimer);layer.replaceChildren();layer.hidden=false;burst(layer,96);layer.cleanupTimer=setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},2500)},2800);
+  later(()=>{stage.classList.add("song-reveal")},3370);
+  later(()=>{stage.classList.add("exiting")},4530);
+  later(()=>end(),4850);
+}
+
+const RARE_VARIANTS=["festival"];
+const NEWYEAR_VARIANTS=["mochi","kadomatsu","sunrise","boat"];
+const ALL_RARE_VARIANTS=[...RARE_VARIANTS,...NEWYEAR_VARIANTS];
+function activeRareVariants(date=jstDate()){
+  const [,month,day]=date.split("-").map(Number);
+  return month===1&&day>=1&&day<=15?ALL_RARE_VARIANTS:RARE_VARIANTS
+}
+function chooseRareVariant(forced,requested){
+  if(forced&&ALL_RARE_VARIANTS.includes(requested))return requested;
+  const pool=forced?ALL_RARE_VARIANTS:activeRareVariants();
+  return pool[Math.floor(Math.random()*pool.length)]
+}
+function newyearDraw(mode,song,finish){
+  const stage=$("nyStage"),scene=$("nyScene"),decor=$("nyDecor"),bursts=$("nyBurst"),timers=[];let ended=false;
+  const later=(fn,ms)=>timers.push(setTimeout(()=>{if(!ended)fn()},ms));
+  stage.className="ny-stage "+mode;scene.replaceChildren();decor.replaceChildren();bursts.replaceChildren();
+  $("nySong").textContent=song.title;$("nyArtist").textContent=song.artist;
+  $("nySeal").textContent=mode==="boat"?"宝":"福";
+  const title=text=>{$("nyTitle").textContent=text};
+  const pattern=document.createElement("div");pattern.className="ny-pattern";decor.append(pattern);
+  if(mode==="mochi"){
+    title("福を重ねて・・・");
+    $("nyResultLabel").textContent="福を呼ぶ一曲";
+    scene.innerHTML='<div class="mochi-pedestal"><div class="mochi-tray"></div><div class="mochi-paper"></div><div class="mochi-piece mochi-bottom"></div><div class="mochi-piece mochi-top"></div><div class="mochi-orange"></div><div class="mochi-ribbon"></div></div>';
+    const pieces=scene.querySelectorAll(".mochi-piece,.mochi-orange");
+    [290,1050,1820].forEach((ms,i)=>later(()=>pieces[i].classList.add("placed"),ms));
+    later(()=>{stage.classList.add("charged");title("福が重なり、大きく実る。")},2300)
+  }else if(mode==="kadomatsu"){
+    title("福を迎える門が開く");
+    $("nyResultLabel").textContent="迎春・福を呼ぶ一曲";
+    scene.innerHTML='<div class="kado-gate"></div><div class="kado-pair"></div><div class="kado-curtain"><span></span><span></span></div>';
+    const pair=scene.querySelector(".kado-pair");
+    for(const side of ["left","right"]){
+      const plant=document.createElement("div");plant.className="kado-plant "+side;
+      plant.innerHTML='<div class="kado-bamboo b1"></div><div class="kado-bamboo b2"></div><div class="kado-bamboo b3"></div><div class="kado-pine"></div><div class="kado-pot"></div><div class="kado-ribbon">寿</div>';
+      const pine=plant.querySelector(".kado-pine");for(let i=0;i<9;i++){const twig=document.createElement("span");twig.style.setProperty("--rot",((i-4)*13)+"deg");pine.append(twig)}
+      pair.append(plant)
+    }
+    const plants=pair.children;later(()=>plants[0].classList.add("placed"),230);later(()=>plants[1].classList.add("placed"),570);
+    later(()=>{stage.classList.add("charged");title("いざ、迎春！")},2080)
+  }else if(mode==="sunrise"){
+    title("新しい年の光が昇る");
+    $("nyResultLabel").textContent="福を呼ぶ一曲";
+    scene.innerHTML='<div class="sun-landscape"><div class="sun-disc"></div><div class="sun-mountain"></div><div class="sun-hill"></div><div class="sun-water"></div></div>';
+    later(()=>stage.classList.add("charged"),670);
+    later(()=>title("おめでとう、福の朝。"),2450)
+  }else{
+    title("福を乗せた宝船が来る！");
+    $("nyResultLabel").textContent="宝船から届いた一曲";
+    const waves=document.createElement("div");waves.className="boat-waves";decor.append(waves);
+    scene.innerHTML='<div class="treasure-ship"><div class="ship-mast"></div><div class="ship-sail"><strong>宝</strong></div><div class="ship-crew"></div><div class="ship-hull"></div><div class="ship-ornament">福</div></div>';
+    const ship=scene.querySelector(".treasure-ship"),crew=scene.querySelector(".ship-crew");
+    SNOW_COLORS.forEach((c,i)=>{
+      const small=document.createElement("div");small.className="ship-pal";small.style.setProperty("--delay",(i*.085)+"s");small.style.setProperty("--c",i===6?"#62728f":c);
+      small.innerHTML='<div class="snow-pal"><figure><div class="pal-body"></div><div class="pal-head"><span class="pal-nose"></span></div><div class="pal-hat"></div><div class="pal-scarf"></div></figure></div>';crew.append(small)
+    });
+    later(()=>ship.classList.add("placed"),180);later(()=>stage.classList.add("charged"),850);
+    later(()=>title("9つの福、ただいま到着‼"),2320)
+  }
+  const colors={
+    mochi:["#b94030","#dab776","#f0cc86","#f9f0d7"],
+    kadomatsu:["#d7bc7c","#95b289","#e7ce95","#f5e0a9","#bf664c"],
+    sunrise:["#ffe2a6","#f4c182","#fff3cf","#d99368"],
+    boat:["#f4d48b","#fff1c8","#f9fcff","#b24b39","#9ec6d8"]
+  }[mode];
+  for(let i=0;i<(mode==="sunrise"?55:90);i++){const part=document.createElement("i"),a=i*2.3999632297,r=130+Math.random()*Math.min(window.innerWidth*.92,350);if(i%5===0){part.className="star";part.textContent=i%10===0?"❄︎":"✦"};const props={"--x":[15,50,85][i%3]+"%","--y":[49,32,49][i%3]+"%","--size":(7+Math.random()*15)+"px","--c":colors[i%colors.length],"--dx":(Math.cos(a)*r).toFixed(0)+"px","--dy":(Math.sin(a)*r*.8+130).toFixed(0)+"px","--rot":(Math.random()*900-450).toFixed(0)+"deg","--delay":(Math.random()*.43).toFixed(2)+"s","--duration":(1.1+Math.random()*.75).toFixed(2)+"s"};for(const [k,v] of Object.entries(props))part.style.setProperty(k,v);bursts.append(part)}
+  stage.hidden=false;const overflow=document.body.style.overflow;document.body.style.overflow="hidden";document.querySelector("main").inert=true;
+  function end(skip=false){if(ended)return;ended=true;for(const timer of timers)clearTimeout(timer);stage.hidden=true;document.body.style.overflow=overflow;document.querySelector("main").inert=false;finish(!skip);if(skip)$("song").focus({preventScroll:true})}
+  $("nySkip").onclick=()=>end(true);$("nySkip").focus({preventScroll:true});
+  later(()=>stage.classList.add("reveal"),3020);later(()=>stage.classList.add("out"),5050);later(()=>end(),5430)
+}
+function variantDraw(mode,song,finish){
+  const stage=$("variantStage"), scene=$("variantScene"),decor=$("variantDecor"), timers=[];let ended=false,lights=[],pixels=[];
+  const colors=SNOW_COLORS.map((c,i)=>i===6?"#62728f":c);
+  const later=(fn,ms)=>timers.push(setTimeout(()=>{if(!ended)fn()},ms));
+  stage.className="variant-stage "+mode;scene.replaceChildren();decor.replaceChildren();
+  const finale=$("variantFinale");finale.replaceChildren();
+  // Distinct celebratory textures: concert foil, square pixel fireworks, and seasonal gold/snow.
+  const palettes={live:["#ffd46a","#fff1ba","#ffe09a","#99baff","#fff7e2",...colors],arcade:["#ffdf66","#ffeaa1","#e7b74a","#fcf2c4","#9fe9c1"],parade:["#cf4434","#e6b75d","#ffedb2","#fffef7","#719dcb"]};
+  const count={live:96,arcade:76,parade:84}[mode];
+  for(let i=0;i<count;i++){
+    const particle=document.createElement("i");const ang=i*2.3999632297,r=95+Math.random()*Math.min(window.innerWidth*.88,340),origin=i%3;
+    const type=mode==="arcade"?"pixel":i%4===0?(mode==="live"?"spark":"snow"):"foil";
+    particle.className="variant-burst-particle "+type;
+    if(type==="spark")particle.textContent="✦";if(type==="snow")particle.textContent="❄︎";
+    const colorset=palettes[mode],props={"--x":[12,50,88][origin]+"%","--y":[53,28,53][origin]+"%","--sz":(6+Math.random()*16)+"px","--c":colorset[i%colorset.length],"--dx":(Math.cos(ang)*r).toFixed(0)+"px","--dy":(Math.sin(ang)*r*.9+90).toFixed(0)+"px","--rot":(Math.random()*720-360).toFixed(0)+"deg","--delay":(Math.random()*.40).toFixed(2)+"s","--dur":(1+Math.random()*.7).toFixed(2)+"s"};
+    for(const [k,v] of Object.entries(props))particle.style.setProperty(k,v);finale.append(particle)
+  }
+  $("variantSong").textContent=song.title;$("variantArtist").textContent=song.artist;
+  if(mode==="live"){
+    $("variantHead").textContent="音みくじ LIVE";
+    $("variantTitle").textContent="照明、スタンバイ。";
+    $("variantStatus").textContent="まもなく開演します";
+    $("variantResultLabel").textContent="祝・福を呼ぶ一曲！";
+    const truss=document.createElement("div");truss.className="live-truss";
+    colors.forEach((c,i)=>{const l=document.createElement("div");l.className="live-light";l.style.setProperty("--c",c);l.style.setProperty("--angle",(i-4)*7+"deg");truss.append(l);lights.push(l)});
+    const floor=document.createElement("div");floor.className="live-stage-floor";
+    const box=document.createElement("div");box.className="live-box";const clone=$("boxwrap").cloneNode(true);clone.removeAttribute("id");clone.classList.remove("shaking");box.append(clone);
+    scene.append(floor,box,truss);
+    for(let i=0;i<14;i++){const line=document.createElement("div");line.className="live-bgline";line.style.setProperty("--t",(10+i*6)+"%");line.style.setProperty("--rot",(i%2?25:-25)+"deg");decor.append(line)}
+    lights.forEach((l,i)=>later(()=>l.classList.add("lit"),250+i*170));
+    later(()=>{stage.classList.add("charged");$("variantTitle").textContent="9つの光、集結。";$("variantStatus").textContent="祝祭のステージへ！"},1930);
+    later(()=>{$("variantTitle").textContent="福を呼ぶ一曲、オンステージ！"},2660);
+  }else if(mode==="arcade"){
+    $("variantHead").textContent="OTOMIKUJI.EXE";
+    $("variantTitle").textContent="福データを検索中...";
+    $("variantStatus").textContent="SNOW SIGNAL 受信待機";
+    $("variantResultLabel").textContent="福データ GET!!";
+    const snow=document.createElement("div");snow.className="pixel-snow";
+    // Hand-designed pixel crystal: a six-way branched motif on a square grid.
+    const points=["......#......","....#.#.#....",".....###.....","..#...#...#..","...#..#..#...","....#.#.#....","#############","....#.#.#....","...#..#..#...","..#...#...#..",".....###.....","....#.#.#....","......#......"];
+    points.forEach(row=>Array.from(row).forEach(ch=>{const cell=document.createElement("span");if(ch==="#"){cell.className="on";pixels.push(cell)}snow.append(cell)}));
+    const progress=document.createElement("div");progress.className="pixel-progress";
+    for(let i=0;i<9;i++){const l=document.createElement("span");progress.append(l);lights.push(l)}
+    const percent=document.createElement("div");percent.className="pixel-label";percent.textContent="LOADING 0%";
+    scene.append(snow,progress,percent);
+    for(let i=0;i<9;i++)later(()=>{lights[i].classList.add("lit");percent.textContent="LOADING "+Math.round((i+1)/9*100)+"%";pixels.forEach((pixel,j)=>{if(j%9===i)pixel.classList.add("lit")})},200+i*185);
+    later(()=>{stage.classList.add("charged");$("variantTitle").textContent="黄金の福データ 発見!!";$("variantStatus").textContent="通信成功！"},2020);
+    later(()=>{$("variantTitle").textContent="開運ミッション クリア‼"},2650);
+  }else{
+    $("variantHead").textContent="音みくじ 雪のお祭り";
+    $("variantTitle").textContent="あれ？ 雪だるまが・・・";
+    $("variantStatus").textContent="ぞくぞく到着中";
+    $("variantResultLabel").textContent="祝・福をお届け！";
+    for(let i=0;i<9;i++){
+      const pal=document.createElement("div");pal.className="snow-pal";
+      const props={"--c":colors[i],"--entry":(i%2?100:-100)+"vw","--tilt":(i%2?9:-9)+"deg","--delay":(i*.15)+"s"};
+      for(const [k,v] of Object.entries(props))pal.style.setProperty(k,v);
+      pal.innerHTML='<figure><div class="pal-body"></div><div class="pal-head"><span class="pal-nose"></span></div><div class="pal-hat"></div><div class="pal-scarf"></div><div class="pal-flag"></div></figure>';
+      scene.append(pal);
+    }
+    for(let row=0;row<2;row++){const bunting=document.createElement("div");bunting.className="parade-bunting"+(row?" second":"");for(let i=0;i<15;i++){const flag=document.createElement("span");flag.style.setProperty("--c",i%3===0?"#ad3c2d":i%3===1?"#e7b75c":"#fff1cc");bunting.append(flag)}decor.append(bunting)}
+    for(let i=0;i<18;i++){const snow=document.createElement("span");snow.className="parade-cloud";snow.textContent="❄︎";snow.style.setProperty("--x",(Math.random()*90)+"%");snow.style.setProperty("--y",(Math.random()*90)+"%");snow.style.setProperty("--sz",(11+Math.random()*21)+"px");decor.append(snow)}
+    later(()=>{stage.classList.add("charged");$("variantTitle").textContent="全員集合‼";$("variantStatus").textContent="福のお祝い、はじめます！"},2000);
+    later(()=>{$("variantTitle").textContent="せーのっ！"},2700);
+  }
+  stage.hidden=false;const previousOverflow=document.body.style.overflow;document.body.style.overflow="hidden";document.querySelector("main").inert=true;
+  function end(skip=false){
+    if(ended)return;ended=true;for(const t of timers)clearTimeout(t);stage.hidden=true;
+    document.body.style.overflow=previousOverflow;document.querySelector("main").inert=false;
+    finish(!skip);if(skip)$("song").focus({preventScroll:true})
+  }
+  $("variantSkip").onclick=()=>end(true);$("variantSkip").focus({preventScroll:true});
+  later(()=>stage.classList.add("reveal"),3150);
+  later(()=>stage.classList.add("out"),4660);
+  later(()=>end(),5010)
+}
+function normalDraw(finish){
+  const area=$("drawArea"), layer=$("normalRitual"), box=$("boxwrap");
+  layer.replaceChildren();
+  const halo=document.createElement("div"),rays=document.createElement("div"),slip=document.createElement("div");
+  halo.className="normal-halo";rays.className="normal-rays";slip.className="normal-slip";
+  const stamp=document.createElement("span");stamp.textContent="福";slip.append(stamp);
+  layer.append(halo,rays);
+  const colors=["#bb8b27","#9060a8","#fff8eb","#4184af","#cb7540","#64944b","#666573","#b74235","#ce7f9b"];
+  const radius=Math.min(105,Math.max(70,(area.clientWidth-40)/2));
+  for(let i=0;i<9;i++){
+    const flake=document.createElement("span"),a=(-90+i*40)*Math.PI/180;
+    flake.className="normal-snowlight";flake.textContent="❄︎";
+    flake.style.setProperty("--dx",(Math.cos(a)*radius).toFixed(1)+"px");
+    flake.style.setProperty("--dy",(Math.sin(a)*radius).toFixed(1)+"px");
+    flake.style.setProperty("--light",colors[i]);flake.style.setProperty("--wait",(i*.05).toFixed(2)+"s");
+    layer.append(flake);
+  }
+  layer.append(slip);layer.hidden=false;area.classList.add("normal-active");
+  $("modeHint").textContent="九つの雪に願いを込めて…";
+  setTimeout(()=>{$("modeHint").textContent="福を呼ぶ一曲が届きました";box.classList.remove("shaking")},870);
+  setTimeout(()=>{layer.hidden=true;layer.replaceChildren();area.classList.remove("normal-active");finish(false,true)},1580);
+}
+function normalFinale(){
+  const layer=$("normalFinale");clearTimeout(layer.cleanupTimer);layer.replaceChildren();layer.hidden=false;
+  const colors=["#cba052","#e4bd70","#fff1c2","#b43e30","#e9cfa1"];
+  for(let i=0;i<30;i++){
+    const part=document.createElement("i"),side=i%2?1:-1,a=(i*2.3999632297),r=45+Math.random()*110;
+    part.className="normal-fleck"+(i%5===0?" snow":"");if(i%5===0)part.textContent="❄︎";
+    const props={"--x":(side<0?13:87)+"%","--y":(33+(i%3)*6)+"%","--size":(i%5===0?12+Math.random()*6:4+Math.random()*5)+"px","--c":colors[i%colors.length],"--tx":(side*(35+Math.abs(Math.cos(a)*r))).toFixed(0)+"px","--ty":(Math.sin(a)*r+35).toFixed(0)+"px","--rot":(Math.random()*300-150).toFixed(0)+"deg","--delay":(Math.random()*.18).toFixed(2)+"s"};
+    for(const [k,v] of Object.entries(props))part.style.setProperty(k,v);layer.append(part);
+  }
+  layer.cleanupTimer=setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},1250)
+}
+
+function draw(forceSpecial=false,requestedVariant="random"){
+  if(busy||!SONGS.length)return;
+  busy=true;$("draw").disabled=true;$("back").disabled=true;$("rareTest").disabled=true;
+  $("result").classList.remove("rare-return","big-arrival","normal-arrival");
+  // A separate random draw determines the animation only, never the song or fortune.
+  const previous=current?SONGS.indexOf(current):-1,song=SONGS[randomIndex(previous)];
+  const special=requestedVariant==="normal"?false:forceSpecial===true||Math.random()<CONFIG.specialChance;
+  const mode=special?chooseRareVariant(forceSpecial,requestedVariant):null;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("boxwrap").classList.add("shaking");
+  function finish(celebrate=false,normal=false){
+    $("boxwrap").classList.remove("shaking");$("draw").disabled=false;$("back").disabled=false;$("rareTest").disabled=false;busy=false;
+    $("modeHint").textContent="どんな一曲に出会えるかな。";show(song);
+    if(celebrate){$("result").classList.add("rare-return");rareConfetti()}
+    if(normal){$("result").classList.add("normal-arrival");normalFinale()}
+    $("result").scrollIntoView({behavior:reduced?"instant":"smooth",block:"start"});
+    if(special&&reduced)toast("特別演出が当たりました")
+  }
+  if(reduced){finish();return}
+  if(!special){normalDraw(finish);return}
+  setTimeout(()=>{if(special){$("modeHint").textContent="……？";(mode==="festival"?festivalDraw(song,finish):NEWYEAR_VARIANTS.includes(mode)?newyearDraw(mode,song,finish):variantDraw(mode,song,finish))}else finish()},760)
+}
+function shareText(){if(!current)return "";const direct=current.shareUrl||current.spotify||current.appleMusic||current.youtubeMusic||current.amazonMusic||"";const url=direct||searchLinks(current)[1].url;return [CONFIG.preview?"【音みくじ・試作】":"【音みくじ】",current.fortune||"運勢名は準備中","",(current.message||current.direction),"","福を呼ぶ一曲："+current.title+" / "+current.artist,(direct?"":"楽曲検索：")+url,CONFIG.siteUrl|| (location.protocol==="https:"?location.href.split(/[?#]/)[0]:""),CONFIG.tag].filter((s,i,a)=>s||a[i-1]).join("\n").trim()}
+function toast(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,2400)}
+async function copy(){try{await navigator.clipboard.writeText(shareText());toast("投稿文をコピーしました")}catch{const el=document.createElement("textarea");el.value=shareText();el.style.position="fixed";el.style.opacity="0";document.body.append(el);el.select();const ok=document.execCommand("copy");el.remove();toast(ok?"投稿文をコピーしました":"コピーできませんでした")}}
+function renderPaper(){
+  const paper=$("paper"), layout=$("paperLayout"), c=$("paperCanvas");
+  if(!current||$("result").hidden)return false;
+  const pr=paper.getBoundingClientRect(), ir=layout.getBoundingClientRect();
+  if(!pr.width||!pr.height)return false;
+  const scale=1080/pr.width;
+  c.width=1080;c.height=Math.round(pr.height*scale);
+  const ctx=c.getContext("2d");
+  if(!ctx)return false;
+  ctx.scale(scale,scale);
+  const ps=getComputedStyle(paper),is=getComputedStyle(layout);
+  const px=v=>parseFloat(v)||0;
+  const ox=ir.left-pr.left,oy=ir.top-pr.top;
+  function border(x,y,w,h,style){
+    const bw=px(style.borderTopWidth);
+    if(!bw)return;
+    ctx.strokeStyle=style.borderTopColor;ctx.lineWidth=bw;
+    ctx.strokeRect(x+bw/2,y+bw/2,w-bw,h-bw);
+  }
+  ctx.fillStyle=ps.backgroundColor;ctx.fillRect(0,0,pr.width,pr.height);
+  ctx.save();ctx.beginPath();ctx.rect(ox,oy,ir.width,ir.height);ctx.clip();
+  ctx.fillStyle=paper.dataset.member==="black"?"#ffffff08":"#e7d6b40e";
+  for(let y=oy;y<oy+ir.height;y+=5)ctx.fillRect(ox,y,ir.width,1);
+  ctx.restore();
+  border(0,0,pr.width,pr.height,ps);border(ox,oy,ir.width,ir.height,is);
+  // A small gold corner detail is part of the shared card image.
+  const gold=is.getPropertyValue("--corner-gold").trim()||"#c9a461";
+  ctx.strokeStyle=gold;ctx.lineWidth=.75;
+  for(const sx of [-1,1])for(const sy of [-1,1]){
+    const x=ox+ir.width/2+sx*(ir.width/2-4),y=oy+ir.height/2+sy*(ir.height/2-4);
+    ctx.beginPath();ctx.moveTo(x-sx*12,y);ctx.lineTo(x,y);ctx.lineTo(x,y-sy*12);ctx.stroke();
+  }
+  function setFont(style){
+    const size=px(style.fontSize);
+    ctx.font=style.fontStyle+" "+style.fontWeight+" "+size+"px "+style.fontFamily;
+    ctx.fillStyle=style.color;ctx.textBaseline="middle";ctx.textAlign="left";
+    if("letterSpacing" in ctx)ctx.letterSpacing=px(style.letterSpacing)+"px";
+  }
+  function paintLine(str,cx,cy,style){
+    setFont(style);
+    const letter=px(style.letterSpacing);
+    // Use the canvas's native spacing where available, with an equivalent fallback.
+    if("letterSpacing" in ctx){
+      ctx.textAlign="center";ctx.fillText(str,cx,cy);
+    }else{
+      const chars=Array.from(str);
+      const width=ctx.measureText(str).width+letter*Math.max(0,chars.length-1);
+      let x=cx-width/2;
+      for(const ch of chars){ctx.fillText(ch,x,cy);x+=ctx.measureText(ch).width+letter}
+    }
+  }
+  function paintText(el){
+    const node=el.firstChild;
+    if(!node||node.nodeType!==Node.TEXT_NODE)return;
+    const style=getComputedStyle(el),rect=el.getBoundingClientRect();
+    const range=document.createRange(),lines=[];
+    let offset=0;
+    for(const ch of Array.from(node.textContent)){
+      range.setStart(node,offset);offset+=ch.length;range.setEnd(node,offset);
+      const r=range.getBoundingClientRect();
+      let line=lines[lines.length-1];
+      if(!line||Math.abs(line.top-r.top)>2){
+        line={top:r.top,bottom:r.bottom,text:""};lines.push(line);
+      }
+      line.text+=ch;
+      line.bottom=Math.max(line.bottom,r.bottom);
+    }
+    const cx=(rect.left+rect.right)/2-pr.left;
+    for(const line of lines)paintLine(line.text,cx,(line.top+line.bottom)/2-pr.top,style);
+  }
+  for(const el of layout.querySelectorAll(".paper-title,.fortune,.theme,.message,.song-label,.song,.artist,.date"))paintText(el);
+  const rule=layout.querySelector(".fine-rule"),rr=rule.getBoundingClientRect();
+  ctx.fillStyle=getComputedStyle(rule).backgroundColor;
+  ctx.fillRect(rr.left-pr.left,rr.top-pr.top,rr.width,rr.height);
+  for(const side of ["before","after"]){
+    const style=getComputedStyle(layout,"::"+side);
+    const size=px(style.fontSize);
+    const cx=side==="before"?ox+px(is.borderLeftWidth)+px(style.left)+size/2:ox+ir.width-px(is.borderRightWidth)-px(style.right)-size/2;
+    paintLine("❄︎",cx,oy+px(is.borderTopWidth)+px(style.top)+px(style.lineHeight)/2,style);
+  }
+  c.hidden=false;paper.classList.add("canvas-ready");return true;
+}
+let paperFrame=0;
+function queuePaper(){cancelAnimationFrame(paperFrame);paperFrame=requestAnimationFrame(renderPaper)}
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(queuePaper).observe($("paperLayout"));
+else window.addEventListener("resize",queuePaper);
+function saveImage(){
+  if(!current)return;
+  if(!renderPaper()){toast("画像を保存できませんでした");return}
+  const c=$("paperCanvas"), date=$("date").textContent.replaceAll(".","-");
+  c.toBlob(blob=>{
+    if(!blob){toast("画像を保存できませんでした");return}
+    const a=document.createElement("a"),url=URL.createObjectURL(blob);
+    a.href=url;a.download="音みくじ-"+date+".png";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);toast("結果画像を作成しました")
+  },"image/png");
+}
+$("draw").onclick=()=>draw();$("previewTools").hidden=!CONFIG.preview;$("rareTest").onclick=()=>{if(busy)return;reset();$("draw").scrollIntoView({behavior:"smooth",block:"nearest"});draw(true,$("rareVariant").value)};$("back").onclick=()=>{if(busy)return;reset();$("draw").scrollIntoView({behavior:"smooth",block:"nearest"});draw()};$("copy").onclick=copy;$("save").onclick=saveImage;$("share").onclick=()=>window.open("https://x.com/intent/tweet?text="+encodeURIComponent(shareText()),"_blank","noopener,noreferrer");$("count").textContent=SONGS.length;$("songTestSelect").replaceChildren(...SONGS.map((song,index)=>{const opt=document.createElement("option");opt.value=String(index);opt.textContent=song.fortune+"｜"+song.title;return opt}));$("songTest").onclick=()=>{if(busy)return;$("result").classList.remove("rare-return","big-arrival","normal-arrival");show(SONGS[Number($("songTestSelect").value)]);$("result").scrollIntoView({behavior:"smooth",block:"start"})};
+</script></body></html>
