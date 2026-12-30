@@ -768,13 +768,13 @@ body.stage-mode main>*{position:relative;z-index:1}
 #draw:disabled{opacity:1;filter:saturate(.76);transform:translateY(2px);box-shadow:0 1px 0 #6a2b23,0 3px 8px #6d342b22;cursor:wait}
 .draw-area.draw-in-progress{cursor:wait}
 .draw-area.draw-in-progress .orbit{opacity:0;transition:opacity .18s}
-.draw-feedback{position:absolute;z-index:1;pointer-events:none;left:50%;top:50%;width:var(--orb-size,224px);aspect-ratio:1;transform:translate(-50%,-50%);isolation:isolate}
+.draw-feedback{position:absolute;inset:0;margin:auto;width:var(--orb-size,224px);height:var(--orb-size,224px);pointer-events:none}
 .draw-feedback[hidden]{display:none!important}
-.draw-feedback .charge-track{position:absolute;inset:2%;border:1px solid #c59c5e;border-radius:50%;box-shadow:0 0 0 6px #f6dc9477,0 0 22px #e1bd7188,inset 0 0 18px #fff3ca;opacity:0;animation:charge-track 1.6s ease-out both}
-.draw-feedback .charge-flake{position:absolute;left:var(--x);top:var(--y);width:29px;height:29px;display:grid;place-items:center;color:var(--c);font:400 clamp(19px,6vw,27px)/1 Georgia,serif;transform:translate(-50%,-50%) scale(.82);opacity:.25;text-shadow:0 1px 0 #fffdf6;animation:charge-flake .44s var(--delay) cubic-bezier(.15,.8,.25,1) both}
+.draw-feedback .charge-track{position:absolute;z-index:1;inset:2%;border:1px solid #c59c5e;border-radius:50%;box-shadow:0 0 0 6px #f6dc9477,0 0 22px #e1bd7188,inset 0 0 18px #fff3ca;opacity:0;animation:charge-track 1.6s ease-out both}
+.draw-feedback .charge-flake{position:absolute;z-index:4;filter:drop-shadow(0 0 1px #fffdf4) drop-shadow(0 0 2px #fffdf4);left:var(--x);top:var(--y);width:29px;height:29px;display:grid;place-items:center;color:var(--c);font:400 clamp(19px,6vw,27px)/1 Georgia,serif;transform:translate(-50%,-50%) scale(.82);opacity:.25;text-shadow:0 1px 0 #fffdf6;animation:charge-flake .44s var(--delay) cubic-bezier(.15,.8,.25,1) both}
 .draw-feedback .charge-flake.white{color:#c3bcad;text-shadow:0 0 1px #fffdf6,0 0 7px #fff9dd}
 .draw-feedback .charge-flake:after{content:"";position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle,#fff5cc9c 0,transparent 70%);z-index:-1;opacity:0;animation:charge-spark .55s var(--delay) ease-out both}
-.draw-feedback .charge-wave{position:absolute;inset:9%;border:1.6px solid #d4a653;border-radius:50%;opacity:0;transform:scale(.7);animation:charge-wave .58s var(--delay) ease-out both}
+.draw-feedback .charge-wave{position:absolute;z-index:1;inset:9%;border:1.6px solid #d4a653;border-radius:50%;opacity:0;transform:scale(.7);animation:charge-wave .58s var(--delay) ease-out both}
 @keyframes charge-track{0%{opacity:0;transform:scale(.95)}20%{opacity:.55}75%,100%{opacity:.95;transform:scale(1)}}
 @keyframes charge-flake{0%{opacity:.28;transform:translate(-50%,-50%) scale(.82)}42%{opacity:1;transform:translate(-50%,-50%) scale(1.32);text-shadow:0 0 10px #fff2c7,0 1px #fffdf7}100%{opacity:1;transform:translate(-50%,-50%) scale(1);text-shadow:0 1px #fffdf7,0 0 3px #f4e3b7}}
 @keyframes charge-spark{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.35)}100%{opacity:.28;transform:scale(1.12)}}
@@ -1134,10 +1134,11 @@ function beginDrawFeedback(){
   const colors=["#bb8b27","#9060a8","#fff8eb","#4184af","#cb7540","#64944b","#666573","#b74235","#ce7f9b"];
   const delays=[20,160,380,500,630,740,820,980,1120];
   for(let i=0;i<9;i++){
-    const flake=document.createElement("span"),a=(-90+i*40)*Math.PI/180;
+    const angles=[-90,-50,-10,30,60,120,150,190,230];
+    const flake=document.createElement("span"),a=angles[i]*Math.PI/180;
     flake.className="charge-flake"+(i===2?" white":"");flake.textContent="❄︎";
-    flake.style.setProperty("--x",(50+Math.cos(a)*47)+"%");
-    flake.style.setProperty("--y",(50+Math.sin(a)*47)+"%");
+    flake.style.setProperty("--x",(50+Math.cos(a)*49)+"%");
+    flake.style.setProperty("--y",(50+Math.sin(a)*49)+"%");
     flake.style.setProperty("--c",colors[i]);flake.style.setProperty("--delay",delays[i]+"ms");layer.append(flake);
   }
   layer.hidden=false;
