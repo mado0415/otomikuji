@@ -849,7 +849,7 @@ body.stage-mode main>*{position:relative;z-index:1}
 #draw:focus-visible,#back:focus-visible,.book-toggle:focus-visible{outline:2px solid #956b30;outline-offset:4px}
 .result.normal-arrival #paper{animation:paper-land .56s cubic-bezier(.18,.82,.24,1) both}
 .result.normal-arrival #songIntro,.result.normal-arrival #videoSection{animation:normal-actions .45s .22s ease-out both}
-.footer-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.book-hint{font-size:10px;line-height:1.45;color:#786044;margin:5px 0 0;text-align:center}.stage-mode .book-hint{font-size:clamp(10px,2.6vw,11px)}.footer-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 0}
 .footer-tools .sound-toggle{margin:0;min-height:32px}
 .book-toggle{margin:0;padding:4px 12px;min-height:32px;border:1px solid #c8ad7b;border-radius:4px;color:#786044;background:#fff9e9;font:inherit;cursor:pointer}
 #bookDialog{width:min(92vw,440px);max-height:82svh;overflow:auto;padding:20px 18px 16px;border:1px solid #c4a367;border-radius:9px;background:#fffbef;color:#5f4933;box-shadow:0 20px 65px #49311655;font-family:inherit}
@@ -904,7 +904,7 @@ body.stage-mode main>*{position:relative;z-index:1}
 <div class="actions"><button id="share" class="primary">画像にして結果をシェア</button></div>
 <button id="back" class="secondary" style="margin-top:12px">新しいおみくじを引く</button>
 </div></section>
-<footer><span id="count"></span>曲のおみくじ候補から抽選<br>非公式ファン制作<div class="footer-tools"><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">効果音 ON</button><button id="bookOpen" class="book-toggle" type="button">おみくじ帖</button></div></footer></main><div id="normalFinale" aria-hidden="true" hidden></div><div id="toast" class="toast" role="status" hidden></div>
+<footer><span id="count"></span>曲のおみくじ候補から抽選<br>非公式ファン制作<p class="book-hint">同じブラウザで引くたび、おみくじ帖に曲がたまります。</p><div class="footer-tools"><button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">効果音 ON</button><button id="bookOpen" class="book-toggle" type="button">おみくじ帖</button></div></footer></main><div id="normalFinale" aria-hidden="true" hidden></div><div id="toast" class="toast" role="status" hidden></div>
 <div id="rareConfetti" class="rare-confetti" aria-hidden="true" hidden></div>
 <div id="variantStage" class="variant-stage" hidden role="dialog" aria-modal="true" aria-label="特別なおみくじ演出"><div id="variantDecor" class="variant-decor" aria-hidden="true"></div><div id="variantHead" class="variant-head"></div><h2 id="variantTitle" class="variant-title"></h2><div id="variantScene" class="variant-scene" aria-hidden="true"></div><p id="variantStatus" class="variant-status"></p><div id="variantFinale" class="variant-finale" aria-hidden="true"></div><div class="variant-result"><div class="variant-medal" aria-hidden="true">祝</div><div id="variantResultLabel" class="variant-result-label"></div><div id="variantSong" class="variant-result-name"></div><div id="variantArtist" class="variant-result-artist"></div></div><button id="variantSkip" class="rare-skip">演出をスキップ</button></div>
 <div id="spectacle" class="spectacle" hidden role="dialog" aria-label="おみくじの演出" aria-modal="true">
@@ -923,7 +923,7 @@ body.stage-mode main>*{position:relative;z-index:1}
 <div id="celebration" class="celebration" aria-hidden="true" hidden></div>
 
 <div id="nyStage" class="ny-stage" hidden role="dialog" aria-modal="true" aria-label="お正月の特別演出"><div class="ny-frame"></div><div id="nyDecor" class="ny-decor" aria-hidden="true"></div><div class="ny-stage-head">音 み く じ ・ 新 春</div><h2 id="nyTitle" class="ny-title"></h2><div id="nyScene" class="ny-scene" aria-hidden="true"></div><div id="nyBurst" class="ny-burst" aria-hidden="true"></div><div class="ny-result"><div id="nySeal" class="ny-result-seal" aria-hidden="true">福</div><div id="nyResultLabel" class="ny-result-label"></div><div id="nySong" class="ny-song"></div><div id="nyArtist" class="ny-artist"></div></div><button id="nySkip" class="rare-skip" type="button">演出をスキップ</button></div>
-<dialog id="bookDialog" aria-labelledby="bookTitle"><h2 id="bookTitle">おみくじ帖</h2><p id="bookSummary"></p><p id="bookEmpty">引いたおみくじは、ここに記録されます。</p><ul id="bookList"></ul><p class="note">この端末の記録です。ブラウザの保存状況によって消えることがあります。</p><button id="bookClose" class="secondary" type="button">閉じる</button></dialog>
+<dialog id="bookDialog" aria-labelledby="bookTitle"><h2 id="bookTitle">おみくじ帖</h2><p id="bookSummary"></p><p id="bookEmpty">引いたおみくじは、ここに記録されます。</p><ul id="bookList"></ul><p class="note">同じ端末・ブラウザで引いた曲が記録されます。ブラウザの保存状況によって記録が消えることがあります。</p><button id="bookClose" class="secondary" type="button">閉じる</button></dialog>
 <dialog id="shareDialog" aria-labelledby="shareDialogTitle">
   <div class="share-heading"><h2 id="shareDialogTitle">画像にして結果をシェア</h2><button id="closeShare" type="button" aria-label="閉じる">×</button></div>
   <button id="nativeShare" class="primary" type="button">SNS・写真アプリへ共有</button>
