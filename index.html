@@ -867,6 +867,26 @@ body.stage-mode main>*{position:relative;z-index:1}
 @media(max-height:570px){.stage-mode .footer-tools{margin-top:4px}.footer-tools .sound-toggle,.book-toggle{min-height:28px}}
 @media(prefers-reduced-motion:reduce){.result.normal-arrival #songIntro,.result.normal-arrival #videoSection{animation:none!important}}
 
+
+#bookList li{display:block;padding:0}
+#bookList details{min-width:0}
+#bookList summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:11px;cursor:pointer;list-style:none;min-height:66px;touch-action:manipulation}
+#bookList summary::-webkit-details-marker{display:none}
+#bookList summary::marker{content:""}
+#bookList summary:focus-visible{outline:2px solid #956b30;outline-offset:2px;border-radius:4px}
+#bookList .book-date{grid-column:1/-1}
+#bookList .book-action{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;color:#806a48;font-size:11px;font-weight:700;margin-top:3px}
+#bookList .book-action::after{content:"＋";font-size:14px;color:#9b7442}
+#bookList details[open] .book-action::after{content:"−"}
+#bookList .book-detail{border-top:1px solid #e8d8b9;padding:10px 10px 12px}
+#bookList .book-description{font-size:12px;line-height:1.6;margin:0 0 10px;color:#654f38}
+#bookList .book-links{gap:6px}
+#bookList .book-links a{font-size:11px;min-height:44px;line-height:1.3;gap:3px;padding:6px 3px;text-align:center;flex-wrap:wrap}
+#bookList .book-links a span{font-size:10px}
+#bookList .book-video-title{font-size:11px;font-weight:700;color:#806a48;margin:12px 0 5px}
+#bookList .book-videos{display:grid;gap:5px}
+#bookList .book-videos a{display:flex;align-items:center;min-height:38px;border:1px solid #e1ccaa;border-radius:4px;padding:5px 9px;text-decoration:none;font-size:12px;color:#76563c;background:#fff9eb}
+
 </style>
 </head>
 <body class="stage-mode"><main><header><div class="brand"><span>❄︎</span> SNOW MAN FANS SUPPORT TOOL</div></header>
@@ -1192,11 +1212,30 @@ function showBook(){
   $("bookSummary").textContent=rows.length?"出会った一曲　"+rows.length+" / "+SONGS.length+"曲":"まだ記録はありません";
   $("bookEmpty").hidden=rows.length>0;
   $("bookList").replaceChildren(...rows.map(song=>{
-    const li=document.createElement("li"),name=document.createElement("span"),fortune=document.createElement("span"),date=document.createElement("span");
+    const li=document.createElement("li"),details=document.createElement("details"),summary=document.createElement("summary"),name=document.createElement("span"),fortune=document.createElement("span"),date=document.createElement("span"),action=document.createElement("span");
     name.className="book-song";name.textContent=song.title;
     fortune.className="book-fortune";fortune.textContent=song.fortune||"福";
     date.className="book-date";date.textContent=bookRecords[bookKey(song)].date.replaceAll("-",".")+"　"+song.artist;
-    li.append(name,fortune,date);return li;
+    action.className="book-action";action.textContent="楽曲を聴く";
+    summary.append(name,fortune,date,action);
+    const body=document.createElement("div");body.className="book-detail";
+    if(song.description){const p=document.createElement("p");p.className="book-description";p.textContent=song.description;body.append(p)}
+    const grid=document.createElement("div");grid.className="listen book-links";
+    for(const l of searchLinks(song)){
+      const a=document.createElement("a");a.href=l.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=l.name;
+      const label=document.createElement("span");label.textContent=l.label?" "+l.label:l.direct?" ↗":" 検索 ↗";a.append(label);grid.append(a);
+    }
+    body.append(grid);
+    const videos=(Array.isArray(song.videos)?song.videos:[]).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.id));
+    if(videos.length){
+      const heading=document.createElement("p");heading.className="book-video-title";heading.textContent="公式動画を見る";body.append(heading);
+      const list=document.createElement("div");list.className="book-videos";
+      for(const v of videos){
+        const a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+v.id;a.target="_blank";a.rel="noopener noreferrer";a.textContent=v.label+" ↗";list.append(a)
+      }
+      body.append(list)
+    }
+    details.append(summary,body);li.append(details);return li;
   }));
   $("bookDialog").showModal();
 }
