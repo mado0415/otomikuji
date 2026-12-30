@@ -852,10 +852,14 @@ body.stage-mode main>*{position:relative;z-index:1}
 .book-hint{font-size:10px;line-height:1.45;color:#786044;margin:5px 0 0;text-align:center}.stage-mode .book-hint{font-size:clamp(10px,2.6vw,11px)}.footer-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 0}
 .footer-tools .sound-toggle{margin:0;min-height:32px}
 .book-toggle{margin:0;padding:4px 12px;min-height:32px;border:1px solid #c8ad7b;border-radius:4px;color:#786044;background:#fff9e9;font:inherit;cursor:pointer}
-#bookDialog{width:min(92vw,440px);max-height:82svh;overflow:auto;padding:20px 18px 16px;border:1px solid #c4a367;border-radius:9px;background:#fffbef;color:#5f4933;box-shadow:0 20px 65px #49311655;font-family:inherit}
+#bookDialog{width:min(92vw,440px);max-height:82vh;max-height:82svh;overflow:hidden;padding:0;border:1px solid #c4a367;border-radius:9px;background:#fffbef;color:#5f4933;box-shadow:0 20px 65px #49311655;font-family:inherit}
 #bookDialog::backdrop{background:#36291670;backdrop-filter:blur(2px)}
-#bookDialog h2{margin:0;text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#963b2e;font-size:23px;letter-spacing:.08em}
-#bookSummary{text-align:center;font-size:13px;margin:10px 0;color:#715d43}
+#bookDialog[open]{display:flex;flex-direction:column}
+.book-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto;padding:12px 18px;border-bottom:1px solid #e4d1ac;background:#fffbef}
+.book-header-text{min-width:0}
+#bookScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 18px 16px;scrollbar-gutter:auto}
+#bookDialog h2{margin:0;text-align:left;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#963b2e;font-size:23px;letter-spacing:.08em}
+#bookSummary{text-align:left;font-size:12px;margin:2px 0 0;color:#715d43}
 #bookList{list-style:none;padding:0;margin:14px 0;display:grid;gap:7px}
 #bookList li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;padding:10px 11px;border:1px solid #e4d1ac;background:#fffdf7;border-radius:4px;min-width:0}
 #bookList .book-song{font-size:13px;font-weight:700;overflow-wrap:anywhere;color:#453628}
@@ -863,7 +867,8 @@ body.stage-mode main>*{position:relative;z-index:1}
 #bookList .book-date{font-size:11px;color:#87715a;grid-column:1/-1}
 #bookEmpty{text-align:center;color:#77624c;font-size:13px;margin:22px 5px}
 #bookDialog .note{text-align:center;line-height:1.6;font-size:11px;margin:12px 0}
-#bookClose{margin-top:12px}
+#bookClose{width:auto;flex:0 0 auto;min-height:44px;padding:7px 14px;margin:0;font-size:13px;box-shadow:none;white-space:nowrap;touch-action:manipulation}
+@media(max-width:340px){.book-header{padding:10px 12px;gap:8px}#bookScroll{padding-inline:12px}#bookClose{padding-inline:10px}#bookDialog h2{font-size:20px}}
 @media(max-height:570px){.stage-mode .footer-tools{margin-top:4px}.footer-tools .sound-toggle,.book-toggle{min-height:28px}}
 @media(prefers-reduced-motion:reduce){.result.normal-arrival #songIntro,.result.normal-arrival #videoSection{animation:none!important}}
 
@@ -933,7 +938,7 @@ body.stage-mode main>*{position:relative;z-index:1}
 <div id="celebration" class="celebration" aria-hidden="true" hidden></div>
 
 <div id="nyStage" class="ny-stage" hidden role="dialog" aria-modal="true" aria-label="お正月の特別演出"><div class="ny-frame"></div><div id="nyDecor" class="ny-decor" aria-hidden="true"></div><div class="ny-stage-head">音 み く じ ・ 新 春</div><h2 id="nyTitle" class="ny-title"></h2><div id="nyScene" class="ny-scene" aria-hidden="true"></div><div id="nyBurst" class="ny-burst" aria-hidden="true"></div><div class="ny-result"><div id="nySeal" class="ny-result-seal" aria-hidden="true">福</div><div id="nyResultLabel" class="ny-result-label"></div><div id="nySong" class="ny-song"></div><div id="nyArtist" class="ny-artist"></div></div><button id="nySkip" class="rare-skip" type="button">演出をスキップ</button></div>
-<dialog id="bookDialog" aria-labelledby="bookTitle"><h2 id="bookTitle">おみくじ帖</h2><p id="bookSummary"></p><p id="bookEmpty">引いたおみくじは、ここに記録されます。</p><ul id="bookList"></ul><p class="note">同じ端末・ブラウザで引いた曲が記録されます。ブラウザの保存状況によって記録が消えることがあります。</p><button id="bookClose" class="secondary" type="button">閉じる</button></dialog>
+<dialog id="bookDialog" aria-labelledby="bookTitle"><header class="book-header"><div class="book-header-text"><h2 id="bookTitle">おみくじ帖</h2><p id="bookSummary"></p></div><button id="bookClose" class="secondary" type="button" autofocus>閉じる</button></header><div id="bookScroll"><p id="bookEmpty">引いたおみくじは、ここに記録されます。</p><ul id="bookList"></ul><p class="note">同じ端末・ブラウザで引いた曲が記録されます。ブラウザの保存状況によって記録が消えることがあります。</p></div></dialog>
 <dialog id="shareDialog" aria-labelledby="shareDialogTitle">
   <div class="share-heading"><h2 id="shareDialogTitle">画像にして結果をシェア</h2><button id="closeShare" type="button" aria-label="閉じる">×</button></div>
   <button id="nativeShare" class="primary" type="button">SNS・写真アプリへ共有</button>
@@ -1294,7 +1299,7 @@ function showBook(){
     }
     details.append(summary,body);li.append(details);return li;
   }));
-  $("bookDialog").showModal();
+  $("bookDialog").showModal();$("bookScroll").scrollTop=0;
 }
 
 function beginDrawFeedback(){
