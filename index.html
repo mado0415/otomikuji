@@ -937,6 +937,18 @@ body.stage-mode main>*{position:relative;z-index:1}
 @keyframes solo-border-glimmer{0%{opacity:0}28%{opacity:.8}55%{opacity:.42}100%{opacity:0}}
 @keyframes solo-snow-glimmer{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}24%{opacity:.94;transform:translate(-50%,-50%) scale(1.17)}65%{opacity:.65}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.65)}}
 @media(prefers-reduced-motion:reduce){.solo-arrival-sparkles{display:none!important}}
+
+/* A fleeting thank-you effect for opening music and official-video links.
+   It never intercepts navigation or records listening history. */
+.listen-wish-layer{position:fixed;inset:0;pointer-events:none;z-index:1200;overflow:hidden}
+.listen-wish-layer .listen-wish-snow,.listen-wish-layer .listen-wish-glint{position:absolute;left:var(--x);top:var(--y);pointer-events:none;opacity:0}
+.listen-wish-snow{width:var(--size);height:var(--size);font:400 var(--size)/1 Georgia,serif;text-align:center;font-style:normal;color:var(--c);text-shadow:0 0 2px #fffdf7,0 0 6px #fff2ca;filter:drop-shadow(0 1px 1px #ad8a6233);animation:listen-wish-drift var(--duration) var(--delay) cubic-bezier(.16,.67,.26,1) both}
+.listen-wish-snow.white{color:#fcfaf3;text-shadow:0 0 1px #a1a4ae,0 1px 2px #8c939b,0 0 6px #fffdf7}
+.listen-wish-glint{width:var(--size);height:var(--size);border-radius:50%;background:var(--c);box-shadow:0 0 6px #ffe3a6;animation:listen-wish-drift var(--duration) var(--delay) cubic-bezier(.16,.67,.26,1) both}
+.listen-wish-halo{position:absolute;left:var(--x);top:var(--y);width:115px;height:40px;border-radius:50%;background:radial-gradient(ellipse,#fff4c77a 0%,#fff2cf33 45%,transparent 74%);opacity:0;transform:translate(-50%,-50%);animation:listen-wish-halo 1.25s ease-out both}
+@keyframes listen-wish-drift{0%{opacity:0;transform:translate(-50%,-50%) scale(.42)}18%{opacity:.95;transform:translate(calc(-50% + var(--mid-x)),calc(-50% + var(--mid-y))) scale(1.12) rotate(var(--mid-r))}62%{opacity:.8}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.74)}}
+@keyframes listen-wish-halo{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}28%{opacity:.8;transform:translate(-50%,-65%) scale(1.25)}100%{opacity:0;transform:translate(-50%,-95%) scale(1.55)}}
+@media(prefers-reduced-motion:reduce){.listen-wish-layer{display:none!important}}
 </style>
 </head>
 <body class="stage-mode"><main><header><div class="brand"><span>❄︎</span> SNOW MAN FANS SUPPORT TOOL</div></header>
@@ -1658,8 +1670,63 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&(motionArm
 window.addEventListener("pagehide",()=>disarmMotion());
 syncMotionControls();
 
+
+/* Link clicks are observed only for a decorative response. The browser opens the
+   destination immediately using its existing anchor behavior. No replay or click data is stored. */
+let listenWishPending=null,listenWishTimer=0,listenWishLayer=null;
+function clearListenWish(){
+  clearTimeout(listenWishTimer);
+  if(listenWishLayer)listenWishLayer.remove();
+  listenWishLayer=null;
+}
+function showListenWish(anchor){
+  if(reducedMotion()||document.hidden||!anchor?.isConnected)return;
+  const r=anchor.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+  if(r.width<=0||r.height<=0||r.bottom<0||r.top>vh)return;
+  const x=Math.max(28,Math.min(vw-28,r.left+r.width/2)),y=Math.max(30,Math.min(vh-20,r.top+r.height*.35));
+  const layer=document.createElement("div");layer.className="listen-wish-layer";layer.setAttribute("aria-hidden","true");
+  clearListenWish();listenWishLayer=layer;
+  const halo=document.createElement("i");halo.className="listen-wish-halo";halo.style.setProperty("--x",x+"px");halo.style.setProperty("--y",y+"px");layer.append(halo);
+  // Nine member colors, with a few dust-sized warm gold glints.
+  const colors=["#c6a037","#a178bf","#fffdf7","#609cc9","#d89152","#78a86b","#777784","#c35b52","#d894b6"];
+  for(let i=0;i<16;i++){
+    const f=document.createElement("i"),snow=i<9,j=snow?i:i-9,spread=snow?9:7;
+    f.className=snow?"listen-wish-snow"+(i===2?" white":""):"listen-wish-glint";
+    if(snow)f.textContent="❄︎";
+    const dx=(j-(spread-1)/2)*Math.min(24,vw/17)+(i%2?5:-5),dy=-(62+(i%4)*17),rot=(i%2?1:-1)*(12+(i%3)*12);
+    const props={"--x":(x+(j-(spread-1)/2)*4)+"px","--y":y+"px","--size":(snow?16+(i%3)*3:2+(i%3))+"px","--c":snow?colors[i]:"#d5b365","--dx":dx+"px","--dy":dy+"px","--mid-x":(dx*.28)+"px","--mid-y":(dy*.25)+"px","--rot":rot+"deg","--mid-r":(rot*.25)+"deg","--duration":(1260+(i%4)*95)+"ms","--delay":(i%5*36)+"ms"};
+    for(const [k,v] of Object.entries(props))f.style.setProperty(k,v);layer.append(f);
+  }
+  // Dialogs occupy the top layer; use the open book dialog as host when appropriate.
+  const host=anchor.closest("dialog[open]")||document.body;host.append(layer);
+  listenWishTimer=setTimeout(()=>{if(listenWishLayer===layer){layer.remove();listenWishLayer=null}},1850);
+}
+function startListenWish(event){
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||reducedMotion())return;
+  const anchor=event.target.closest?.("#listen a, #videoGrid a, #bookList .book-links a, #bookList .book-videos a");
+  if(!anchor||anchor.target!=="_blank")return;
+  listenWishPending={anchor,started:Date.now(),away:false};
+  showListenWish(anchor);
+}
+function markListenAway(){
+  if(listenWishPending&&Date.now()-listenWishPending.started<3500)listenWishPending.away=true;
+}
+function restoreListenWish(){
+  if(document.hidden||!listenWishPending?.away)return;
+  const pending=listenWishPending;listenWishPending=null;
+  if(Date.now()-pending.started>3600000)return;
+  requestAnimationFrame(()=>showListenWish(pending.anchor));
+}
+document.addEventListener("click",startListenWish);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)markListenAway();else restoreListenWish()});
+window.addEventListener("blur",markListenAway);
+window.addEventListener("focus",restoreListenWish);
+window.addEventListener("pagehide",markListenAway);
+window.addEventListener("pageshow",restoreListenWish);
+
 function draw(viaMotion=false){
   if(busy||!SONGS.length)return;
+  listenWishPending=null;clearListenWish();
   disarmMotion(false,viaMotion);busy=true;syncMotionControls();$("draw").disabled=true;$("back").disabled=true;$("bookOpen").disabled=true;$("draw").textContent="おみくじを引いています…";
   clearSoloArrival();$("result").classList.remove("rare-return","big-arrival","normal-arrival");
   // A separate random draw determines the animation only, never the song or fortune.
