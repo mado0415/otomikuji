@@ -1705,17 +1705,22 @@ function startListenWish(event){
   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||reducedMotion())return;
   const anchor=event.target.closest?.("#listen a, #videoGrid a, #bookList .book-links a, #bookList .book-videos a");
   if(!anchor||anchor.target!=="_blank")return;
+  // Leave an entirely clean frame when switching into the music app.
+  clearListenWish();
   listenWishPending={anchor,started:Date.now(),away:false};
-  showListenWish(anchor);
 }
 function markListenAway(){
+  clearListenWish();
   if(listenWishPending&&Date.now()-listenWishPending.started<3500)listenWishPending.away=true;
 }
 function restoreListenWish(){
   if(document.hidden||!listenWishPending?.away)return;
   const pending=listenWishPending;listenWishPending=null;
   if(Date.now()-pending.started>3600000)return;
-  requestAnimationFrame(()=>showListenWish(pending.anchor));
+  // Wait for the returning page to paint without an effect before starting it.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(!listenWishPending&&!document.hidden)showListenWish(pending.anchor);
+  }));
 }
 document.addEventListener("click",startListenWish);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)markListenAway();else restoreListenWish()});
