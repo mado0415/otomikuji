@@ -929,6 +929,14 @@ body.stage-mode main>*{position:relative;z-index:1}
   #drawArea.motion-feedback #boxwrap:not(.shaking){transform:none;transition:none}
   #drawArea.motion-feedback .orbit .idle-flake.motion-lit{animation:none;opacity:1;transform:translate(-50%,-50%)}
 }
+
+/* Reserved for the nine member-color solo papers; a brief, restrained flourish. */
+.solo-arrival-sparkles{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:visible;isolation:isolate}
+.solo-arrival-sparkles::before{content:"";position:absolute;inset:-2px;border:1px solid var(--solo-edge);box-shadow:0 0 9px var(--solo-glow),0 0 21px var(--solo-glow),inset 0 0 9px var(--solo-glow);opacity:0;animation:solo-border-glimmer 1.25s ease-out both}
+.solo-arrival-sparkles i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);font:400 var(--size)/1 Georgia,serif;font-style:normal;text-align:center;color:var(--c);text-shadow:0 0 2px #fffdf0,0 0 6px var(--solo-glow);opacity:0;animation:solo-snow-glimmer 1.12s var(--delay) cubic-bezier(.18,.62,.32,1) both}
+@keyframes solo-border-glimmer{0%{opacity:0}28%{opacity:.8}55%{opacity:.42}100%{opacity:0}}
+@keyframes solo-snow-glimmer{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}24%{opacity:.94;transform:translate(-50%,-50%) scale(1.17)}65%{opacity:.65}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.65)}}
+@media(prefers-reduced-motion:reduce){.solo-arrival-sparkles{display:none!important}}
 </style>
 </head>
 <body class="stage-mode"><main><header><div class="brand"><span>❄︎</span> SNOW MAN FANS SUPPORT TOOL</div></header>
@@ -1407,10 +1415,46 @@ function normalDraw(finish,viaMotion=false){
   slip.addEventListener("pointerup",e=>{if(!area.classList.contains("slip-ready"))return;e.stopPropagation();ignoreAreaClickUntil=performance.now()+500;done()});
   slip.addEventListener("click",e=>{e.stopPropagation();if(area.classList.contains("slip-ready")){ignoreAreaClickUntil=performance.now()+500;done()}});
 }
-function normalFinale(){
+
+/* The hue follows the member-color paper, never the drawing odds or rare animation. */
+const SOLO_ARRIVAL_COLORS={
+  yellow:{ink:"#bd8e20",edge:"#e4bb4f",glow:"#e9bf52"},
+  purple:{ink:"#865bb3",edge:"#bd92df",glow:"#bd96e5"},
+  white:{ink:"#899aa9",edge:"#dbe3eb",glow:"#dce8f5"},
+  blue:{ink:"#367eb5",edge:"#82bde6",glow:"#87c1ee"},
+  orange:{ink:"#c47535",edge:"#efb675",glow:"#f2b16f"},
+  green:{ink:"#548c44",edge:"#99c67d",glow:"#a4cd8b"},
+  black:{ink:"#6d6a77",edge:"#c6b798",glow:"#c5b5a0"},
+  red:{ink:"#b74346",edge:"#e68b82",glow:"#ea9c96"},
+  pink:{ink:"#bd6294",edge:"#e7a1c9",glow:"#eab3d4"}
+};
+let soloArrivalTimer=0;
+function clearSoloArrival(){
+  clearTimeout(soloArrivalTimer);$("paper").querySelector(".solo-arrival-sparkles")?.remove();
+}
+function soloArrival(song,celebrate=false){
+  clearSoloArrival();
+  const tone=SOLO_ARRIVAL_COLORS[song.paperColor];
+  if(!tone||reducedMotion())return;
+  const layer=document.createElement("div");layer.className="solo-arrival-sparkles";layer.setAttribute("aria-hidden","true");
+  layer.style.setProperty("--solo-edge",tone.edge);layer.style.setProperty("--solo-glow",tone.glow+"88");
+  const count=celebrate?6:12;
+  // At the paper edge, so the fortune remains unobstructed and the exported card stays unchanged.
+  for(let i=0;i<count;i++){
+    const p=document.createElement("i"),side=i%2===0?-1:1,rank=Math.floor(i/2);
+    p.textContent=i%3===0?"✦":"❄︎";
+    const props={"--x":(side<0?3:97)+"%","--y":(5+rank*(celebrate?15:7.1))+"%","--size":(i%3===0?9:13+(i%4))+"px","--c":i%3===0?"#c3a368":tone.ink,"--dx":side*(9+(i%4)*4)+"px","--dy":(-11+(i%3)*9)+"px","--rot":side*(12+i*3)+"deg","--delay":(rank*45)+"ms"};
+    for(const [k,v] of Object.entries(props))p.style.setProperty(k,v);layer.append(p);
+  }
+  $("paper").append(layer);
+  soloArrivalTimer=setTimeout(()=>layer.remove(),1500);
+}
+
+function normalFinale(song){
   const layer=$("normalFinale");clearTimeout(layer.cleanupTimer);layer.replaceChildren();layer.hidden=false;
-  const colors=["#cba052","#e4bd70","#fff1c2","#b43e30","#e9cfa1"];
-  for(let i=0;i<30;i++){
+  const tone=SOLO_ARRIVAL_COLORS[song?.paperColor];
+  const colors=tone?[tone.ink,tone.edge,"#e4bd70","#fff1c2",tone.ink]:["#cba052","#e4bd70","#fff1c2","#b43e30","#e9cfa1"];
+  for(let i=0;i<(tone?34:30);i++){
     const part=document.createElement("i"),side=i%2?1:-1,a=(i*2.3999632297),r=45+Math.random()*110;
     part.className="normal-fleck"+(i%5===0?" snow":"");if(i%5===0)part.textContent="❄︎";
     const props={"--x":(side<0?13:87)+"%","--y":(33+(i%3)*6)+"%","--size":(i%5===0?12+Math.random()*6:4+Math.random()*5)+"px","--c":colors[i%colors.length],"--tx":(side*(35+Math.abs(Math.cos(a)*r))).toFixed(0)+"px","--ty":(Math.sin(a)*r+35).toFixed(0)+"px","--rot":(Math.random()*300-150).toFixed(0)+"deg","--delay":(Math.random()*.18).toFixed(2)+"s"};
@@ -1617,7 +1661,7 @@ syncMotionControls();
 function draw(viaMotion=false){
   if(busy||!SONGS.length)return;
   disarmMotion(false,viaMotion);busy=true;syncMotionControls();$("draw").disabled=true;$("back").disabled=true;$("bookOpen").disabled=true;$("draw").textContent="おみくじを引いています…";
-  $("result").classList.remove("rare-return","big-arrival","normal-arrival");
+  clearSoloArrival();$("result").classList.remove("rare-return","big-arrival","normal-arrival");
   // A separate random draw determines the animation only, never the song or fortune.
   const previous=current?SONGS.indexOf(current):-1,song=SONGS[randomIndex(previous)];
   const special=Math.random()<CONFIG.specialChance;
@@ -1635,7 +1679,8 @@ function draw(viaMotion=false){
     clearDrawFeedback();$("boxwrap").classList.remove("shaking");$("draw").disabled=false;$("back").disabled=false;$("bookOpen").disabled=false;$("draw").textContent="おみくじを引く";busy=false;syncMotionControls();
     $("modeHint").textContent=IDLE_HINT;rememberDraw(song);show(song);
     if(celebrate){$("result").classList.add("rare-return");rareConfetti()}
-    if(normal){$("result").classList.add("normal-arrival");normalFinale()}
+    if(normal){$("result").classList.add("normal-arrival");normalFinale(song)}
+    if(song.paperColor&&!reduced)soloArrival(song,celebrate);
     $("result").scrollIntoView({behavior:reduced?"instant":"smooth",block:"start"});
     if(special&&reduced)toast("特別演出が当たりました")
   }
