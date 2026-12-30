@@ -981,9 +981,12 @@ const UNIT_INKS={
 const MEMBER_INKS=Object.fromEntries(SONGS.filter(song=>song.paperColor&&UNIT_INKS[song.paperColor]).map(song=>[song.artist,song.paperColor]));
 function unitColorsFor(song){
   if(song.paperColor)return [];
+  // Solo papers remain exclusive to the nine album solos. External collaborations
+  // show only the participating Snow Man members, including credited name aliases.
   const artists=song.artist.split("／");
-  if(artists.length<2||!artists.every(name=>Object.hasOwn(MEMBER_INKS,name)))return [];
-  return artists.map(name=>MEMBER_INKS[name]);
+  if(artists.length<2)return [];
+  const aliases={"Raul":"ラウール"};
+  return [...new Set(artists.map(name=>name.trim()).map(name=>Object.hasOwn(aliases,name)?aliases[name]:name).filter(name=>Object.hasOwn(MEMBER_INKS,name)).map(name=>MEMBER_INKS[name]))];
 }
 function applyUnitPaper(song){
   const paper=$("paper"),rule=$("paperLayout").querySelector(".fine-rule"),colors=unitColorsFor(song);
