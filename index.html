@@ -916,6 +916,19 @@ body.stage-mode main>*{position:relative;z-index:1}
 .stage-mode #start .motion-draw{margin:14px auto 0;min-height:32px}
 .stage-mode #start .motion-draw:not([hidden])+#modeHint{margin-top:5px}
 @media(max-height:570px){.stage-mode #start .motion-draw{margin-top:11px;font-size:11px;min-height:28px;padding:4px 10px}}
+
+/* Sensor-controlled motion is a short response to actual shakes, not idle tilt. */
+#drawArea.motion-feedback #boxwrap:not(.shaking){transform:translate(var(--motion-x,0px),var(--motion-y,0px)) rotate(var(--motion-r,0deg));transition:transform .13s cubic-bezier(.18,.8,.3,1)}
+#drawArea.motion-feedback .orbit{opacity:1}
+#drawArea.motion-feedback .orbit .idle-flake.motion-lit{opacity:1;animation:motion-flake-light .32s var(--motion-delay,0ms) cubic-bezier(.17,.8,.34,1) both;filter:drop-shadow(0 0 2px #fffdf7) drop-shadow(0 0 6px #fff2bb);text-shadow:0 1px #fffdf7,0 0 4px #f4d78b}
+@keyframes motion-flake-light{0%{opacity:.77;transform:translate(-50%,-50%) scale(1)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.48)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+#drawArea.motion-complete:before{box-shadow:0 0 0 6px #fff4c4b0,0 0 0 7px #cba35d55,0 0 44px #e9c67688,inset 0 0 20px #fff5cc88;transition:box-shadow .22s ease}
+#drawArea.motion-pull.slip-ready .normal-slip{touch-action:none;cursor:grab}
+#drawArea.motion-pull.slip-ready .normal-slip.dragging{animation:none;opacity:1;transform:translate(-50%,-50%) translateY(var(--pull-y,0px)) scale(1.02);cursor:grabbing}
+@media(prefers-reduced-motion:reduce){
+  #drawArea.motion-feedback #boxwrap:not(.shaking){transform:none;transition:none}
+  #drawArea.motion-feedback .orbit .idle-flake.motion-lit{animation:none;opacity:1;transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body class="stage-mode"><main><header><div class="brand"><span>❄︎</span> SNOW MAN FANS SUPPORT TOOL</div></header>
@@ -1367,24 +1380,30 @@ function playRevealCue(kind){
   }catch{}
 }
 
-function normalDraw(finish){
+function normalDraw(finish,viaMotion=false){
   const area=$("drawArea"), layer=$("normalRitual"), box=$("boxwrap");
   layer.replaceChildren();
   const halo=document.createElement("div"),rays=document.createElement("div"),slip=document.createElement("div");
   halo.className="normal-halo";rays.className="normal-rays";slip.className="normal-slip";
   const stamp=document.createElement("span");stamp.textContent="福";slip.append(stamp);
   layer.append(halo,rays);
-  layer.append(slip);layer.hidden=false;area.classList.add("normal-active");
+  layer.append(slip);layer.hidden=false;area.classList.add("normal-active");if(viaMotion)area.classList.add("motion-pull");
   $("modeHint").textContent="九つの雪に願いを込めて…";
   let ended=false;
   const done=()=>{
     if(ended)return;ended=true;clearTimeout(flickTimer);clearTimeout(readyTimer);clearTimeout(autoTimer);
-    layer.hidden=true;layer.replaceChildren();area.classList.remove("normal-active","slip-ready");
+    layer.hidden=true;layer.replaceChildren();area.classList.remove("normal-active","slip-ready","motion-pull");
     finish(false,true);
   };
   const flickTimer=setTimeout(()=>{playPaperFlick()},190);
-  const readyTimer=setTimeout(()=>{area.classList.add("slip-ready");$("modeHint").textContent="福を呼ぶ一曲が届きました";box.classList.remove("shaking")},850);
-  const autoTimer=setTimeout(done,1580);
+  const readyTimer=setTimeout(()=>{area.classList.add("slip-ready");$("modeHint").textContent=viaMotion?"籤を上に引くか、タップしてください":"福を呼ぶ一曲が届きました";box.classList.remove("shaking")},850);
+  const autoTimer=setTimeout(done,viaMotion?3000:1580);
+  let pull=null;
+  if(viaMotion){
+    slip.addEventListener("pointerdown",e=>{if(!area.classList.contains("slip-ready")||!e.isPrimary)return;e.stopPropagation();pull={id:e.pointerId,y:e.clientY};try{slip.setPointerCapture(e.pointerId)}catch{}});
+    slip.addEventListener("pointermove",e=>{if(!pull||pull.id!==e.pointerId)return;e.stopPropagation();const dy=Math.max(-110,Math.min(0,e.clientY-pull.y));slip.classList.add("dragging");slip.style.setProperty("--pull-y",dy+"px");if(dy<=-65){ignoreAreaClickUntil=performance.now()+500;done()}});
+    slip.addEventListener("pointercancel",()=>{pull=null;slip.classList.remove("dragging");slip.style.removeProperty("--pull-y")});
+  }
   slip.addEventListener("pointerup",e=>{if(!area.classList.contains("slip-ready"))return;e.stopPropagation();ignoreAreaClickUntil=performance.now()+500;done()});
   slip.addEventListener("click",e=>{e.stopPropagation();if(area.classList.contains("slip-ready")){ignoreAreaClickUntil=performance.now()+500;done()}});
 }
@@ -1431,7 +1450,7 @@ syncSoundToggle();
 $("soundToggle").onclick=()=>{
   soundEnabled=!soundEnabled;
   try{localStorage.setItem("otomikuji-sound",soundEnabled?"on":"off")}catch{}
-  if(!soundEnabled)stopShake()
+  if(!soundEnabled){stopShake();stopMotionClacks()}
   syncSoundToggle()
 };
 function playShake(){
@@ -1462,6 +1481,48 @@ const MOTION_THRESHOLD=4.3,MOTION_EXPIRES=25000;
 const motionSupported=window.isSecureContext&&typeof window.DeviceMotionEvent!=="undefined"&&(navigator.maxTouchPoints>0||matchMedia("(any-pointer:coarse)").matches);
 let motionArmed=false,motionPending=false,motionToken=0,motionTimer=0,motionSignalTimer=0;
 let motionGravity=null,motionPeak=null,motionReversals=0,motionFirstPeak=0,motionArmStart=0;
+let motionSettleTimer=0,motionPartialTimer=0;
+const motionClacks=new Set();
+function stopMotionClacks(){
+  for(const src of motionClacks)try{src.stop()}catch{}
+  motionClacks.clear();
+}
+function clearMotionFeedback(){
+  clearTimeout(motionSettleTimer);clearTimeout(motionPartialTimer);
+  const area=$("drawArea"),box=$("boxwrap");
+  area.classList.remove("motion-feedback","motion-complete");
+  for(const prop of ["--motion-x","--motion-y","--motion-r"])box.style.removeProperty(prop);
+  area.querySelectorAll(".idle-flake.motion-lit").forEach(f=>{f.classList.remove("motion-lit");f.style.removeProperty("--motion-delay")});
+}
+function playMotionClack(step){
+  if(!soundEnabled||!shakeContext||shakeContext.state!=="running"||!shakeBuffer)return;
+  try{
+    // Use short, original wood-rattle transients already embedded in the app.
+    const offsets=[0,.36,.61],offset=offsets[(step-1)%offsets.length],duration=Math.min(.21,shakeBuffer.duration-offset);
+    if(duration<=0)return;
+    const src=shakeContext.createBufferSource(),gain=shakeContext.createGain(),now=shakeContext.currentTime;
+    src.buffer=shakeBuffer;gain.gain.setValueAtTime(.82,now);gain.gain.setValueAtTime(.82,now+Math.max(0,duration-.045));gain.gain.linearRampToValueAtTime(0,now+duration);
+    src.connect(gain);gain.connect(shakeContext.destination);
+    motionClacks.add(src);src.onended=()=>motionClacks.delete(src);src.start(now,offset,duration);
+  }catch{}
+}
+function motionFeedbackStep(step,accel,magnitude){
+  const area=$("drawArea"),box=$("boxwrap"),flakes=area.querySelectorAll(".orbit .idle-flake");
+  if(step===1)clearMotionFeedback();
+  area.classList.add("motion-feedback");
+  const max=Math.min(1,magnitude/9),x=Math.round(-accel[0]/magnitude*10*max),y=Math.round(accel[1]/magnitude*8*max),r=Math.round((-accel[0]/magnitude||(step%2?1:-1))*7*max);
+  if(!reducedMotion()){
+    box.style.setProperty("--motion-x",x+"px");box.style.setProperty("--motion-y",y+"px");box.style.setProperty("--motion-r",r+"deg");
+    clearTimeout(motionSettleTimer);motionSettleTimer=setTimeout(()=>{for(const prop of ["--motion-x","--motion-y","--motion-r"])box.style.setProperty(prop,prop==="--motion-r"?"0deg":"0px")},110);
+  }
+  for(let i=(step-1)*3;i<Math.min(step*3,flakes.length);i++){
+    flakes[i].style.setProperty("--motion-delay",((i%3)*55)+"ms");flakes[i].classList.add("motion-lit");
+  }
+  clearTimeout(motionPartialTimer);
+  if(step===3)area.classList.add("motion-complete");
+  else motionPartialTimer=setTimeout(()=>{if(motionArmed){motionPeak=null;motionReversals=0;motionFirstPeak=0;clearMotionFeedback()}},1650);
+  playMotionClack(step);
+}
 function syncMotionControls(){
   $("motionDraw").hidden=!motionSupported;$("motionAgain").hidden=!motionSupported;
   $("motionDraw").disabled=busy||motionPending;$("motionAgain").disabled=busy||motionPending;
@@ -1470,11 +1531,12 @@ function syncMotionControls(){
   $("start").classList.toggle("motion-armed",motionArmed);
 }
 function resetMotionSamples(){motionGravity=null;motionPeak=null;motionReversals=0;motionFirstPeak=0}
-function disarmMotion(restoreHint=true){
+function disarmMotion(restoreHint=true,keepFeedback=false){
   motionToken++;motionArmed=false;motionPending=false;
   clearTimeout(motionTimer);clearTimeout(motionSignalTimer);
   window.removeEventListener("devicemotion",onMotion);
   resetMotionSamples();
+  if(!keepFeedback){clearMotionFeedback();stopMotionClacks()}
   if(restoreHint&&!busy&&!$("start").hidden)$("modeHint").textContent=IDLE_HINT;
   syncMotionControls();
 }
@@ -1512,14 +1574,15 @@ function onMotion(event){
   if(magnitude<MOTION_THRESHOLD)return;
   // Three alternating peaks in roughly a second, not a single bump or a tilt.
   if(!motionPeak||now-motionPeak.time>850||now-motionFirstPeak>1600){
-    motionPeak={v:accel,time:now,magnitude};motionFirstPeak=now;motionReversals=0;return;
+    motionPeak={v:accel,time:now,magnitude};motionFirstPeak=now;motionReversals=0;motionFeedbackStep(1,accel,magnitude);return;
   }
   const elapsed=now-motionPeak.time;
   if(elapsed<85)return;
   const dot=accel.reduce((sum,v,i)=>sum+v*motionPeak.v[i],0)/(magnitude*motionPeak.magnitude);
   if(dot>-.35)return;
   motionPeak={v:accel,time:now,magnitude};
-  if(++motionReversals>=2){disarmMotion(false);draw()}
+  ++motionReversals;motionFeedbackStep(motionReversals+1,accel,magnitude);
+  if(motionReversals>=2)draw(true)
 }
 async function armMotion(){
   if(!motionSupported||busy||motionPending)return;
@@ -1551,9 +1614,9 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&(motionArm
 window.addEventListener("pagehide",()=>disarmMotion());
 syncMotionControls();
 
-function draw(){
+function draw(viaMotion=false){
   if(busy||!SONGS.length)return;
-  disarmMotion(false);busy=true;syncMotionControls();$("draw").disabled=true;$("back").disabled=true;$("bookOpen").disabled=true;$("draw").textContent="おみくじを引いています…";
+  disarmMotion(false,viaMotion);busy=true;syncMotionControls();$("draw").disabled=true;$("back").disabled=true;$("bookOpen").disabled=true;$("draw").textContent="おみくじを引いています…";
   $("result").classList.remove("rare-return","big-arrival","normal-arrival");
   // A separate random draw determines the animation only, never the song or fortune.
   const previous=current?SONGS.indexOf(current):-1,song=SONGS[randomIndex(previous)];
@@ -1562,7 +1625,7 @@ function draw(){
   const reduced=reducedMotion();
   $("modeHint").textContent="九つの雪に願いを込めて…";
   $("start").classList.remove("draw-pressed");
-  playShake();$("boxwrap").classList.add("shaking");if(!reduced)beginDrawFeedback();
+  if(!viaMotion){playShake();$("boxwrap").classList.add("shaking");if(!reduced)beginDrawFeedback()}
   let revealPlayed=false;
   function revealCue(){
     if(revealPlayed)return;revealPlayed=true;playRevealCue("settle");
@@ -1577,12 +1640,12 @@ function draw(){
     if(special&&reduced)toast("特別演出が当たりました")
   }
   setTimeout(()=>{
-    $("boxwrap").classList.remove("shaking");
+    $("boxwrap").classList.remove("shaking");clearMotionFeedback();
     if(reduced){finish();return}
-    if(!special){normalDraw(finish);return}
+    if(!special){normalDraw(finish,viaMotion);return}
     clearDrawFeedback();$("modeHint").textContent="……？";
     (mode==="festival"?festivalDraw(song,finish,revealCue):NEWYEAR_VARIANTS.includes(mode)?newyearDraw(mode,song,finish,revealCue):variantDraw(mode,song,finish,revealCue))
-  },SHAKE_MS)
+  },viaMotion?460:SHAKE_MS)
 }
 function cleanShareUrl(value){
   try{
