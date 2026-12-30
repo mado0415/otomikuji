@@ -1046,7 +1046,7 @@ function celebration(){
   layer.replaceChildren();layer.hidden=false;burst(layer,120);burst(layer,84,.55);
   layer.cleanupTimer=setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},3100);
 }
-function festivalDraw(song,finish){
+function festivalDraw(song,finish,revealCue){
   const stage=$("spectacle"), lights=$("spectacleLights"),orbit=$("festivalOrbit"),sparks=$("festivalSparks");
   const timers=[];let done=false;
   const later=(fn,ms)=>timers.push(setTimeout(()=>{if(!done)fn()},ms));
@@ -1085,7 +1085,7 @@ function festivalDraw(song,finish){
   later(()=>{$("spectacleTitle").textContent="九つの雪、集結！";$("spectacleStatus").textContent="福の力が満ちていく・・・"},1250);
   later(()=>{stage.classList.add("charged");$("spectacleTitle").textContent="いざ、開運！";$("spectacleStatus").textContent="あなたの一曲は・・・"},2120);
   later(()=>{stage.classList.add("arrival");const layer=$("celebration");clearTimeout(layer.cleanupTimer);layer.replaceChildren();layer.hidden=false;burst(layer,96);layer.cleanupTimer=setTimeout(()=>{layer.hidden=true;layer.replaceChildren()},2500)},2800);
-  later(()=>{stage.classList.add("song-reveal")},3370);
+  later(()=>{stage.classList.add("song-reveal");revealCue()},3370);
   later(()=>{stage.classList.add("exiting")},4530);
   later(()=>end(),4850);
 }
@@ -1101,7 +1101,7 @@ function chooseRareVariant(){
   const pool=activeRareVariants();
   return pool[Math.floor(Math.random()*pool.length)]
 }
-function newyearDraw(mode,song,finish){
+function newyearDraw(mode,song,finish,revealCue){
   const stage=$("nyStage"),scene=$("nyScene"),decor=$("nyDecor"),bursts=$("nyBurst"),timers=[];let ended=false;
   const later=(fn,ms)=>timers.push(setTimeout(()=>{if(!ended)fn()},ms));
   stage.className="ny-stage "+mode;scene.replaceChildren();decor.replaceChildren();bursts.replaceChildren();
@@ -1158,9 +1158,9 @@ function newyearDraw(mode,song,finish){
   stage.hidden=false;const overflow=document.body.style.overflow;document.body.style.overflow="hidden";document.querySelector("main").inert=true;
   function end(skip=false){if(ended)return;ended=true;for(const timer of timers)clearTimeout(timer);stage.hidden=true;document.body.style.overflow=overflow;document.querySelector("main").inert=false;finish(!skip);if(skip)$("song").focus({preventScroll:true})}
   $("nySkip").onclick=()=>end(true);$("nySkip").focus({preventScroll:true});
-  later(()=>stage.classList.add("reveal"),3020);later(()=>stage.classList.add("out"),5050);later(()=>end(),5430)
+  later(()=>{stage.classList.add("reveal");revealCue()},3020);later(()=>stage.classList.add("out"),5050);later(()=>end(),5430)
 }
-function variantDraw(mode,song,finish){
+function variantDraw(mode,song,finish,revealCue){
   const stage=$("variantStage"), scene=$("variantScene"),decor=$("variantDecor"), timers=[];let ended=false,lights=[],pixels=[];
   const colors=SNOW_COLORS.map((c,i)=>i===6?"#62728f":c);
   const later=(fn,ms)=>timers.push(setTimeout(()=>{if(!ended)fn()},ms));
@@ -1232,7 +1232,7 @@ function variantDraw(mode,song,finish){
     finish(!skip);if(skip)$("song").focus({preventScroll:true})
   }
   $("variantSkip").onclick=()=>end(true);$("variantSkip").focus({preventScroll:true});
-  later(()=>stage.classList.add("reveal"),3150);
+  later(()=>{stage.classList.add("reveal");revealCue()},3150);
   later(()=>stage.classList.add("out"),4660);
   later(()=>end(),5010)
 }
@@ -1358,7 +1358,7 @@ function normalDraw(finish){
   const done=()=>{
     if(ended)return;ended=true;clearTimeout(flickTimer);clearTimeout(readyTimer);clearTimeout(autoTimer);
     layer.hidden=true;layer.replaceChildren();area.classList.remove("normal-active","slip-ready");
-    playRevealCue("settle");finish(false,true);
+    finish(false,true);
   };
   const flickTimer=setTimeout(()=>{playPaperFlick()},190);
   const readyTimer=setTimeout(()=>{area.classList.add("slip-ready");$("modeHint").textContent="福を呼ぶ一曲が届きました";box.classList.remove("shaking")},850);
@@ -1446,7 +1446,12 @@ function draw(){
   $("modeHint").textContent="九つの雪に願いを込めて…";
   $("start").classList.remove("draw-pressed");
   playShake();$("boxwrap").classList.add("shaking");if(!reduced)beginDrawFeedback();
+  let revealPlayed=false;
+  function revealCue(){
+    if(revealPlayed)return;revealPlayed=true;playRevealCue("settle");
+  }
   function finish(celebrate=false,normal=false){
+    revealCue(); // Covers normal, reduced motion, and skipping before the special reveal.
     clearDrawFeedback();$("boxwrap").classList.remove("shaking");$("draw").disabled=false;$("back").disabled=false;$("bookOpen").disabled=false;$("draw").textContent="おみくじを引く";busy=false;
     $("modeHint").textContent=IDLE_HINT;rememberDraw(song);show(song);
     if(celebrate){$("result").classList.add("rare-return");rareConfetti()}
@@ -1459,7 +1464,7 @@ function draw(){
     if(reduced){finish();return}
     if(!special){normalDraw(finish);return}
     clearDrawFeedback();$("modeHint").textContent="……？";
-    (mode==="festival"?festivalDraw(song,finish):NEWYEAR_VARIANTS.includes(mode)?newyearDraw(mode,song,finish):variantDraw(mode,song,finish))
+    (mode==="festival"?festivalDraw(song,finish,revealCue):NEWYEAR_VARIANTS.includes(mode)?newyearDraw(mode,song,finish,revealCue):variantDraw(mode,song,finish,revealCue))
   },SHAKE_MS)
 }
 function cleanShareUrl(value){
